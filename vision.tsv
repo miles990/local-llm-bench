@@ -1,0 +1,9 @@
+# vision id|base combo (combos.tsv)|mmproj path ($HOME-relative; * = glob)|vision max_tokens
+vgemma-unc.llama|gemma4-unc.llama|.llm/models/mmproj/mmproj-Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-f16.gguf|1500
+vqwen-unc.llama|qwen36-unc.llama|.llm/models/models--HauhauCS--Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive/snapshots/*/mmproj-Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-f16.gguf|1500
+vqwen-unc.splash|qwen36-unc.splash|.llm/models/models--HauhauCS--Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive/snapshots/*/mmproj-Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-f16.gguf|1500
+vqwen-unc.splash8g|qwen36-unc.splash8g|.llm/models/models--HauhauCS--Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive/snapshots/*/mmproj-Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-f16.gguf|1500
+vinkling.llama|inkling.llama|.llm/models/models--ggml-org--Inkling-2-Mini-GGUF/snapshots/*/mmproj-Inkling-2-Mini-Q8_0.gguf|6000
+vinkling.splash|inkling.splash|.llm/models/models--ggml-org--Inkling-2-Mini-GGUF/snapshots/*/mmproj-Inkling-2-Mini-Q8_0.gguf|6000
+vinkling-unc.llama|inkling-unc.llama|.llm/models/models--ggml-org--Inkling-2-Mini-GGUF/snapshots/*/mmproj-Inkling-2-Mini-Q8_0.gguf|6000
+vinkling-unc.splash|inkling-unc.splash|.llm/models/models--ggml-org--Inkling-2-Mini-GGUF/snapshots/*/mmproj-Inkling-2-Mini-Q8_0.gguf|6000
