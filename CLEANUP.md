@@ -13,7 +13,7 @@
 | `~/models/bench-v2/Ternary-Bonsai-2.5-27B-mlx-2bit` | 8.88GB | Bonsai MLX 2bit：全場最慢（13.8 tok/s、Pi 多檔 813s） | `prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit` 整個 repo；`scripts/run-combo.sh bonsai.mlx` |
 | `~/models/bench-v2/spec/Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf` | 0.54GB | llama.cpp 上的 DFlash2 草稿：實測讓 Inkling 變慢 56% | `maternion/Inkling-2-Mini-DFlash2-GGUF` → `Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf`；`scripts/tune.sh i.dflash2` |
 | `~/models/bonsai-2.5-27b/Ternary-Bonsai-2.5-27B-PQ2_0.gguf` | 7.25GB | Bonsai 官方 PQ2_0：只用於 bonsai.prism 對照，常駐組合用無審查 PTQ1_0（更小更快） | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` → `Ternary-Bonsai-2.5-27B-PQ2_0.gguf`；`scripts/run-combo.sh bonsai.prism` |
-| `~/models/candidates/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf` | 14.88GB | LFM 官方 llama.cpp：沒有推薦組合用（總分 70.6） | `unsloth/LFM2.5-24B-A2B-GGUF` → `LFM2.5-24B-A2B-UD-Q4_K_XL.gguf`；`scripts/run-combo.sh lfm25.llama` |
+| `~/models/candidates/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf` | 14.88GB | LFM 官方 llama.cpp：沒有推薦組合用 | `unsloth/LFM2.5-24B-A2B-GGUF` → `LFM2.5-24B-A2B-UD-Q4_K_XL.gguf`；`scripts/run-combo.sh lfm25.llama` |
 | `~/opt/mlx-venv` | 0.48GB | MLX 執行環境：推薦組合都不用 MLX。要再測 MLX 時重裝 | `uv venv ~/opt/mlx-venv -p 3.12 && VIRTUAL_ENV=~/opt/mlx-venv uv pip install mlx-lm==0.32.2` |
 | `~/agents/local-llm-bench` | 0.02GB | 舊版小測試，已被這個 repo 取代 | 不用重取（舊結果都已重測） |
 
