@@ -139,3 +139,13 @@ python3 scripts/report.py
 ```
 
 要重測被清掉的組合：依 CLEANUP.md 表格的「怎麼重新取得」下載，再 `scripts/run-combo.sh <id>`。結果會寫到 `results/raw/`，覆蓋同名檔前先 `git mv` 備份。
+
+## 7. 看圖測項
+
+```bash
+<有 Pillow 的 python> scripts/make-vision-images.py     # 重畫 prompts/vision/ 的合成圖（Splash 內附的 python 就有 Pillow）
+scripts/vision-run.sh vqwen-unc.splash 3                # 一個設定：載入（加 mmproj）→ 文字速度（bench.py --only perf）→ 12 題看圖 → results/raw/vision/<id>.json
+```
+
+設定列在 `vision.tsv`（對應 `combos.tsv` 的哪一列、mmproj 在哪）。llama.cpp 是加 `--mmproj <檔>`；Splash 設環境變數 `SPLASH_MMPROJ=<檔>`（`serve.sh` 就會用 `--mmproj` 取代 `--language-only`）。
+標準答案和比對規則在 `prompts/vision/vision.json`。`python3 scripts/report.py` 會把結果寫進 `results/summary.md` 的「看圖」。

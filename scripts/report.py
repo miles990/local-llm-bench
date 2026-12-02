@@ -102,7 +102,7 @@ vc = [lambda r: f'{r["correct"]}/{r["n"]}', lambda r: r["ocr"], lambda r: r["cha
 out += ["**最好**", ""] + tbl(vh, sorted(VOK, key=lambda r: (-r["correct"], r["ttft"] or 99)), vc)
 out += ["**最快**", ""] + tbl(vh, sorted([r for r in VOK if r["correct"] >= 33], key=lambda r: (r["ttft"] or 99, -(r["vtg"] or 0))), vc)
 out += ["看圖全部結果（含文字速度與記憶體，載了 mmproj 之後）：", "",
-        "| 組合 | 模型／版本／引擎 | 答對 | OCR | 圖表 | UI | 照片 | 第一個 token s | 看圖生成 tok/s | 文字 tg（原 → 載 mmproj） | 文字 pp8k（原 → 載 mmproj） | 最低剩%（文字／看圖，原） | wired GB（文字／看圖，原） |", "|" + "---|" * 13]
+        "| 組合 | 模型／版本／引擎 | 答對 | OCR | 圖表 | UI | 照片 | 第一個 token s | 看圖生成 tok/s | 文字 tg（原 → 載 mmproj） | 文字 pp8k（原 → 載 mmproj） | 最低剩%（文字／看圖，原） | wired GB（文字，原） |", "|" + "---|" * 13]
 for r in sorted(VR, key=lambda r: r["id"]):
     if "skipped" in r: out.append(f'| {r["id"]} | 起不來：{r["skipped"]} |' + " |" * 11); continue
     out.append(f'| {r["id"]} | {r["model"]}／{r["variant"]}／{r["engine"]} | {r["correct"]}/{r["n"]} | {r["ocr"]} | {r["chart"]} | {r["ui"]} | {r["photo"]} | {r["ttft"]} | {r["vtg"]} | '

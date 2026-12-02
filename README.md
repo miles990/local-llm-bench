@@ -62,7 +62,9 @@ Mac mini（Apple M6、32GB）上跑本機模型的實測。每顆模型用最適
 | 讀長 prompt | 最好 | LFM2.5-24B-A2B 官方／MLX 4bit／mlx-lm（`lfm25.mlx`）。合格條件：工具 ≥ 23/24（這項沒有獨立品質指標） | 工具 23/24；中文品質 3、小說 2.5 | 讀 8k 2686 tok/s |
 | | 最快（8k 首字） | 同上 | | 8k 首字 3.01s |
 | | 次選 | `qwen36.splash` | 工具 24/24、中文品質 4.5 | 讀 8k 2343 tok/s、首字 3.29s |
-| 看圖 | — | **測項補測中。** Gemma 4 無審查、Qwen3.6 無審查、Inkling 都有 mmproj；Splash 1.7.4 也支援看圖，主表的 Splash 組合加 `--language-only` 是這個 repo 的測試設定（`scripts/serve.sh`），不是 Splash 的限制 | | 沒有數字 |
+| 看圖 | 最好 | 8 組全部 36/36（OCR 9/9、圖表 9/9、UI 9/9、照片 9/9），**分不出高下**：Gemma 4 無審查、Qwen3.6 無審查（llama.cpp、Splash、Splash 8G）、Inkling 官方與無審查（llama.cpp、Splash）。這套題對這幾顆太簡單 | 答對 36/36 | 第一個 token 最短的是 `vqwen-unc.splash` 0.38s |
+| | 最快（合格＝答對 ≥ 33/36） | Qwen3.6 無審查／IQ4_XS／Splash 全專家＋mmproj（`vqwen-unc.splash`） | 36/36 | 第一個 token 0.38s、整題 0.46s、119 tok/s |
+| | 次快 | Inkling／Splash＋mmproj（官方 0.53s·59 tok/s；無審查 0.54s·62 tok/s）；llama.cpp 上最快是 Gemma 4 無審查 1.09s·65 tok/s | 36/36 | |
 | 常駐後備 | 最好 | S6：Qwen3.6 無審查（Splash 限 8G）＋ Bonsai 無審查（PrismML）。合格條件：兩顆都能回應、第一顆 Pi 簡單 3/3 | 最低剩 11%、Pi 簡單 3/3 | 單獨 80.4／20.0 tok/s；同時生成 26.4／20.1 |
 | | 最快 | 同上（合格的只有 S6 和 S1） | 同上 | 同時生成第一顆 26.4 tok/s |
 | | 另一組合格的 | S1：Gemma 無審查（llama.cpp）＋ Bonsai 無審查 | 最低剩 7%、Pi 簡單 3/3 | 單獨 55.9／20.2；同時生成 13.4／20.4 |
@@ -72,6 +74,37 @@ Mac mini（Apple M6、32GB）上跑本機模型的實測。每顆模型用最適
 - 分用途（聊天／小說用 Qwen，寫程式換 Inkling）跟上面的差別：寫程式的程式題 2/3→3/3、Pi 多檔 49s→29s；代價是 Splash 不能同時載兩顆（Inkling 要 ≥12.7GB），換一次要等 9–18 秒載入。
 - 目前 main（`gemma4-unc.llama`）：生成 55.6 tok/s、Pi 簡單 3/3·67s、Pi 多檔 2/3·326s、中文品質 3.5、小說品質 4.0。
 - Inkling 關不掉思考，聊天首字 2.2–4.4s（含思考），所以沒有進聊天名單。
+
+### 看圖（Gemma、Qwen、Inkling 都能看，Splash 也能）
+
+測項：12 題，4 類各 3 題（中文截圖 OCR、圖表判讀、UI 截圖描述、照片物件辨識），每題都有標準答案，每個設定跑 3 輪＝36 次。題目、答案、圖片在 [prompts/vision/](prompts/vision/)（`vision.json` 有標準答案和比對規則；前 9 張圖是 `scripts/make-vision-images.py` 畫的，3 張照片是公有領域，來源在 `SOURCES.md`）；程式是 `scripts/vision.py`，一鍵跑是 `scripts/vision-run.sh <id>`。每次請求前面加隨機字串，避免吃到提示快取，所以「第一個 token」包含讀圖時間。llama.cpp 加 `--mmproj`；Splash 加 `--mmproj`、拿掉 `--language-only`。
+
+| 設定 | 答對 | OCR／圖表／UI／照片 | 第一個 token | 看圖生成 | 文字 tg：沒掛 mmproj → 掛了 | 文字 pp8k：沒掛 → 掛了 | 最低剩%：沒掛 → 掛了（看圖時） |
+|---|---|---|---|---|---|---|---|
+| Qwen3.6 無審查／Splash 全專家 | 36/36 | 9/9 各類 | 0.38s | 119.3 tok/s | 93.4 → 94.9 | 2004 → 2071 | 14 → 19（14） |
+| Qwen3.6 無審查／Splash 限 8G | 36/36 | 9/9 各類 | 1.54s | 60.6 tok/s | 75.8 → 75.0 | 1981 → 1961 | 43 → 43（39） |
+| Qwen3.6 無審查／llama.cpp | 36/36 | 9/9 各類 | 1.27s | 69.0 tok/s | 60.5 → 58.4 | 1051 → 1055 | 13 → 17（10） |
+| Inkling 官方／Splash | 36/36 | 9/9 各類 | 0.53s | 59.0 tok/s | 51.6 → 47.8 | 991 → 952 | 18 → 26（18） |
+| Inkling 無審查／Splash | 36/36 | 9/9 各類 | 0.54s | 61.7 tok/s | 52.0 → 49.0 | 963 → 969 | 25 → 34（26） |
+| Inkling 官方／llama.cpp | 36/36 | 9/9 各類 | 2.01s | 28.6 tok/s | 28.9 → 27.8 | 230 → 228 | 10 → 7（9） |
+| Inkling 無審查／llama.cpp | 36/36 | 9/9 各類 | 1.92s | 29.7 tok/s | 29.1 → 29.7 | 231 → 231 | 13 → 28（12） |
+| Gemma 4 無審查／llama.cpp（現在的 main） | 36/36 | 9/9 各類 | 1.09s | 64.6 tok/s | 55.6 → 56.2 | 1038 → 1038 | 18 → 22（14） |
+
+- **正確率沒有差別**：8 組全部 36/36。這套題太簡單，分不出誰比較會看圖。想比的話要換更難的題（小字、密集表格、多張圖）。
+- **看圖速度差在引擎**：Splash＋DFlash2 的第一個 token 比 llama.cpp 快 3 倍（Qwen 0.38 vs 1.27s；Inkling 0.53 vs 2.01s）。Splash 限 8G 的專家會讓讀圖變慢（1.54s），因為讀圖那段要把還沒進記憶體的專家調進來。
+- **Qwen 改 llama.cpp 加 mmproj 的文字速度**：生成 60.5 → 58.4 tok/s（−3%），讀 8k 提示 1051 → 1055，沒差。對照 Splash（加 mmproj、沒有 `--language-only`）：生成 94.9、讀 8k 2071，跟原本 `--language-only` 的 93.4／2004 一樣。所以掛上 mmproj 對文字速度和記憶體沒有可見的影響，本表「最低剩%」是不同次跑的結果，差幾個百分點是雜訊。
+- 第一輪我把照片題問成「男孩旁邊是什麼交通工具」，Qwen 回答「汽車」（右邊真的有一輛老車），是題目有歧義。改成「男孩手扶著的是什麼交通工具」之後 8 組全部重跑；第一輪結果留在 `results/raw/vision/first-pass-ambiguous-bicycle-question/`。
+- 照片題的貓那張其實是石版畫，不是照片（來源有標）。
+
+### 為什麼先前說 Splash 不能看圖：是我們的測試設定，不是 Splash 的限制
+
+Splash 1.7.4 支援看圖：
+- `splash serve --help` 有 `--mmproj FILE`（本機 GGUF 的視覺投影檔，要搭配 `--model-dir`）和 `--max-image-pixels`。
+- `--language-only` 的說明是「skip vision preparation and loading; image and PDF input is refused」。開了它，伺服器對圖片請求回 400「this model is serving without vision」（原始碼 `server/chat_messages.py`）。同時給 `--mmproj` 和 `--language-only` 會直接報錯（`install/launcher.py`）。
+- GGUF 模型沒給 `--mmproj` 時只跑文字。MLX 模型的視覺權重在檢查點裡，預設就開。
+- Splash 引擎有 `vision-check` 子指令（`splash vision-check gguf gguf CONFIG ROOT`），載入時會做同樣的視覺權重檢查（`install/upstream.py` 的 `check_vision`）。我沒有單獨跑 `vision-check`（它要目標的 config 和視覺塔路徑），而是直接載入：Qwen 和 Inkling 的 mmproj 載入都沒報錯，日誌有 `vision_patchify`、`vision_qkv_prepare` 等 Metal pipeline，圖片請求也都答對。
+
+`scripts/serve.sh` 當初寫死了 `--language-only`，目的只是讓主表的文字測試條件單純（不載視覺權重）。這是這個 repo 的測試選擇，所以主表裡的 Splash 數字都是文字模式。現在 `serve.sh` 有環境變數 `SPLASH_MMPROJ=<檔案>`，設了就改用 `--mmproj`、不加 `--language-only`。Alex 正在用的 Splash（qwen）也沒有加 `--language-only`。
 
 ### 常駐設定（32GB 裡同時載幾顆）
 
@@ -149,7 +182,7 @@ sudo sysctl iogpu.wired_limit_mb=28672   # 28GB，重開機還原；留 4GB 給�
 2. llama.cpp：`-fa on`，context 32k，KV 保持 f16，batch 預設，能用就加 MTP 頭。
 3. 記憶體不夠時，先用 Splash 的 `--expert-memory 8G`，不要用 llama.cpp 的 `n-cpu-moe`。
 4. 別同時載兩顆大模型。要常駐，用 S6（Qwen Splash 8G ＋ Bonsai）。
-5. 目前 main（Gemma 4 26B-A4B 無審查，llama.cpp）**沒有動**。如果只看文字聊天和寫程式，Qwen3.6 無審查 on Splash（聊天中文品質 4.5 vs 3.5、Pi 多檔 3/3·29–49s vs 2/3·326s、生成 76–93 vs 55.6 tok/s）都比較好；看圖要看補測結果，Splash 並不是不能看圖。**等 Alex 決定，沒有自動切。**
+5. 目前 main（Gemma 4 26B-A4B 無審查，llama.cpp）**沒有動**。如果只看文字聊天和寫程式，Qwen3.6 無審查 on Splash（聊天中文品質 4.5 vs 3.5、Pi 多檔 3/3·29–49s vs 2/3·326s、生成 76–93 vs 55.6 tok/s）都比較好；看圖三顆都 36/36（見「看圖」），Gemma 不是唯一能看圖的。**等 Alex 決定，沒有自動切。**
 
 ## 測量限制（誠實寫在這）
 
