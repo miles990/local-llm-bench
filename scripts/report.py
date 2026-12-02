@@ -6,6 +6,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROO
 Q = json.load(open("results/quality.json")) if os.path.exists("results/quality.json") else {}
 WEIGHTS = {"chat_voice": 0.25, "coding_agent": 0.35, "novel": 0.15, "speed": 0.15, "memory": 0.10}
 rows, skipped = [], []
+FALSE_SIMP = {"件"}  # exists in Traditional too; early runs flagged it by mistake
+def zh_bad(z):
+    return sum(1 for x in z["runs"] if "error" in x or x.get("empty") or x.get("leak") or (set(x.get("simplified_chars") or []) - FALSE_SIMP))
 for p in sorted(glob.glob("results/raw/*.json")):
     d = json.load(open(p))
     if "skipped" in d: skipped.append(d); continue
@@ -22,7 +25,7 @@ for p in sorted(glob.glob("results/raw/*.json")):
         ttft=pm.get("ttft_short_s"), pp=pm.get("pp_short_tps"), pp8k=pm.get("pp_8k_tps"), ttft8k=pm.get("ttft_8k_s"), tg=pm.get("tg_tps"),
         tools=(c.get("tools") or {}).get("score"), coding=(c.get("coding") or {}).get("score"), coding_s=(c.get("coding") or {}).get("median_wall_s"),
         pi_easy=pe["passed"], pi_easy_s=pe["median_wall_s"], pi_multi=pmu["passed"], pi_multi_s=pmu["median_wall_s"],
-        zh_ttfc=zh.get("median_ttfc_s"), zh_bad=f'{zh.get("bad_replies")}/{zh.get("n")}' if zh else None,
+        zh_ttfc=zh.get("median_ttfc_s"), zh_bad=f'{zh_bad(zh)}/{zh.get("n")}' if zh else None,
         novel_chars=nv.get("median_chars"), novel_tg=nv.get("median_tg_tps"),
         q_zh=(Q.get(d["id"]) or {}).get("zh"), q_novel=(Q.get(d["id"]) or {}).get("novel"), frac=frac))
 best = lambda k: max([r[k] for r in rows if r[k]] or [1])

@@ -18,3 +18,4 @@ bonsai.mlx|Ternary-Bonsai 2.5 27B|official|MLX 2bit 8.6GB|mlx|models/bench-v2/Te
 lfm25.llama|LFM2.5-24B-A2B|official|UD-Q4_K_XL 14.9GB|llama|models/candidates/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf|-fa on|{}|{"thinking_budget_tokens":0}|-
 lfm25.mlx|LFM2.5-24B-A2B|official|MLX 4bit 13.6GB|mlx|models/bench-v2/LFM2.5-24B-A2B-MLX-4bit|-|{}|{}|-
 lfm25-unc.llama|LFM2.5-24B-A2B|uncensored (AtomicChat)|Q4_K_M 15.4GB|llama|models/bench-v2/LFM2.5-24B-A2B-Uncensored-GGUF/LFM2.5-24B-A2B-Uncensored-AD-Q4_K_M.gguf|-fa on|{}|{"thinking_budget_tokens":0}|-
+qwen36-unc.splash8g|Qwen3.6-35B-A3B|uncensored (HauhauCS Aggressive)|IQ4_XS 19.6GB|splash|__QWEN_UNC__|--expert-memory 8G|{}|{"reasoning_effort":"none"}|.llm/models/splash/Qwen3.6-35B-A3B-DFlash2

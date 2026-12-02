@@ -156,7 +156,7 @@ def coding():
 # ---------- zh-TW chat ----------
 # characters that only exist in Simplified Chinese (common ones); any hit = not proper zh-TW
 SIMP = set("这个们说时为对没还么过来发经点种动现实问题让觉样着里头钱买卖东车开关门见长应该听讲话认识记录办业务电脑网络软软件饭汤鸡鱼面条热凉写读学习书报纸边远进运动后边几乐欢气脑")
-SIMP -= set("面里着")  # shared with Traditional usage
+SIMP -= set("面里着件")  # shared with Traditional usage
 def zh():
     Z = json.load(open(os.path.join(P, "zh-chat.json"))); out = []
     for i in range(A.reps):

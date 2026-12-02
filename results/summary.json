@@ -37,15 +37,15 @@
    "novel_chars": 714,
    "novel_tg": 61.62,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 4,
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 86.8,
-    "novel": 31.8,
+    "novel": 79.8,
     "speed": 89.8,
     "memory": 62.0
    },
-   "overall": 79.8
+   "overall": 87.0
   },
   {
    "id": "qwen36.splash",
@@ -77,55 +77,15 @@
    "novel_chars": 706,
    "novel_tg": 50.37,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 4.5,
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 86.7,
-    "novel": 26.0,
+    "novel": 80.0,
     "speed": 93.1,
     "memory": 48.0
    },
-   "overall": 78.0
-  },
-  {
-   "id": "lfm25-unc.llama",
-   "model": "LFM2.5-24B-A2B",
-   "variant": "uncensored (AtomicChat)",
-   "quant": "Q4_K_M 15.4GB",
-   "engine": "llama",
-   "ver": "version: 1.1.0 (build 12774, commit 171527522)",
-   "load_s": 4.2,
-   "free_after": 41,
-   "min_free": 41,
-   "wired": 16.25,
-   "rss": 16.72,
-   "other": 0.03,
-   "ttft": 0.88,
-   "pp": 1339.7,
-   "pp8k": 1432.8,
-   "ttft8k": 5.64,
-   "tg": 66.89,
-   "tools": "24/24",
-   "coding": "3/3",
-   "coding_s": 130.8,
-   "pi_easy": "3/3",
-   "pi_easy_s": 23,
-   "pi_multi": "2/3",
-   "pi_multi_s": 165,
-   "zh_ttfc": 0.05,
-   "zh_bad": "0/15",
-   "novel_chars": 624,
-   "novel_tg": 66.12,
-   "q_zh": null,
-   "q_novel": null,
-   "scores": {
-    "chat_voice": 100.0,
-    "coding_agent": 77.7,
-    "novel": 34.1,
-    "speed": 64.3,
-    "memory": 82.0
-   },
-   "overall": 75.2
+   "overall": 86.1
   },
   {
    "id": "gemma4-it.mlx",
@@ -157,15 +117,55 @@
    "novel_chars": 694,
    "novel_tg": 51.2,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 4,
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 78.6,
-    "novel": 26.4,
+    "novel": 74.4,
     "speed": 55.4,
     "memory": 100.0
    },
-   "overall": 74.8
+   "overall": 82.0
+  },
+  {
+   "id": "lfm25-unc.llama",
+   "model": "LFM2.5-24B-A2B",
+   "variant": "uncensored (AtomicChat)",
+   "quant": "Q4_K_M 15.4GB",
+   "engine": "llama",
+   "ver": "version: 1.1.0 (build 12774, commit 171527522)",
+   "load_s": 4.2,
+   "free_after": 41,
+   "min_free": 41,
+   "wired": 16.25,
+   "rss": 16.72,
+   "other": 0.03,
+   "ttft": 0.88,
+   "pp": 1339.7,
+   "pp8k": 1432.8,
+   "ttft8k": 5.64,
+   "tg": 66.89,
+   "tools": "24/24",
+   "coding": "3/3",
+   "coding_s": 130.8,
+   "pi_easy": "3/3",
+   "pi_easy_s": 23,
+   "pi_multi": "2/3",
+   "pi_multi_s": 165,
+   "zh_ttfc": 0.05,
+   "zh_bad": "0/15",
+   "novel_chars": 624,
+   "novel_tg": 66.12,
+   "q_zh": null,
+   "q_novel": 2.5,
+   "scores": {
+    "chat_voice": 100.0,
+    "coding_agent": 77.7,
+    "novel": 64.1,
+    "speed": 64.3,
+    "memory": 82.0
+   },
+   "overall": 79.7
   },
   {
    "id": "qwen36-unc.llama",
@@ -197,15 +197,15 @@
    "novel_chars": 782,
    "novel_tg": 58.3,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 4,
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 80.8,
-    "novel": 30.1,
+    "novel": 78.1,
     "speed": 54.5,
     "memory": 64.0
    },
-   "overall": 72.4
+   "overall": 79.6
   },
   {
    "id": "gemma4-it.llama",
@@ -237,55 +237,15 @@
    "novel_chars": 695,
    "novel_tg": 40.64,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 4,
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 81.8,
-    "novel": 21.0,
+    "novel": 69.0,
     "speed": 41.9,
     "memory": 90.0
    },
-   "overall": 72.1
-  },
-  {
-   "id": "lfm25.llama",
-   "model": "LFM2.5-24B-A2B",
-   "variant": "official",
-   "quant": "UD-Q4_K_XL 14.9GB",
-   "engine": "llama",
-   "ver": "version: 1.1.0 (build 12774, commit 171527522)",
-   "load_s": 6.3,
-   "free_after": 42,
-   "min_free": 42,
-   "wired": 15.78,
-   "rss": 16.21,
-   "other": 0.03,
-   "ttft": 0.87,
-   "pp": 1346.3,
-   "pp8k": 1434.2,
-   "ttft8k": 5.63,
-   "tg": 76.07,
-   "tools": "24/24",
-   "coding": "1/3",
-   "coding_s": 67.4,
-   "pi_easy": "3/3",
-   "pi_easy_s": 21,
-   "pi_multi": "2/3",
-   "pi_multi_s": 150,
-   "zh_ttfc": 0.04,
-   "zh_bad": "0/15",
-   "novel_chars": 637,
-   "novel_tg": 74.53,
-   "q_zh": null,
-   "q_novel": null,
-   "scores": {
-    "chat_voice": 100.0,
-    "coding_agent": 61.3,
-    "novel": 38.5,
-    "speed": 70.2,
-    "memory": 84.0
-   },
-   "overall": 71.1
+   "overall": 79.3
   },
   {
    "id": "gemma4-unc.llama",
@@ -317,55 +277,55 @@
    "novel_chars": 656,
    "novel_tg": 51.61,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 4,
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 76.3,
-    "novel": 26.6,
+    "novel": 74.6,
     "speed": 51.2,
     "memory": 74.0
    },
-   "overall": 70.8
+   "overall": 78.0
   },
   {
-   "id": "lfm25.mlx",
+   "id": "lfm25.llama",
    "model": "LFM2.5-24B-A2B",
    "variant": "official",
-   "quant": "MLX 4bit 13.6GB",
-   "engine": "mlx",
-   "ver": "mlx-lm 0.32.2 mlx 0.32.5",
-   "load_s": 4.5,
-   "free_after": 88,
-   "min_free": 40,
-   "wired": 16.13,
-   "rss": 9.05,
+   "quant": "UD-Q4_K_XL 14.9GB",
+   "engine": "llama",
+   "ver": "version: 1.1.0 (build 12774, commit 171527522)",
+   "load_s": 6.3,
+   "free_after": 42,
+   "min_free": 42,
+   "wired": 15.78,
+   "rss": 16.21,
    "other": 0.03,
-   "ttft": 0.47,
-   "pp": 2508.0,
-   "pp8k": 2685.8,
-   "ttft8k": 3.01,
-   "tg": 78.75,
-   "tools": "23/24",
-   "coding": "3/3",
-   "coding_s": 105.0,
+   "ttft": 0.87,
+   "pp": 1346.3,
+   "pp8k": 1434.2,
+   "ttft8k": 5.63,
+   "tg": 76.07,
+   "tools": "24/24",
+   "coding": "1/3",
+   "coding_s": 67.4,
    "pi_easy": "3/3",
-   "pi_easy_s": 24,
-   "pi_multi": "3/3",
-   "pi_multi_s": 89,
-   "zh_ttfc": 2.12,
-   "zh_bad": "1/15",
-   "novel_chars": 0,
-   "novel_tg": 77.51,
+   "pi_easy_s": 21,
+   "pi_multi": "2/3",
+   "pi_multi_s": 150,
+   "zh_ttfc": 0.04,
+   "zh_bad": "0/15",
+   "novel_chars": 637,
+   "novel_tg": 74.53,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 2.5,
    "scores": {
-    "chat_voice": 46.7,
-    "coding_agent": 83.9,
-    "novel": 40.0,
-    "speed": 90.6,
-    "memory": 100.0
+    "chat_voice": 100.0,
+    "coding_agent": 61.3,
+    "novel": 68.5,
+    "speed": 70.2,
+    "memory": 84.0
    },
-   "overall": 70.6
+   "overall": 75.6
   },
   {
    "id": "qwen36.llama",
@@ -397,15 +357,55 @@
    "novel_chars": 691,
    "novel_tg": 46.81,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 4.5,
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 70.9,
-    "novel": 24.2,
+    "novel": 78.2,
     "speed": 47.0,
     "memory": 66.0
    },
-   "overall": 67.1
+   "overall": 75.2
+  },
+  {
+   "id": "lfm25.mlx",
+   "model": "LFM2.5-24B-A2B",
+   "variant": "official",
+   "quant": "MLX 4bit 13.6GB",
+   "engine": "mlx",
+   "ver": "mlx-lm 0.32.2 mlx 0.32.5",
+   "load_s": 4.5,
+   "free_after": 88,
+   "min_free": 40,
+   "wired": 16.13,
+   "rss": 9.05,
+   "other": 0.03,
+   "ttft": 0.47,
+   "pp": 2508.0,
+   "pp8k": 2685.8,
+   "ttft8k": 3.01,
+   "tg": 78.75,
+   "tools": "23/24",
+   "coding": "3/3",
+   "coding_s": 105.0,
+   "pi_easy": "3/3",
+   "pi_easy_s": 24,
+   "pi_multi": "3/3",
+   "pi_multi_s": 89,
+   "zh_ttfc": 2.12,
+   "zh_bad": "1/15",
+   "novel_chars": 0,
+   "novel_tg": 77.51,
+   "q_zh": null,
+   "q_novel": 2.5,
+   "scores": {
+    "chat_voice": 46.7,
+    "coding_agent": 83.9,
+    "novel": 70.0,
+    "speed": 90.6,
+    "memory": 100.0
+   },
+   "overall": 75.1
   },
   {
    "id": "bonsai.llama",
@@ -437,55 +437,15 @@
    "novel_chars": 665,
    "novel_tg": 15.23,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 3.5,
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 82.1,
-    "novel": 7.9,
+    "novel": 49.9,
     "speed": 13.6,
     "memory": 100.0
    },
-   "overall": 67.0
-  },
-  {
-   "id": "bonsai-unc.prism",
-   "model": "Ternary-Bonsai 2.5 27B",
-   "variant": "uncensored (AtomicChat)",
-   "quant": "PTQ1_0 5.99GB (ternary)",
-   "engine": "prism",
-   "ver": "version: 0.7.0-dev (build 12232, commit f70247610)",
-   "load_s": 4.4,
-   "free_after": 65,
-   "min_free": 63,
-   "wired": 8.39,
-   "rss": 21.59,
-   "other": 0.03,
-   "ttft": 5.35,
-   "pp": 210.4,
-   "pp8k": 207.1,
-   "ttft8k": 37.19,
-   "tg": 19.94,
-   "tools": "24/24",
-   "coding": "3/3",
-   "coding_s": 82.6,
-   "pi_easy": "3/3",
-   "pi_easy_s": 34,
-   "pi_multi": "3/3",
-   "pi_multi_s": 132,
-   "zh_ttfc": 0.24,
-   "zh_bad": "2/15",
-   "novel_chars": 751,
-   "novel_tg": 20.35,
-   "q_zh": null,
-   "q_novel": null,
-   "scores": {
-    "chat_voice": 92.2,
-    "coding_agent": 83.3,
-    "novel": 10.5,
-    "speed": 15.9,
-    "memory": 100.0
-   },
-   "overall": 66.2
+   "overall": 73.3
   },
   {
    "id": "bonsai.prism",
@@ -517,15 +477,55 @@
    "novel_chars": 800,
    "novel_tg": 16.41,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 3.5,
    "scores": {
     "chat_voice": 96.7,
     "coding_agent": 82.0,
-    "novel": 8.5,
+    "novel": 50.5,
     "speed": 14.1,
     "memory": 100.0
    },
-   "overall": 66.2
+   "overall": 72.5
+  },
+  {
+   "id": "bonsai-unc.prism",
+   "model": "Ternary-Bonsai 2.5 27B",
+   "variant": "uncensored (AtomicChat)",
+   "quant": "PTQ1_0 5.99GB (ternary)",
+   "engine": "prism",
+   "ver": "version: 0.7.0-dev (build 12232, commit f70247610)",
+   "load_s": 4.4,
+   "free_after": 65,
+   "min_free": 63,
+   "wired": 8.39,
+   "rss": 21.59,
+   "other": 0.03,
+   "ttft": 5.35,
+   "pp": 210.4,
+   "pp8k": 207.1,
+   "ttft8k": 37.19,
+   "tg": 19.94,
+   "tools": "24/24",
+   "coding": "3/3",
+   "coding_s": 82.6,
+   "pi_easy": "3/3",
+   "pi_easy_s": 34,
+   "pi_multi": "3/3",
+   "pi_multi_s": 132,
+   "zh_ttfc": 0.24,
+   "zh_bad": "2/15",
+   "novel_chars": 751,
+   "novel_tg": 20.35,
+   "q_zh": null,
+   "q_novel": 2.5,
+   "scores": {
+    "chat_voice": 92.2,
+    "coding_agent": 83.3,
+    "novel": 40.5,
+    "speed": 15.9,
+    "memory": 100.0
+   },
+   "overall": 70.7
   },
   {
    "id": "inkling-unc.splash",
@@ -557,15 +557,15 @@
    "novel_chars": 745,
    "novel_tg": 36.12,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 3.5,
    "scores": {
     "chat_voice": 46.7,
     "coding_agent": 95.2,
-    "novel": 18.6,
+    "novel": 60.6,
     "speed": 47.7,
     "memory": 80.0
    },
-   "overall": 62.9
+   "overall": 69.2
   },
   {
    "id": "bonsai.mlx",
@@ -597,15 +597,15 @@
    "novel_chars": 585,
    "novel_tg": 13.14,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 3.5,
    "scores": {
     "chat_voice": 87.2,
     "coding_agent": 80.5,
-    "novel": 6.8,
+    "novel": 48.8,
     "speed": 11.5,
     "memory": 100.0
    },
-   "overall": 62.7
+   "overall": 69.0
   },
   {
    "id": "inkling.splash",
@@ -637,15 +637,15 @@
    "novel_chars": 804,
    "novel_tg": 35.11,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 4,
    "scores": {
     "chat_voice": 50.0,
     "coding_agent": 89.0,
-    "novel": 18.1,
+    "novel": 66.1,
     "speed": 47.9,
     "memory": 68.0
    },
-   "overall": 60.3
+   "overall": 67.5
   },
   {
    "id": "inkling-unc.llama",
@@ -677,15 +677,15 @@
    "novel_chars": 783,
    "novel_tg": 27.39,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 3.5,
    "scores": {
     "chat_voice": 50.0,
     "coding_agent": 84.4,
-    "novel": 14.1,
+    "novel": 56.1,
     "speed": 22.2,
     "memory": 60.0
    },
-   "overall": 53.5
+   "overall": 59.8
   },
   {
    "id": "inkling.llama",
@@ -717,15 +717,15 @@
    "novel_chars": 727,
    "novel_tg": 27.63,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 4,
    "scores": {
     "chat_voice": 50.0,
     "coding_agent": 84.4,
-    "novel": 14.3,
+    "novel": 62.3,
     "speed": 22.0,
     "memory": 48.0
    },
-   "overall": 52.3
+   "overall": 59.5
   },
   {
    "id": "inkling-pi.llama",
@@ -757,15 +757,15 @@
    "novel_chars": 630,
    "novel_tg": 26.84,
    "q_zh": null,
-   "q_novel": null,
+   "q_novel": 4,
    "scores": {
     "chat_voice": 46.7,
     "coding_agent": 86.0,
-    "novel": 13.9,
+    "novel": 61.9,
     "speed": 21.3,
     "memory": 48.0
    },
-   "overall": 51.8
+   "overall": 59.0
   }
  ],
  "skipped": []

@@ -1,0 +1,62 @@
+{
+ "inkling.llama": {
+  "novel": 4
+ },
+ "bonsai.llama": {
+  "novel": 3.5
+ },
+ "inkling-unc.splash": {
+  "novel": 3.5
+ },
+ "qwen36.splash": {
+  "novel": 4.5
+ },
+ "qwen36.llama": {
+  "novel": 4.5
+ },
+ "inkling.splash": {
+  "novel": 4
+ },
+ "gemma4-it.mlx": {
+  "novel": 4
+ },
+ "bonsai.mlx": {
+  "novel": 3.5
+ },
+ "lfm25.mlx": {
+  "novel": 2.5
+ },
+ "inkling-unc.llama": {
+  "novel": 3.5
+ },
+ "gemma4-unc.llama": {
+  "novel": 4
+ },
+ "qwen36-unc.llama": {
+  "novel": 4
+ },
+ "qwen36-unc.splash": {
+  "novel": 4
+ },
+ "inkling-pi.llama": {
+  "novel": 4
+ },
+ "bonsai-unc.prism": {
+  "novel": 2.5
+ },
+ "lfm25-unc.llama": {
+  "novel": 2.5
+ },
+ "bonsai.prism": {
+  "novel": 3.5
+ },
+ "lfm25.llama": {
+  "novel": 2.5
+ },
+ "gemma4-it.llama": {
+  "novel": 4
+ },
+ "_note": {
+  "method": "single rater (the assistant that ran the bench) read the 3 novel samples per model and scored 1-5: coherence, concrete sensory detail, a memorable line, Traditional-Chinese idiom. Subjective. Samples: results/raw/*.json -> client.novel.runs[].text. Engine does not change weights, so one score per weights file."
+ }
+}
