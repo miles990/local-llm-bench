@@ -1,0 +1,42 @@
+{
+ "set": "S4",
+ "combos": [
+  "gemma4-unc.llama",
+  "inkling.llama"
+ ],
+ "failed": "gemma4-unc.llama failed to start (port 8899)",
+ "log_tail": "del. its type will be overridden 0.00.299.900 W load: '</s>' is a normal token here, removing it from EOG list 0.03.524.804 I cmn          init: llama threadpool init, n_threads = 2 0.03.601.643 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false' 0.03.606.857 I srv  server_run_i: model loaded 0.03.606.882 I srv  server_on_li: listening on http://127.0.0.1:8899 ",
+ "mem": {
+  "samples": 3,
+  "baseline": {
+   "t": 1796204295.9,
+   "free_pct": 89,
+   "wired_gb": 2.68,
+   "rss_gb": 0.04,
+   "other_llm_gb": 0.03
+  },
+  "marks": {
+   "mark0": {
+    "t": 1796204297.8,
+    "free_pct": 88,
+    "wired_gb": 2.69,
+    "rss_gb": 3.26,
+    "other_llm_gb": 0.03
+   }
+  },
+  "min_free_pct": 88,
+  "peak_wired_gb": 2.69,
+  "peak_wired_delta_gb": 0.01,
+  "peak_rss_gb": 3.5,
+  "max_other_llm_gb": 0.03,
+  "series": [
+   {
+    "t": 1796204295.9,
+    "free_pct": 89,
+    "wired_gb": 2.68,
+    "rss_gb": 0.04,
+    "other_llm_gb": 0.03
+   }
+  ]
+ }
+}
