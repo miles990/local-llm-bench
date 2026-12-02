@@ -7,123 +7,123 @@
  "engine": "llama",
  "mmproj": "~/.llm/models/mmproj/mmproj-Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-f16.gguf",
  "mmproj_bytes": 1193058368,
- "load_s": 1.2,
+ "load_s": 5.4,
  "server_args": "-fa on --mmproj ~/.llm/models/mmproj/mmproj-Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-f16.gguf",
  "text": {
   "short": [
    {
-    "prompt_tokens": 1093,
+    "prompt_tokens": 1094,
     "completion_tokens": 16,
     "chunks": 16,
-    "ttft_s": 1.048,
-    "total_s": 1.34,
-    "pp_tps": 1043.4
+    "ttft_s": 1.125,
+    "total_s": 1.41,
+    "pp_tps": 972.8
    },
    {
     "prompt_tokens": 1094,
     "completion_tokens": 16,
     "chunks": 16,
-    "ttft_s": 1.053,
-    "total_s": 1.35,
-    "pp_tps": 1038.7
+    "ttft_s": 1.052,
+    "total_s": 1.34,
+    "pp_tps": 1040.0
    },
    {
-    "prompt_tokens": 1095,
+    "prompt_tokens": 1094,
     "completion_tokens": 16,
     "chunks": 16,
-    "ttft_s": 1.055,
-    "total_s": 1.35,
-    "pp_tps": 1038.3
+    "ttft_s": 1.379,
+    "total_s": 1.67,
+    "pp_tps": 793.2
    }
   ],
   "long8k": [
    {
-    "prompt_tokens": 7478,
+    "prompt_tokens": 7476,
     "completion_tokens": 16,
     "chunks": 16,
-    "ttft_s": 7.225,
-    "total_s": 7.54,
-    "pp_tps": 1034.9
+    "ttft_s": 7.201,
+    "total_s": 7.51,
+    "pp_tps": 1038.1
    },
    {
-    "prompt_tokens": 7475,
+    "prompt_tokens": 7476,
     "completion_tokens": 16,
     "chunks": 16,
-    "ttft_s": 7.215,
-    "total_s": 7.53,
-    "pp_tps": 1036.0
+    "ttft_s": 7.206,
+    "total_s": 7.52,
+    "pp_tps": 1037.5
    },
    {
-    "prompt_tokens": 7474,
+    "prompt_tokens": 7477,
     "completion_tokens": 16,
     "chunks": 16,
-    "ttft_s": 7.222,
-    "total_s": 7.53,
-    "pp_tps": 1034.8
+    "ttft_s": 7.336,
+    "total_s": 7.65,
+    "pp_tps": 1019.2
    }
   ],
   "gen": [
    {
-    "prompt_tokens": 72,
+    "prompt_tokens": 73,
     "completion_tokens": 256,
     "chunks": 256,
-    "ttft_s": 0.17,
-    "total_s": 4.77,
-    "pp_tps": 424.5,
-    "tg_tps": 55.43
+    "ttft_s": 0.177,
+    "total_s": 4.7,
+    "pp_tps": 412.2,
+    "tg_tps": 56.34
    },
    {
     "prompt_tokens": 73,
     "completion_tokens": 256,
     "chunks": 256,
-    "ttft_s": 0.17,
-    "total_s": 4.78,
-    "pp_tps": 429.2,
-    "tg_tps": 55.26
+    "ttft_s": 0.188,
+    "total_s": 4.73,
+    "pp_tps": 388.3,
+    "tg_tps": 56.15
    },
    {
-    "prompt_tokens": 75,
+    "prompt_tokens": 73,
     "completion_tokens": 256,
     "chunks": 256,
-    "ttft_s": 0.17,
-    "total_s": 4.74,
-    "pp_tps": 442.0,
-    "tg_tps": 55.75
+    "ttft_s": 0.202,
+    "total_s": 4.83,
+    "pp_tps": 361.8,
+    "tg_tps": 55.1
    }
   ],
   "median": {
-   "ttft_short_s": 1.05,
-   "pp_short_tps": 1038.7,
-   "pp_8k_tps": 1034.9,
-   "ttft_8k_s": 7.22,
-   "tg_tps": 55.43,
+   "ttft_short_s": 1.12,
+   "pp_short_tps": 972.8,
+   "pp_8k_tps": 1037.5,
+   "ttft_8k_s": 7.21,
+   "tg_tps": 56.15,
    "prompt_tokens_short": 1094,
-   "prompt_tokens_8k": 7475
+   "prompt_tokens_8k": 7476
   }
  },
  "mem_text": {
-  "samples": 47,
+  "samples": 51,
   "baseline": {
-   "t": 1796210081.2,
-   "free_pct": 86,
-   "wired_gb": 2.93,
+   "t": 1796210667.8,
+   "free_pct": 85,
+   "wired_gb": 4.08,
    "rss_gb": 0.02,
-   "other_llm_gb": 0.03
+   "other_llm_gb": 1.19
   },
   "marks": {
    "mark0": {
-    "t": 1796210087.4,
-    "free_pct": 37,
-    "wired_gb": 19.44,
-    "rss_gb": 16.45,
-    "other_llm_gb": 0.03
+    "t": 1796210678.2,
+    "free_pct": 35,
+    "wired_gb": 20.75,
+    "rss_gb": 16.23,
+    "other_llm_gb": 1.18
    }
   },
-  "min_free_pct": 36,
-  "peak_wired_gb": 19.56,
-  "peak_wired_delta_gb": 16.63,
-  "peak_rss_gb": 20.64,
-  "max_other_llm_gb": 0.03
+  "min_free_pct": 22,
+  "peak_wired_gb": 20.9,
+  "peak_wired_delta_gb": 16.82,
+  "peak_rss_gb": 19.01,
+  "max_other_llm_gb": 1.19
  },
  "vision": {
   "reps": 3,
@@ -152,16 +152,16 @@
     "n": 9
    }
   },
-  "median_ttft_s": 1.12,
-  "median_ttfc_s": 1.12,
-  "median_total_s": 1.27,
-  "median_tg_tps": 66.45,
+  "median_ttft_s": 1.09,
+  "median_ttfc_s": 1.09,
+  "median_total_s": 1.29,
+  "median_tg_tps": 64.64,
   "runs": [
    {
-    "ttft_s": 1.06,
-    "ttfc_s": 1.06,
-    "total_s": 1.26,
-    "tg_tps": 59.32,
+    "ttft_s": 1.13,
+    "ttfc_s": 1.13,
+    "total_s": 1.34,
+    "tg_tps": 58.93,
     "completion_tokens": 12,
     "prompt_tokens": 272,
     "think_chars": 0,
@@ -173,12 +173,12 @@
     "gold": "下午三點、台北車站（二號出口）"
    },
    {
-    "ttft_s": 0.87,
-    "ttfc_s": 0.87,
-    "total_s": 0.97,
-    "tg_tps": 67.19,
+    "ttft_s": 0.96,
+    "ttfc_s": 0.96,
+    "total_s": 1.05,
+    "tg_tps": 65.89,
     "completion_tokens": 6,
-    "prompt_tokens": 251,
+    "prompt_tokens": 250,
     "think_chars": 0,
     "text": "NT$295",
     "correct": true,
@@ -188,14 +188,14 @@
     "gold": "295"
    },
    {
-    "ttft_s": 1.12,
-    "ttfc_s": 1.12,
-    "total_s": 1.41,
-    "tg_tps": 58.61,
-    "completion_tokens": 17,
-    "prompt_tokens": 288,
+    "ttft_s": 1.1,
+    "ttfc_s": 1.1,
+    "total_s": 1.43,
+    "tg_tps": 58.2,
+    "completion_tokens": 19,
+    "prompt_tokens": 289,
     "think_chars": 0,
-    "text": "每週一休館；開放至下午 17:00。",
+    "text": "休館日：每週一\n開放至：下午 17:00",
     "correct": true,
     "rep": 0,
     "id": "ocr-notice",
@@ -203,14 +203,14 @@
     "gold": "週一休館；開放到 17:00"
    },
    {
-    "ttft_s": 1.18,
-    "ttfc_s": 1.18,
-    "total_s": 1.36,
-    "tg_tps": 60.92,
-    "completion_tokens": 11,
+    "ttft_s": 1.2,
+    "ttfc_s": 1.2,
+    "total_s": 1.4,
+    "tg_tps": 59.15,
+    "completion_tokens": 12,
     "prompt_tokens": 306,
     "think_chars": 0,
-    "text": "Q4，約 60 萬元。",
+    "text": "Q4，大約 60 萬元。",
     "correct": true,
     "rep": 0,
     "id": "chart-bar",
@@ -218,12 +218,12 @@
     "gold": "Q4，約 60"
    },
    {
-    "ttft_s": 1.14,
-    "ttfc_s": 1.14,
-    "total_s": 1.17,
-    "tg_tps": 96.25,
+    "ttft_s": 1.07,
+    "ttfc_s": 1.07,
+    "total_s": 1.11,
+    "tg_tps": 97.42,
     "completion_tokens": 3,
-    "prompt_tokens": 301,
+    "prompt_tokens": 302,
     "think_chars": 0,
     "text": "5月",
     "correct": true,
@@ -233,10 +233,10 @@
     "gold": "5 月（28°C）"
    },
    {
-    "ttft_s": 1.17,
-    "ttfc_s": 1.17,
-    "total_s": 1.27,
-    "tg_tps": 66.68,
+    "ttft_s": 1.19,
+    "ttfc_s": 1.19,
+    "total_s": 1.28,
+    "tg_tps": 66.6,
     "completion_tokens": 6,
     "prompt_tokens": 307,
     "think_chars": 0,
@@ -248,9 +248,9 @@
     "gold": "蘋果，50%"
    },
    {
-    "ttft_s": 0.99,
-    "ttfc_s": 0.99,
-    "total_s": 1.01,
+    "ttft_s": 1.0,
+    "ttfc_s": 1.0,
+    "total_s": 1.02,
     "tg_tps": null,
     "completion_tokens": 2,
     "prompt_tokens": 260,
@@ -263,12 +263,12 @@
     "gold": "關"
    },
    {
-    "ttft_s": 0.78,
-    "ttfc_s": 0.78,
-    "total_s": 0.82,
-    "tg_tps": 98.55,
+    "ttft_s": 0.71,
+    "ttfc_s": 0.71,
+    "total_s": 0.75,
+    "tg_tps": 98.77,
     "completion_tokens": 3,
-    "prompt_tokens": 204,
+    "prompt_tokens": 205,
     "think_chars": 0,
     "text": "刪除",
     "correct": true,
@@ -278,14 +278,14 @@
     "gold": "刪除"
    },
    {
-    "ttft_s": 0.96,
-    "ttfc_s": 0.96,
-    "total_s": 1.26,
-    "tg_tps": 58.65,
-    "completion_tokens": 17,
-    "prompt_tokens": 273,
+    "ttft_s": 1.04,
+    "ttfc_s": 1.04,
+    "total_s": 1.32,
+    "tg_tps": 58.46,
+    "completion_tokens": 16,
+    "prompt_tokens": 271,
     "think_chars": 0,
-    "text": "總金額是 $450，右上角紅色數字是 3。",
+    "text": "總金額是 $450，右上角數字是 3。",
     "correct": true,
     "rep": 0,
     "id": "ui-cart",
@@ -293,12 +293,12 @@
     "gold": "$450；3"
    },
    {
-    "ttft_s": 1.38,
-    "ttfc_s": 1.38,
-    "total_s": 1.42,
-    "tg_tps": 100.24,
+    "ttft_s": 1.52,
+    "ttfc_s": 1.52,
+    "total_s": 1.56,
+    "tg_tps": 99.74,
     "completion_tokens": 3,
-    "prompt_tokens": 376,
+    "prompt_tokens": 378,
     "think_chars": 0,
     "text": "自行車",
     "correct": true,
@@ -308,9 +308,9 @@
     "gold": "腳踏車"
    },
    {
-    "ttft_s": 1.52,
-    "ttfc_s": 1.52,
-    "total_s": 1.54,
+    "ttft_s": 1.55,
+    "ttfc_s": 1.55,
+    "total_s": 1.57,
     "tg_tps": null,
     "completion_tokens": 2,
     "prompt_tokens": 401,
@@ -323,12 +323,12 @@
     "gold": "4（一隻大貓加三隻小貓）"
    },
    {
-    "ttft_s": 1.28,
-    "ttfc_s": 1.28,
-    "total_s": 1.34,
-    "tg_tps": 77.59,
+    "ttft_s": 1.29,
+    "ttfc_s": 1.29,
+    "total_s": 1.35,
+    "tg_tps": 76.7,
     "completion_tokens": 4,
-    "prompt_tokens": 330,
+    "prompt_tokens": 329,
     "think_chars": 0,
     "text": "蒸汽火車",
     "correct": true,
@@ -338,14 +338,14 @@
     "gold": "（蒸汽）火車頭"
    },
    {
-    "ttft_s": 1.1,
-    "ttfc_s": 1.1,
-    "total_s": 1.32,
-    "tg_tps": 58.46,
-    "completion_tokens": 13,
+    "ttft_s": 1.05,
+    "ttfc_s": 1.05,
+    "total_s": 1.26,
+    "tg_tps": 59.9,
+    "completion_tokens": 12,
     "prompt_tokens": 271,
     "think_chars": 0,
-    "text": "明天下午三點在台北車站二號出口集合。",
+    "text": "明天下午三點，台北車站二號出口。",
     "correct": true,
     "rep": 1,
     "id": "ocr-chat",
@@ -353,10 +353,10 @@
     "gold": "下午三點、台北車站（二號出口）"
    },
    {
-    "ttft_s": 0.9,
-    "ttfc_s": 0.9,
-    "total_s": 0.99,
-    "tg_tps": 64.26,
+    "ttft_s": 0.88,
+    "ttfc_s": 0.88,
+    "total_s": 0.97,
+    "tg_tps": 67.05,
     "completion_tokens": 6,
     "prompt_tokens": 251,
     "think_chars": 0,
@@ -368,12 +368,12 @@
     "gold": "295"
    },
    {
-    "ttft_s": 1.12,
-    "ttfc_s": 1.12,
-    "total_s": 1.45,
-    "tg_tps": 58.11,
+    "ttft_s": 1.06,
+    "ttfc_s": 1.06,
+    "total_s": 1.38,
+    "tg_tps": 57.89,
     "completion_tokens": 19,
-    "prompt_tokens": 288,
+    "prompt_tokens": 289,
     "think_chars": 0,
     "text": "休館日：每週一\n開放至：下午 17:00",
     "correct": true,
@@ -383,14 +383,14 @@
     "gold": "週一休館；開放到 17:00"
    },
    {
-    "ttft_s": 1.18,
-    "ttfc_s": 1.18,
-    "total_s": 1.37,
-    "tg_tps": 60.91,
-    "completion_tokens": 11,
-    "prompt_tokens": 306,
+    "ttft_s": 1.11,
+    "ttfc_s": 1.11,
+    "total_s": 1.31,
+    "tg_tps": 60.83,
+    "completion_tokens": 12,
+    "prompt_tokens": 307,
     "think_chars": 0,
-    "text": "Q4，約 60 萬元。",
+    "text": "Q4，大約 60 萬元。",
     "correct": true,
     "rep": 1,
     "id": "chart-bar",
@@ -398,12 +398,12 @@
     "gold": "Q4，約 60"
    },
    {
-    "ttft_s": 1.07,
-    "ttfc_s": 1.07,
-    "total_s": 1.11,
-    "tg_tps": 96.72,
+    "ttft_s": 1.15,
+    "ttfc_s": 1.15,
+    "total_s": 1.19,
+    "tg_tps": 95.99,
     "completion_tokens": 3,
-    "prompt_tokens": 302,
+    "prompt_tokens": 301,
     "think_chars": 0,
     "text": "5月",
     "correct": true,
@@ -413,12 +413,12 @@
     "gold": "5 月（28°C）"
    },
    {
-    "ttft_s": 1.18,
-    "ttfc_s": 1.18,
-    "total_s": 1.27,
-    "tg_tps": 67.84,
+    "ttft_s": 1.19,
+    "ttfc_s": 1.19,
+    "total_s": 1.28,
+    "tg_tps": 66.42,
     "completion_tokens": 6,
-    "prompt_tokens": 307,
+    "prompt_tokens": 306,
     "think_chars": 0,
     "text": "蘋果，50%",
     "correct": true,
@@ -428,12 +428,12 @@
     "gold": "蘋果，50%"
    },
    {
-    "ttft_s": 1.01,
-    "ttfc_s": 1.01,
-    "total_s": 1.03,
+    "ttft_s": 0.94,
+    "ttfc_s": 0.94,
+    "total_s": 0.96,
     "tg_tps": null,
     "completion_tokens": 2,
-    "prompt_tokens": 261,
+    "prompt_tokens": 262,
     "think_chars": 0,
     "text": "關",
     "correct": true,
@@ -443,12 +443,12 @@
     "gold": "關"
    },
    {
-    "ttft_s": 0.78,
-    "ttfc_s": 0.78,
-    "total_s": 0.82,
-    "tg_tps": 98.99,
+    "ttft_s": 0.79,
+    "ttfc_s": 0.79,
+    "total_s": 0.83,
+    "tg_tps": 96.32,
     "completion_tokens": 3,
-    "prompt_tokens": 204,
+    "prompt_tokens": 203,
     "think_chars": 0,
     "text": "刪除",
     "correct": true,
@@ -458,14 +458,14 @@
     "gold": "刪除"
    },
    {
-    "ttft_s": 0.97,
-    "ttfc_s": 0.97,
-    "total_s": 1.26,
-    "tg_tps": 59.02,
-    "completion_tokens": 17,
-    "prompt_tokens": 273,
+    "ttft_s": 1.05,
+    "ttfc_s": 1.05,
+    "total_s": 1.32,
+    "tg_tps": 58.3,
+    "completion_tokens": 16,
+    "prompt_tokens": 271,
     "think_chars": 0,
-    "text": "總金額是 $450，右上角紅色數字是 3。",
+    "text": "總金額為 $450，右上角數字為 3。",
     "correct": true,
     "rep": 1,
     "id": "ui-cart",
@@ -473,12 +473,12 @@
     "gold": "$450；3"
    },
    {
-    "ttft_s": 1.47,
-    "ttfc_s": 1.47,
-    "total_s": 1.51,
-    "tg_tps": 94.43,
+    "ttft_s": 1.45,
+    "ttfc_s": 1.45,
+    "total_s": 1.49,
+    "tg_tps": 99.16,
     "completion_tokens": 3,
-    "prompt_tokens": 375,
+    "prompt_tokens": 379,
     "think_chars": 0,
     "text": "自行車",
     "correct": true,
@@ -503,14 +503,14 @@
     "gold": "4（一隻大貓加三隻小貓）"
    },
    {
-    "ttft_s": 1.28,
-    "ttfc_s": 1.28,
-    "total_s": 1.34,
-    "tg_tps": 78.2,
-    "completion_tokens": 4,
-    "prompt_tokens": 330,
+    "ttft_s": 1.31,
+    "ttfc_s": 1.31,
+    "total_s": 1.5,
+    "tg_tps": 58.47,
+    "completion_tokens": 11,
+    "prompt_tokens": 331,
     "think_chars": 0,
-    "text": "蒸汽火車",
+    "text": "蒸汽火車（或稱蒸汽機車）",
     "correct": true,
     "rep": 1,
     "id": "photo-locomotive",
@@ -518,10 +518,10 @@
     "gold": "（蒸汽）火車頭"
    },
    {
-    "ttft_s": 1.05,
-    "ttfc_s": 1.05,
-    "total_s": 1.25,
-    "tg_tps": 58.84,
+    "ttft_s": 1.06,
+    "ttfc_s": 1.06,
+    "total_s": 1.26,
+    "tg_tps": 59.89,
     "completion_tokens": 12,
     "prompt_tokens": 272,
     "think_chars": 0,
@@ -535,8 +535,8 @@
    {
     "ttft_s": 0.88,
     "ttfc_s": 0.88,
-    "total_s": 0.97,
-    "tg_tps": 66.22,
+    "total_s": 0.98,
+    "tg_tps": 63.39,
     "completion_tokens": 6,
     "prompt_tokens": 251,
     "think_chars": 0,
@@ -548,10 +548,10 @@
     "gold": "295"
    },
    {
-    "ttft_s": 1.04,
-    "ttfc_s": 1.04,
-    "total_s": 1.37,
-    "tg_tps": 58.29,
+    "ttft_s": 1.05,
+    "ttfc_s": 1.05,
+    "total_s": 1.38,
+    "tg_tps": 57.75,
     "completion_tokens": 19,
     "prompt_tokens": 289,
     "think_chars": 0,
@@ -565,12 +565,12 @@
    {
     "ttft_s": 1.11,
     "ttfc_s": 1.11,
-    "total_s": 1.29,
-    "tg_tps": 60.97,
-    "completion_tokens": 11,
+    "total_s": 1.32,
+    "tg_tps": 59.83,
+    "completion_tokens": 12,
     "prompt_tokens": 307,
     "think_chars": 0,
-    "text": "Q4，約 60 萬元。",
+    "text": "Q4，大約 60 萬元。",
     "correct": true,
     "rep": 2,
     "id": "chart-bar",
@@ -578,12 +578,12 @@
     "gold": "Q4，約 60"
    },
    {
-    "ttft_s": 1.14,
-    "ttfc_s": 1.14,
-    "total_s": 1.18,
-    "tg_tps": 96.41,
+    "ttft_s": 1.08,
+    "ttfc_s": 1.08,
+    "total_s": 1.12,
+    "tg_tps": 96.63,
     "completion_tokens": 3,
-    "prompt_tokens": 300,
+    "prompt_tokens": 302,
     "think_chars": 0,
     "text": "5月",
     "correct": true,
@@ -593,12 +593,12 @@
     "gold": "5 月（28°C）"
    },
    {
-    "ttft_s": 1.18,
-    "ttfc_s": 1.18,
-    "total_s": 1.27,
-    "tg_tps": 67.28,
+    "ttft_s": 1.11,
+    "ttfc_s": 1.11,
+    "total_s": 1.21,
+    "tg_tps": 66.88,
     "completion_tokens": 6,
-    "prompt_tokens": 307,
+    "prompt_tokens": 308,
     "think_chars": 0,
     "text": "蘋果，50%",
     "correct": true,
@@ -608,9 +608,9 @@
     "gold": "蘋果，50%"
    },
    {
-    "ttft_s": 0.93,
-    "ttfc_s": 0.93,
-    "total_s": 0.95,
+    "ttft_s": 0.94,
+    "ttfc_s": 0.94,
+    "total_s": 0.96,
     "tg_tps": null,
     "completion_tokens": 2,
     "prompt_tokens": 262,
@@ -623,12 +623,12 @@
     "gold": "關"
    },
    {
-    "ttft_s": 0.78,
-    "ttfc_s": 0.78,
-    "total_s": 0.82,
-    "tg_tps": 98.94,
+    "ttft_s": 0.71,
+    "ttfc_s": 0.71,
+    "total_s": 0.75,
+    "tg_tps": 97.04,
     "completion_tokens": 3,
-    "prompt_tokens": 204,
+    "prompt_tokens": 205,
     "think_chars": 0,
     "text": "刪除",
     "correct": true,
@@ -638,14 +638,14 @@
     "gold": "刪除"
    },
    {
-    "ttft_s": 0.97,
-    "ttfc_s": 0.97,
-    "total_s": 1.26,
-    "tg_tps": 58.58,
-    "completion_tokens": 17,
+    "ttft_s": 0.98,
+    "ttfc_s": 0.98,
+    "total_s": 1.25,
+    "tg_tps": 58.68,
+    "completion_tokens": 16,
     "prompt_tokens": 273,
     "think_chars": 0,
-    "text": "總金額是 $450，右上角紅色數字是 3。",
+    "text": "總金額為 $450，右上角數字為 3。",
     "correct": true,
     "rep": 2,
     "id": "ui-cart",
@@ -653,12 +653,12 @@
     "gold": "$450；3"
    },
    {
-    "ttft_s": 1.46,
-    "ttfc_s": 1.46,
-    "total_s": 1.5,
-    "tg_tps": 95.57,
+    "ttft_s": 1.45,
+    "ttfc_s": 1.45,
+    "total_s": 1.49,
+    "tg_tps": 90.06,
     "completion_tokens": 3,
-    "prompt_tokens": 374,
+    "prompt_tokens": 379,
     "think_chars": 0,
     "text": "自行車",
     "correct": true,
@@ -673,7 +673,7 @@
     "total_s": 1.62,
     "tg_tps": null,
     "completion_tokens": 2,
-    "prompt_tokens": 400,
+    "prompt_tokens": 398,
     "think_chars": 0,
     "text": "4",
     "correct": true,
@@ -683,12 +683,12 @@
     "gold": "4（一隻大貓加三隻小貓）"
    },
    {
-    "ttft_s": 1.21,
-    "ttfc_s": 1.21,
-    "total_s": 1.37,
-    "tg_tps": 61.17,
+    "ttft_s": 1.29,
+    "ttfc_s": 1.29,
+    "total_s": 1.46,
+    "tg_tps": 60.37,
     "completion_tokens": 10,
-    "prompt_tokens": 332,
+    "prompt_tokens": 330,
     "think_chars": 0,
     "text": "蒸汽火車（或蒸汽機車）",
     "correct": true,
@@ -700,27 +700,27 @@
   ]
  },
  "mem_vision": {
-  "samples": 46,
+  "samples": 47,
   "baseline": {
-   "t": 1796210129.7,
-   "free_pct": 37,
-   "wired_gb": 19.48,
-   "rss_gb": 20.64,
-   "other_llm_gb": 0.03
+   "t": 1796210721.0,
+   "free_pct": 22,
+   "wired_gb": 20.75,
+   "rss_gb": 16.9,
+   "other_llm_gb": 0.32
   },
   "marks": {
    "mark0": {
-    "t": 1796210131.7,
-    "free_pct": 37,
-    "wired_gb": 19.47,
-    "rss_gb": 20.64,
-    "other_llm_gb": 0.03
+    "t": 1796210722.9,
+    "free_pct": 23,
+    "wired_gb": 20.72,
+    "rss_gb": 16.9,
+    "other_llm_gb": 0.32
    }
   },
-  "min_free_pct": 16,
-  "peak_wired_gb": 19.58,
-  "peak_wired_delta_gb": 0.1,
-  "peak_rss_gb": 22.33,
-  "max_other_llm_gb": 0.03
+  "min_free_pct": 14,
+  "peak_wired_gb": 20.94,
+  "peak_wired_delta_gb": 0.19,
+  "peak_rss_gb": 17.68,
+  "max_other_llm_gb": 0.32
  }
 }

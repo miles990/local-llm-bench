@@ -77,7 +77,37 @@ hd = ["讀 8k tok/s", "8k 首字 s", "讀 1k tok/s", "工具"]
 out += ["**最好**", ""] + tbl(hd, sorted([r for r in rows if tools_ok(r) and r["pp8k"]], key=lambda r: -r["pp8k"]), cols)
 out += ["**最快**", ""] + tbl(hd, sorted([r for r in rows if tools_ok(r) and r["ttft8k"]], key=lambda r: r["ttft8k"]), cols)
 # 看圖
-out += ["### 看圖", "", "**看圖測項還在補。** Gemma 4 無審查、Qwen3.6 無審查、Inkling 都有 mmproj，Splash 1.7.4 也支援看圖。先前主表用 `--language-only` 跑 Splash 是測試設定的選擇（scripts/serve.sh 自己加的），不是 Splash 的限制。", ""]
+VR = []
+byid = {r["id"]: r for r in rows}
+for pth in sorted(glob.glob("results/raw/vision/*.json")):
+    v = json.load(open(pth))
+    if "base_combo" not in v and "skipped" not in v: continue
+    if "skipped" in v:
+        VR.append({"id": v["id"], "skipped": v["skipped"]}); continue
+    vis = v.get("vision") or {}; tx = (v.get("text") or {}).get("median", {}); base = byid.get(v["base_combo"]) or {}
+    cat = lambda c: (lambda x: f'{x["correct"]}/{x["n"]}')((vis.get("by_category") or {}).get(c, {"correct": 0, "n": 0}))
+    VR.append(dict(id=v["id"], model=v["model"], variant=v["variant"], engine=v["engine"], correct=vis.get("correct"), n=vis.get("n"),
+                   ocr=cat("中文截圖 OCR"), chart=cat("圖表判讀"), ui=cat("UI 截圖描述"), photo=cat("照片物件辨識"),
+                   ttft=vis.get("median_ttft_s"), vtg=vis.get("median_tg_tps"), total=vis.get("median_total_s"),
+                   text_tg=tx.get("tg_tps"), text_pp8k=tx.get("pp_8k_tps"), base_tg=base.get("tg"), base_pp8k=base.get("pp8k"),
+                   minfree_text=(v.get("mem_text") or {}).get("min_free_pct"), wired_text=(v.get("mem_text") or {}).get("peak_wired_delta_gb"),
+                   minfree_vis=(v.get("mem_vision") or {}).get("min_free_pct"), wired_vis=(v.get("mem_vision") or {}).get("peak_wired_delta_gb"),
+                   base_minfree=base.get("min_free"), base_wired=base.get("wired"), load_s=v.get("load_s")))
+VOK = [r for r in VR if r.get("n")]
+json.dump(VR, open("results/vision-summary.json", "w"), indent=1, ensure_ascii=False)
+out += ["### 看圖", "", "12 題（中文截圖 OCR 3、圖表判讀 3、UI 截圖描述 3、照片物件辨識 3），每題有標準答案，各跑 3 輪＝36 次。題目和答案在 `prompts/vision/vision.json`。"
+        "最好＝答對數最高 → 同分比第一個 token 時間。最快合格條件：答對 ≥ 33/36（≥ 92%）；比第一個 token 時間、再比生成 tok/s。", ""]
+vh = ["答對", "OCR", "圖表", "UI", "照片", "第一個 token s", "整題 s", "生成 tok/s"]
+vc = [lambda r: f'{r["correct"]}/{r["n"]}', lambda r: r["ocr"], lambda r: r["chart"], lambda r: r["ui"], lambda r: r["photo"], lambda r: r["ttft"], lambda r: r["total"], lambda r: r["vtg"]]
+out += ["**最好**", ""] + tbl(vh, sorted(VOK, key=lambda r: (-r["correct"], r["ttft"] or 99)), vc)
+out += ["**最快**", ""] + tbl(vh, sorted([r for r in VOK if r["correct"] >= 33], key=lambda r: (r["ttft"] or 99, -(r["vtg"] or 0))), vc)
+out += ["看圖全部結果（含文字速度與記憶體，載了 mmproj 之後）：", "",
+        "| 組合 | 模型／版本／引擎 | 答對 | OCR | 圖表 | UI | 照片 | 第一個 token s | 看圖生成 tok/s | 文字 tg（原 → 載 mmproj） | 文字 pp8k（原 → 載 mmproj） | 最低剩%（文字／看圖，原） | wired GB（文字／看圖，原） |", "|" + "---|" * 13]
+for r in sorted(VR, key=lambda r: r["id"]):
+    if "skipped" in r: out.append(f'| {r["id"]} | 起不來：{r["skipped"]} |' + " |" * 11); continue
+    out.append(f'| {r["id"]} | {r["model"]}／{r["variant"]}／{r["engine"]} | {r["correct"]}/{r["n"]} | {r["ocr"]} | {r["chart"]} | {r["ui"]} | {r["photo"]} | {r["ttft"]} | {r["vtg"]} | '
+               f'{r["base_tg"]} → {r["text_tg"]} | {r["base_pp8k"]} → {r["text_pp8k"]} | {r["minfree_text"]}／{r["minfree_vis"]}（{r["base_minfree"]}） | {r["wired_text"]}／{r["wired_vis"]}（{r["base_wired"]}） |')
+out.append("")
 # 常駐後備
 cs = []
 for pth in sorted(glob.glob("results/raw/coresident/*.json")):
