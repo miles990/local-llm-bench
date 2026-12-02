@@ -141,4 +141,5 @@
 | S2 | gemma4-unc.llama + qwen36-unc.splash8g | 起不來：qwen36-unc.splash8g failed to start (port 8898) | | | |
 | S3 | lfm25.llama + qwen36-unc.splash8g | 起不來：qwen36-unc.splash8g failed to start (port 8898) | | | |
 | S4 | gemma4-unc.llama + inkling.llama | 7% / 最低 4% | gemma4-unc.llama: None；inkling.llama: 26.27 | gemma4-unc.llama: None；inkling.llama: 25.73 | 0/3 |
+| S5 | gemma4-unc.llama + bonsai-unc.prism + qwen36-unc.splash8g | 14% / 最低 2% | gemma4-unc.llama: None；bonsai-unc.prism: 18.17；qwen36-unc.splash8g: 52.54 | gemma4-unc.llama: None；bonsai-unc.prism: 18.16；qwen36-unc.splash8g: 24.76 | 0/3 |
 
