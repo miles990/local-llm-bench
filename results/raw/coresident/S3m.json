@@ -1,0 +1,56 @@
+{
+ "set": "S3m",
+ "combos": [
+  "lfm25.llama",
+  "qwen36-unc.splash8g-m11"
+ ],
+ "failed": "qwen36-unc.splash8g-m11 failed to start (port 8898)",
+ "log_tail": "92 ms /    15 tokens 0.06.243.128 I slot print_timing: id  0 | task 0 |    graphs reused =          3 0.06.243.129 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size) 0.06.243.138 I slot      release: id  0 | task 0 | stop processing: n_tokens = 14, truncated = 0 0.14.355.918 I srv    operator(): operator(): cleaning up before exit... e rejects them), generation prompt 5-7 tokens 18:06:49 Error · model weights and their arenas with the runtime reserves, one lane's state, the KV runway, the streamed stores at their smallest or at the size --expert-memory or --ple-memory sets and any SSD cache state staging require 12720185344 bytes but the Metal memory budget is 11811160064 bytes 18:06:49 Stopping · releasing engine resources ",
+ "mem": {
+  "samples": 14,
+  "baseline": {
+   "t": 1796205999.2,
+   "free_pct": 89,
+   "wired_gb": 2.63,
+   "rss_gb": 0.04,
+   "other_llm_gb": 0.03
+  },
+  "marks": {
+   "mark0": {
+    "t": 1796206012.6,
+    "free_pct": 43,
+    "wired_gb": 18.35,
+    "rss_gb": 15.55,
+    "other_llm_gb": 0.03
+   }
+  },
+  "min_free_pct": 42,
+  "peak_wired_gb": 18.36,
+  "peak_wired_delta_gb": 15.73,
+  "peak_rss_gb": 16.01,
+  "max_other_llm_gb": 0.03,
+  "series": [
+   {
+    "t": 1796205999.2,
+    "free_pct": 89,
+    "wired_gb": 2.63,
+    "rss_gb": 0.04,
+    "other_llm_gb": 0.03
+   },
+   {
+    "t": 1796206004.4,
+    "free_pct": 42,
+    "wired_gb": 18.36,
+    "rss_gb": 15.55,
+    "other_llm_gb": 0.03
+   },
+   {
+    "t": 1796206009.5,
+    "free_pct": 43,
+    "wired_gb": 18.35,
+    "rss_gb": 15.55,
+    "other_llm_gb": 0.03
+   }
+  ]
+ }
+}
