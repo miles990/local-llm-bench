@@ -1,0 +1,27 @@
+# name|engine|model path ($HOME-relative; __QWEN_UNC__ = HauhauCS Qwen3.6 in ~/.llm/models)|server args|CTX|nothink extras|what it tests
+g.fa-on|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on|32768|{"chat_template_kwargs":{"enable_thinking":false}}|baseline (flash-attn on, f16 KV, 32k, b2048/ub512)
+g.fa-off|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa off|32768|{"chat_template_kwargs":{"enable_thinking":false}}|flash attention off
+g.kv-q8|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on -ctk q8_0 -ctv q8_0|32768|{"chat_template_kwargs":{"enable_thinking":false}}|KV cache q8_0
+g.kv-q4|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on -ctk q4_0 -ctv q4_0|32768|{"chat_template_kwargs":{"enable_thinking":false}}|KV cache q4_0
+g.ctx8k|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on|8192|{"chat_template_kwargs":{"enable_thinking":false}}|context 8k
+g.ctx64k|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on|65536|{"chat_template_kwargs":{"enable_thinking":false}}|context 64k
+g.ctx128k|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on|131072|{"chat_template_kwargs":{"enable_thinking":false}}|context 128k
+g.ctx128k-kvq8|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on -ctk q8_0 -ctv q8_0|131072|{"chat_template_kwargs":{"enable_thinking":false}}|context 128k + KV q8_0
+g.b512-ub128|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on -b 512 -ub 128|32768|{"chat_template_kwargs":{"enable_thinking":false}}|batch 512 / ubatch 128
+g.b2048-ub2048|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on -b 2048 -ub 2048|32768|{"chat_template_kwargs":{"enable_thinking":false}}|batch 2048 / ubatch 2048
+g.b4096-ub1024|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on -b 4096 -ub 1024|32768|{"chat_template_kwargs":{"enable_thinking":false}}|batch 4096 / ubatch 1024
+g.ncmoe10|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on --n-cpu-moe 10|32768|{"chat_template_kwargs":{"enable_thinking":false}}|experts of first 10 layers stay in mmap (CPU side)
+g.ncmoe20|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on --n-cpu-moe 20|32768|{"chat_template_kwargs":{"enable_thinking":false}}|experts of first 20 layers in mmap
+g.mtp|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on --spec-type draft-mtp -md __HOME__/models/bench-v2/spec/mtp-gemma-4-26B-A4B-it.gguf|32768|{"chat_template_kwargs":{"enable_thinking":false}}|speculative: Gemma 4 MTP head (0.25GB)
+g.ngram|llama|models/candidates/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf|-fa on --spec-type ngram-mod|32768|{"chat_template_kwargs":{"enable_thinking":false}}|speculative: n-gram (no extra model)
+q.ncmoe0|llama|__QWEN_UNC__|-fa on|32768|{"chat_template_kwargs":{"enable_thinking":false}}|Qwen3.6 all on GPU
+q.ncmoe13|llama|__QWEN_UNC__|-fa on --n-cpu-moe 13|32768|{"chat_template_kwargs":{"enable_thinking":false}}|Qwen3.6 n-cpu-moe 13
+q.ncmoe26|llama|__QWEN_UNC__|-fa on --n-cpu-moe 26|32768|{"chat_template_kwargs":{"enable_thinking":false}}|Qwen3.6 n-cpu-moe 26 (old main setting)
+q.cpumoe|llama|__QWEN_UNC__|-fa on --cpu-moe|32768|{"chat_template_kwargs":{"enable_thinking":false}}|Qwen3.6 all experts in mmap
+i.base|llama|models/inkling-2-mini/Inkling-2-Mini-IQ4_NL.gguf|-fa on|32768|{"chat_template_kwargs":{"reasoning_effort":"none"}}|Inkling llama.cpp no spec
+i.dflash2|llama|models/inkling-2-mini/Inkling-2-Mini-IQ4_NL.gguf|-fa on --spec-type draft-dflash2 -md __HOME__/models/bench-v2/spec/Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf|32768|{"chat_template_kwargs":{"reasoning_effort":"none"}}|speculative: DFlash2 draft in llama.cpp
+qs.expert8G|splash|__QWEN_UNC__|--expert-memory 8G|32768|{"reasoning_effort":"none"}|Splash Qwen3.6, experts capped at 8G (production setting)
+qs.auto|splash|__QWEN_UNC__|-|32768|{"reasoning_effort":"none"}|Splash Qwen3.6, expert memory auto
+gm.base|mlx|models/bench-v2/gemma-4-26b-a4b-it-4bit|-|32768|{"chat_template_kwargs":{"enable_thinking":false}}|MLX baseline
+gm.kv8|mlx|models/bench-v2/gemma-4-26b-a4b-it-4bit|--kv-bits 8|32768|{"chat_template_kwargs":{"enable_thinking":false}}|MLX KV cache 8-bit
+gm.prefill4096|mlx|models/bench-v2/gemma-4-26b-a4b-it-4bit|--prefill-step-size 4096|32768|{"chat_template_kwargs":{"enable_thinking":false}}|MLX prefill step 4096

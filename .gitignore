@@ -1,5 +1,5 @@
-results/raw/*.log
-results/raw/*.err
-results/raw/*.jsonl
+results/**/*.log
+results/**/*.err
+results/**/*.jsonl
 .DS_Store
 __pycache__/

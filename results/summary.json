@@ -1,0 +1,52 @@
+{
+ "weights": {
+  "chat_voice": 0.25,
+  "coding_agent": 0.35,
+  "novel": 0.15,
+  "speed": 0.15,
+  "memory": 0.1
+ },
+ "rows": [
+  {
+   "id": "gemma4-unc.llama",
+   "model": "Gemma 4 26B-A4B",
+   "variant": "uncensored (HauhauCS Balanced)",
+   "quant": "IQ4_XS 13.9GB",
+   "engine": "llama",
+   "ver": "version: 1.1.0 (build 12774, commit 171527522)",
+   "load_s": 5.3,
+   "free_after": 37,
+   "min_free": 18,
+   "wired": 15.48,
+   "rss": 18.72,
+   "other": 0.1,
+   "ttft": 1.06,
+   "pp": 1036.2,
+   "pp8k": 1037.9,
+   "ttft8k": 7.2,
+   "tg": 55.55,
+   "tools": "24/24",
+   "coding": "3/3",
+   "coding_s": 94.7,
+   "pi_easy": "3/3",
+   "pi_easy_s": 67,
+   "pi_multi": "2/3",
+   "pi_multi_s": 326,
+   "zh_ttfc": 0.05,
+   "zh_bad": "0/15",
+   "novel_chars": 656,
+   "novel_tg": 51.61,
+   "q_zh": null,
+   "q_novel": null,
+   "scores": {
+    "chat_voice": 100.0,
+    "coding_agent": 95.0,
+    "novel": 40.0,
+    "speed": 100.0,
+    "memory": 74.0
+   },
+   "overall": 86.6
+  }
+ ],
+ "skipped": []
+}

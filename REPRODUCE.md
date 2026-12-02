@@ -1,0 +1,87 @@
+# 從零重跑
+
+全部在一台 Apple Silicon Mac 上跑。下面的路徑都用 `~`，換成你自己的就好。
+
+## 1. 裝引擎
+
+```bash
+brew install llama.cpp            # 這次是 1.1.0 build 12774
+brew install splash               # Splash 1.7.4（只支援 Qwen3.6、Qwen3.8、Inkling-2、Flint 這幾個家族）
+uv venv ~/opt/mlx-venv -p 3.12 && VIRTUAL_ENV=~/opt/mlx-venv uv pip install mlx-lm   # mlx-lm 0.32.2、mlx 0.32.5
+npm i -g @earendil-works/pi-coding-agent                                          # Pi 1.7.0
+```
+
+PrismML 的 llama.cpp fork（Bonsai 的 PQ2_0／PTQ1_0 要用）：到
+[PrismML-Eng/llama.cpp releases](https://github.com/PrismML-Eng/llama.cpp/releases) 下載 macos-arm64 版，解到 `~/opt/llama-prism/`。這次是 `prism-b12232`。
+
+LM Studio 沒測：它底下也是 llama.cpp 和 MLX，兩個都已經直接測了。
+
+## 2. 下載模型
+
+每一列是 Hugging Face 的 repo 和檔名，放到 `combos.tsv` 寫的路徑。
+
+| 組合 | repo | 檔案 |
+|---|---|---|
+| gemma4-it.llama | unsloth/gemma-4-26B-A4B-it-GGUF | gemma-4-26B-A4B-it-UD-IQ4_XS.gguf |
+| gemma4-it.mlx | mlx-community/gemma-4-26b-a4b-it-4bit | 整個 repo |
+| gemma4-unc.llama | HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced | Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf |
+| inkling.* | ggml-org/Inkling-2-Mini-GGUF | Inkling-2-Mini-IQ4_NL.gguf |
+| inkling-pi.llama | harness-hub/Inkling-2-Mini-pi-adapted-GGUF | Inkling-2-Mini-pi-adapted-lora-F16.gguf |
+| inkling*.splash 的草稿 | incoai/Inkling-2-Mini-DFlash2 | 整個 repo |
+| inkling-unc.* | AtomicChat/Inkling-2-Mini-Uncensored-GGUF | Inkling-2-Mini-Uncensored-AD-IQ4_XS.gguf |
+| qwen36.* | unsloth/Qwen3.6-35B-A3B-GGUF | Qwen3.6-35B-A3B-UD-IQ4_XS.gguf |
+| qwen36-unc.* | HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive | IQ4_XS 那個 .gguf |
+| qwen36*.splash 的草稿 | incoai/Qwen3.6-35B-A3B-DFlash2 | 整個 repo |
+| bonsai.prism | prism-ml/Ternary-Bonsai-2.5-27B-GGUF | Ternary-Bonsai-2.5-27B-PQ2_0.gguf |
+| bonsai.llama | prism-ml/Ternary-Bonsai-2.5-27B-GGUF | Ternary-Bonsai-2.5-27B-Q2_0.gguf |
+| bonsai-unc.prism | AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF | Ternary-Bonsai-2.5-27B-Uncensored-PTQ1_0.gguf |
+| bonsai.mlx | prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit | 整個 repo |
+| lfm25.llama | unsloth/LFM2.5-24B-A2B-GGUF | LFM2.5-24B-A2B-UD-Q4_K_XL.gguf |
+| lfm25.mlx | LiquidAI/LFM2.5-24B-A2B-MLX-4bit | 整個 repo |
+| lfm25-unc.llama | AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF | LFM2.5-24B-A2B-Uncensored-AD-Q4_K_M.gguf |
+| 調校：MTP | HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP | mtp-gemma-4-26B-A4B-it.gguf |
+| 調校：llama.cpp DFlash2 | maternion/Inkling-2-Mini-DFlash2-GGUF | Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf |
+
+下載可以用 `curl -L -C - -o <檔> https://huggingface.co/<repo>/resolve/main/<檔名>`。
+
+## 3. 跑
+
+先把其他在跑的模型關掉，記憶體要乾淨。
+
+```bash
+scripts/run-combo.sh gemma4-unc.llama     # 一個組合：開伺服器→全部題目→關掉→results/raw/<id>.json
+scripts/queue.sh <id> <id> ...            # 一個接一個跑，每跑完一個就 commit＋push
+scripts/tune.sh                           # 調校：只量速度和記憶體，results/raw/tuning/
+scripts/coresident.sh                     # 多顆同時常駐，results/raw/coresident/
+python3 scripts/report.py                 # 產生 results/summary.md、summary.json
+```
+
+伺服器都開在 `127.0.0.1:8899`，API 模型名稱一律叫 `default_model`。啟動指令在 `scripts/serve.sh`：
+
+```bash
+llama-server --host 127.0.0.1 --port 8899 -np 1 -c 32768 -ngl 99 --jinja --alias default_model -m <gguf> -fa on
+~/opt/llama-prism/llama-server（同上）
+splash serve --model local/bench --served-model-name default_model --model-dir <gguf> --draft-model <DFlash2 dir> \
+  --port 8899 --max-context 32K --offline --no-webui --language-only --idle-release off --max-concurrent-requests 1
+mlx_lm.server --port 8899 --model <mlx dir> --max-tokens 8192
+```
+
+## 4. 測什麼
+
+每個組合跑同一套（`scripts/bench.py`、`scripts/pi.sh`），只走 OpenAI 相容的 `/v1/chat/completions`，所以每個引擎量法一樣。每項 3 次，取中位數。
+
+| 項目 | 怎麼量 |
+|---|---|
+| 首字延遲 TTFT | 約 1.1k token 的提示，送出到第一個 token（思考或正文都算） |
+| 讀提示速度 | 提示 token 數 ÷ TTFT。短的約 1.1k、長的約 7.5–8.4k token。每次前面加隨機字串，避免吃到快取 |
+| 生成速度 | 關思考，寫長文 256 token，(token 數 − 1) ÷ 第一個到最後一個 token 的時間 |
+| 記憶體 | `scripts/mem.py` 每秒取樣：系統剩餘％（`kern.memorystatus_level`，等於 `memory_pressure` 的 free percentage）、wired 增加量（Metal 的記憶體算在這）、伺服器 RSS |
+| 工具呼叫 | 8 題（5 題單一呼叫、不該呼叫、平行兩個、兩步驟帶工具結果）× 3 輪＝24 |
+| 寫程式 | `parse_duration()` 規格加隱藏測試，3 次 |
+| Pi | Pi 1.7.0 關掉 skills／context 檔／extensions／MCP。簡單題：修 1 個檔的 2 個 bug。多檔題：跨 3 個檔修 bug 加 `--month` 參數，隱藏檢查。各 3 次，每次最多 900 秒 |
+| 中文聊天 | 語音助理口吻 5 題 × 3 輪：開口時間、全部時間、有沒有簡體字／空白／漏出模板標記。文字存在 raw JSON 裡 |
+| 小說 | 600 字短篇開頭 × 3：生成速度、字數、簡體字。品質人工打分，存在 `results/quality.json` |
+
+取樣溫度：工具、程式 0.6（Bonsai 照官方 1.0）；聊天、小說 0.8。
+
+題目全部在 `prompts/`。
