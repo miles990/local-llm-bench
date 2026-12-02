@@ -85,3 +85,57 @@ mlx_lm.server --port 8899 --model <mlx dir> --max-tokens 8192
 取樣溫度：工具、程式 0.6（Bonsai 照官方 1.0）；聊天、小說 0.8。
 
 題目全部在 `prompts/`。
+
+## 5. 推薦組合（README 結論裡每一項都是這樣實測的）
+
+每個組合的原始 JSON 在 `results/raw/<id>.json`。同一組指令重跑：
+
+```bash
+# 全能／聊天／小說（Qwen3.6 無審查，Splash，全專家）
+scripts/run-combo.sh qwen36-unc.splash
+# 同上，專家限 8G（常駐版）。伺服器參數就是 `--expert-memory 8G`
+scripts/run-combo.sh qwen36-unc.splash8g
+# 寫程式／Pi（Inkling 無審查，Splash）
+scripts/run-combo.sh inkling-unc.splash
+# 目前 main 的對照（Gemma 無審查，llama.cpp）
+scripts/run-combo.sh gemma4-unc.llama
+```
+
+Splash 手動開的完整指令（`scripts/serve.sh` 做的事）：
+
+```bash
+DFLASH_DRAFT=~/.llm/models/splash/Qwen3.6-35B-A3B-DFlash2 \
+PORT=8899 scripts/serve.sh splash <Qwen3.6 無審查 IQ4_XS .gguf> --expert-memory 8G
+```
+
+常駐組合（兩顆同時載入，各自單跑、同時生成、第一顆跑 Pi）：
+
+```bash
+scripts/coresident.sh S6 qwen36-unc.splash8g bonsai-unc.prism   # 推薦的常駐組合；結果 results/raw/coresident/S6.json
+scripts/coresident.sh S1 gemma4-unc.llama bonsai-unc.prism
+```
+
+調校（只量速度和記憶體，名稱和參數在 `tuning.tsv`）：
+
+```bash
+scripts/tune.sh g.kv-q8 g.mtp q.ncmoe13 qs.expert8G     # 不帶參數就全跑
+scripts/bandwidth.py                                    # 要用 MLX 的 python：~/opt/mlx-venv/bin/python scripts/bandwidth.py
+```
+
+只重跑某幾個題組（例如設定修正後）：`scripts/rerun-sections.sh <id> perf,zh,novel "<原因>"`。
+每一步之後 `scripts/publish.sh "<訊息>"` 會跑 `scripts/check-secrets.sh`（檢查有沒有金鑰、主機名、序號）再 commit＋push。
+
+注意：`run-combo.sh`／`tune.sh` 開始前會呼叫 `macmini-setup/bin/llm unload`（如果存在）把正式環境的模型卸下來騰記憶體，下次有請求時正式環境會自己重新載入。沒有這個工具就自己先把其他模型關掉。
+
+## 6. 清理後驗證
+
+照 [CLEANUP.md](CLEANUP.md) 清完以後，確認推薦組合還能跑（不需要重新下載任何東西）：
+
+```bash
+scripts/run-combo.sh qwen36-unc.splash8g 1     # 後面的數字是輪數，1 輪約 5 分鐘，看工具／程式／Pi 有沒有過
+scripts/run-combo.sh inkling-unc.splash 1
+scripts/coresident.sh S6 qwen36-unc.splash8g bonsai-unc.prism
+python3 scripts/report.py
+```
+
+要重測被清掉的組合：依 CLEANUP.md 表格的「怎麼重新取得」下載，再 `scripts/run-combo.sh <id>`。結果會寫到 `results/raw/`，覆蓋同名檔前先 `git mv` 備份。
