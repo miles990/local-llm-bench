@@ -77,7 +77,7 @@ hd = ["讀 8k tok/s", "8k 首字 s", "讀 1k tok/s", "工具"]
 out += ["**最好**", ""] + tbl(hd, sorted([r for r in rows if tools_ok(r) and r["pp8k"]], key=lambda r: -r["pp8k"]), cols)
 out += ["**最快**", ""] + tbl(hd, sorted([r for r in rows if tools_ok(r) and r["ttft8k"]], key=lambda r: r["ttft8k"]), cols)
 # 看圖
-out += ["### 看圖", "", "**這次沒有實測。** 題目集沒有圖片題。只知道 Gemma 4 無審查（現在的 main）載了 mmproj 可以看圖；Splash 是 `--language-only`，不能看圖。沒有數字可排名。", ""]
+out += ["### 看圖", "", "**看圖測項還在補。** Gemma 4 無審查、Qwen3.6 無審查、Inkling 都有 mmproj，Splash 1.7.4 也支援看圖。先前主表用 `--language-only` 跑 Splash 是測試設定的選擇（scripts/serve.sh 自己加的），不是 Splash 的限制。", ""]
 # 常駐後備
 cs = []
 for pth in sorted(glob.glob("results/raw/coresident/*.json")):

@@ -112,7 +112,7 @@
 
 ### 看圖
 
-**這次沒有實測。** 題目集沒有圖片題。只知道 Gemma 4 無審查（現在的 main）載了 mmproj 可以看圖；Splash 是 `--language-only`，不能看圖。沒有數字可排名。
+**看圖測項還在補。** Gemma 4 無審查、Qwen3.6 無審查、Inkling 都有 mmproj，Splash 1.7.4 也支援看圖。先前主表用 `--language-only` 跑 Splash 是測試設定的選擇（scripts/serve.sh 自己加的），不是 Splash 的限制。
 
 ### 常駐後備（同時載入兩顆以上）
 

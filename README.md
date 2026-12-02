@@ -62,7 +62,7 @@ Mac mini（Apple M6、32GB）上跑本機模型的實測。每顆模型用最適
 | 讀長 prompt | 最好 | LFM2.5-24B-A2B 官方／MLX 4bit／mlx-lm（`lfm25.mlx`）。合格條件：工具 ≥ 23/24（這項沒有獨立品質指標） | 工具 23/24；中文品質 3、小說 2.5 | 讀 8k 2686 tok/s |
 | | 最快（8k 首字） | 同上 | | 8k 首字 3.01s |
 | | 次選 | `qwen36.splash` | 工具 24/24、中文品質 4.5 | 讀 8k 2343 tok/s、首字 3.29s |
-| 看圖 | — | **這次沒有實測**（題目集沒有圖片題）。只知道 Gemma 4 無審查（現在的 main）載了 mmproj 可以看圖；Splash 是 `--language-only`，不能看圖 | | 沒有數字 |
+| 看圖 | — | **測項補測中。** Gemma 4 無審查、Qwen3.6 無審查、Inkling 都有 mmproj；Splash 1.7.4 也支援看圖，主表的 Splash 組合加 `--language-only` 是這個 repo 的測試設定（`scripts/serve.sh`），不是 Splash 的限制 | | 沒有數字 |
 | 常駐後備 | 最好 | S6：Qwen3.6 無審查（Splash 限 8G）＋ Bonsai 無審查（PrismML）。合格條件：兩顆都能回應、第一顆 Pi 簡單 3/3 | 最低剩 11%、Pi 簡單 3/3 | 單獨 80.4／20.0 tok/s；同時生成 26.4／20.1 |
 | | 最快 | 同上（合格的只有 S6 和 S1） | 同上 | 同時生成第一顆 26.4 tok/s |
 | | 另一組合格的 | S1：Gemma 無審查（llama.cpp）＋ Bonsai 無審查 | 最低剩 7%、Pi 簡單 3/3 | 單獨 55.9／20.2；同時生成 13.4／20.4 |
@@ -87,7 +87,7 @@ Mac mini（Apple M6、32GB）上跑本機模型的實測。每顆模型用最適
 | S4 | Gemma ＋ Inkling（llama.cpp） | 7%／4% | — | — | 兩顆都在，系統只剩 4%，Pi 0/3，不可用 |
 | S5 | Gemma ＋ Bonsai ＋ Qwen Splash 8G | 14%／2% | — | — | 最低剩 2%，Gemma 沒回應，Pi 0/3，不可用 |
 
-**常駐建議**：Qwen3.6 無審查（Splash 8G）當主力，加一顆 Bonsai 當輕量備援（S6）。要用 Inkling 寫程式時，先停 Qwen 再開 Inkling（換模型 9–18 秒）。Gemma 當 main 的話（需要看圖，Splash 是 `--language-only`），旁邊只放 Bonsai（S1）。**不要**同時放 Gemma＋Qwen／Inkling。
+**常駐建議**：Qwen3.6 無審查（Splash 8G）當主力，加一顆 Bonsai 當輕量備援（S6）。要用 Inkling 寫程式時，先停 Qwen 再開 Inkling（換模型 9–18 秒）。Gemma 當 main 的話，旁邊只放 Bonsai（S1）。**不要**同時放 Gemma＋Qwen／Inkling。
 
 ### 無審查版有沒有變差
 
@@ -145,11 +145,11 @@ sudo sysctl iogpu.wired_limit_mb=28672   # 28GB，重開機還原；留 4GB 給�
 
 ### 這台的最佳設定（綜合上面）
 
-1. 引擎照模型選：Qwen／Inkling → Splash；Gemma／LFM → MLX 或 llama.cpp（要看圖或要關思考就 llama.cpp）；Bonsai → llama.cpp 或 PrismML 分支。
+1. 引擎照模型選：Qwen／Inkling → Splash；Gemma／LFM → MLX 或 llama.cpp（要關思考就 llama.cpp）；Bonsai → llama.cpp 或 PrismML 分支。
 2. llama.cpp：`-fa on`，context 32k，KV 保持 f16，batch 預設，能用就加 MTP 頭。
 3. 記憶體不夠時，先用 Splash 的 `--expert-memory 8G`，不要用 llama.cpp 的 `n-cpu-moe`。
 4. 別同時載兩顆大模型。要常駐，用 S6（Qwen Splash 8G ＋ Bonsai）。
-5. 目前 main（Gemma 4 26B-A4B 無審查，llama.cpp）**沒有動**。如果只看文字聊天和寫程式，Qwen3.6 無審查 on Splash（聊天中文品質 4.5 vs 3.5、Pi 多檔 3/3·29–49s vs 2/3·326s、生成 76–93 vs 55.6 tok/s）都比較好；留 Gemma 的理由是看圖（Splash 是 `--language-only`）。**等 Alex 決定，沒有自動切。**
+5. 目前 main（Gemma 4 26B-A4B 無審查，llama.cpp）**沒有動**。如果只看文字聊天和寫程式，Qwen3.6 無審查 on Splash（聊天中文品質 4.5 vs 3.5、Pi 多檔 3/3·29–49s vs 2/3·326s、生成 76–93 vs 55.6 tok/s）都比較好；看圖要看補測結果，Splash 並不是不能看圖。**等 Alex 決定，沒有自動切。**
 
 ## 測量限制（誠實寫在這）
 
