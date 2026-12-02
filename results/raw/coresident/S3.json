@@ -1,0 +1,63 @@
+{
+ "set": "S3",
+ "combos": [
+  "lfm25.llama",
+  "qwen36-unc.splash8g"
+ ],
+ "failed": "qwen36-unc.splash8g failed to start (port 8898)",
+ "log_tail": "43 ms /    15 tokens 0.06.362.559 I slot print_timing: id  0 | task 0 |    graphs reused =          3 0.06.362.559 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size) 0.06.362.566 I slot      release: id  0 | task 0 | stop processing: n_tokens = 14, truncated = 0 0.17.467.275 I srv    operator(): operator(): cleaning up before exit... ugh free memory to start (maximum_prefill threw: Metal command 338 failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory) (host steps: 118 of 118 ran; the longest worked 0.036 s, step 40; the longest pickup 0.000 s, step 37)): close other applications for the best performance, or pass --max-memory to limit Splash's memory 17:43:26 Stopping · releasing engine resources ",
+ "mem": {
+  "samples": 17,
+  "baseline": {
+   "t": 1796204594.0,
+   "free_pct": 88,
+   "wired_gb": 2.64,
+   "rss_gb": 0.03,
+   "other_llm_gb": 0.03
+  },
+  "marks": {
+   "mark0": {
+    "t": 1796204610.5,
+    "free_pct": 40,
+    "wired_gb": 18.33,
+    "rss_gb": 15.35,
+    "other_llm_gb": 0.01
+   }
+  },
+  "min_free_pct": 5,
+  "peak_wired_gb": 29.53,
+  "peak_wired_delta_gb": 26.89,
+  "peak_rss_gb": 16.51,
+  "max_other_llm_gb": 0.03,
+  "series": [
+   {
+    "t": 1796204594.0,
+    "free_pct": 88,
+    "wired_gb": 2.64,
+    "rss_gb": 0.03,
+    "other_llm_gb": 0.03
+   },
+   {
+    "t": 1796204599.1,
+    "free_pct": 42,
+    "wired_gb": 18.2,
+    "rss_gb": 15.22,
+    "other_llm_gb": 0.03
+   },
+   {
+    "t": 1796204604.3,
+    "free_pct": 5,
+    "wired_gb": 29.53,
+    "rss_gb": 16.38,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796204609.5,
+    "free_pct": 40,
+    "wired_gb": 18.33,
+    "rss_gb": 15.35,
+    "other_llm_gb": 0.01
+   }
+  ]
+ }
+}

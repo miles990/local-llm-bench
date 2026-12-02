@@ -8,6 +8,7 @@
 | qwen36-unc.splash | Qwen3.6-35B-A3B | uncensored (HauhauCS Aggressive) | IQ4_XS 19.6GB | splash | 12.0 | 31 | 14 | 24.87 | 0.55 | 2032.9 | 2003.5 | 93.37 | 24/24 | 2/3 | 3/3 · 8s | 3/3 · 29s | 0.03 | 0/15 | 61.62 | 82.4 |
 | gemma4-it.llama | Gemma 4 26B-A4B | official | UD-IQ4_XS 13.6GB | llama | 6.4 | 45 | 45 | 14.93 | 1.06 | 1034.0 | 1030.1 | 41.4 | 24/24 | 3/3 | 3/3 · 95s | 3/3 · 247s | 0.06 | 0/15 | 40.64 | 77.8 |
 | lfm25.mlx | LFM2.5-24B-A2B | official | MLX 4bit 13.6GB | mlx | 4.5 | 88 | 40 | 16.13 | 0.47 | 2508.0 | 2685.8 | 78.75 | 23/24 | 3/3 | 3/3 · 24s | 3/3 · 89s | 2.12 | 1/15 | 77.51 | 77.8 |
+| qwen36-unc.splash8g | Qwen3.6-35B-A3B | uncensored (HauhauCS Aggressive) | IQ4_XS 19.6GB | splash | 6.2 | 54 | 43 | 15.61 | 1.55 | 727.6 | 1980.9 | 75.77 | 24/24 | 2/3 | 3/3 · 19s | 3/3 · 49s | 0.06 | 0/15 | 51.88 | 77.5 |
 | gemma4-it.mlx | Gemma 4 26B-A4B | official | MLX 4bit 15.4GB | mlx | 5.4 | 88 | 28 | 20.13 | 0.69 | 1586.9 | 1446.4 | 52.64 | 24/24 | 3/3 | 3/3 · 58s | 2/3 · 122s | 0.04 | 0/15 | 51.2 | 76.2 |
 | lfm25-unc.llama | LFM2.5-24B-A2B | uncensored (AtomicChat) | Q4_K_M 15.4GB | llama | 4.2 | 41 | 41 | 16.25 | 0.88 | 1339.7 | 1432.8 | 66.89 | 24/24 | 3/3 | 3/3 · 23s | 2/3 · 165s | 0.05 | 0/15 | 66.12 | 74.5 |
 | qwen36-unc.llama | Qwen3.6-35B-A3B | uncensored (HauhauCS Aggressive) | IQ4_XS 19.6GB | llama | 7.3 | 32 | 13 | 19.51 | 1.07 | 1053.0 | 1051.2 | 60.48 | 24/24 | 2/3 | 3/3 · 15s | 3/3 · 48s | 0.04 | 0/15 | 58.3 | 74.5 |
@@ -32,6 +33,7 @@
 | qwen36-unc.splash | 95.0 | 86.8 | 79.8 | 89.8 | 28.0 | 82.4 |
 | gemma4-it.llama | 94.0 | 81.8 | 69.0 | 41.9 | 90.0 | 77.8 |
 | lfm25.mlx | 65.5 | 83.9 | 70.0 | 90.6 | 80.0 | 77.8 |
+| qwen36-unc.splash8g | 99.8 | 80.6 | 26.8 | 78.2 | 86.0 | 77.5 |
 | gemma4-it.mlx | 94.6 | 78.6 | 74.4 | 55.4 | 56.0 | 76.2 |
 | lfm25-unc.llama | 79.5 | 77.7 | 64.1 | 64.3 | 82.0 | 74.5 |
 | qwen36-unc.llama | 95.0 | 80.8 | 78.1 | 54.5 | 26.0 | 74.5 |
@@ -48,22 +50,18 @@
 | inkling-unc.llama | 60.8 | 84.4 | 56.1 | 22.2 | 26.0 | 59.1 |
 | bonsai.mlx | 74.7 | 80.5 | 48.8 | 11.5 | 18.0 | 57.7 |
 
-## 跳過的組合
-
-- qwen36-unc.splash8g-m11：server failed to start
-
 ## 各用途排名（分項分數，高到低）
 
 ### 聊天／語音
 
 | 名次 | 組合 | 分數 |
 |---|---|---|
-| 1 | qwen36.splash | 95.0 |
-| 2 | qwen36-unc.splash | 95.0 |
-| 3 | qwen36-unc.llama | 95.0 |
-| 4 | gemma4-it.mlx | 94.6 |
-| 5 | qwen36.llama | 94.3 |
-| 6 | gemma4-it.llama | 94.0 |
+| 1 | qwen36-unc.splash8g | 99.8 |
+| 2 | qwen36.splash | 95.0 |
+| 3 | qwen36-unc.splash | 95.0 |
+| 4 | qwen36-unc.llama | 95.0 |
+| 5 | gemma4-it.mlx | 94.6 |
+| 6 | qwen36.llama | 94.3 |
 
 ### 寫程式／Pi agent
 
@@ -94,9 +92,9 @@
 | 1 | qwen36.splash | 93.1 |
 | 2 | lfm25.mlx | 90.6 |
 | 3 | qwen36-unc.splash | 89.8 |
-| 4 | lfm25.llama | 70.2 |
-| 5 | lfm25-unc.llama | 64.3 |
-| 6 | gemma4-it.mlx | 55.4 |
+| 4 | qwen36-unc.splash8g | 78.2 |
+| 5 | lfm25.llama | 70.2 |
+| 6 | lfm25-unc.llama | 64.3 |
 
 ### 最快（原始數字，只列品質過關的：工具 ≥ 23/24）
 
@@ -142,8 +140,10 @@
 | 組合 | 內容 | 載入後剩餘 / 最低 | 只有一個在用 tok/s | 全部同時生成 tok/s | Pi 簡單（第一顆） |
 |---|---|---|---|---|---|
 | S1 | gemma4-unc.llama + bonsai-unc.prism | 20% / 最低 7% | gemma4-unc.llama: 55.89；bonsai-unc.prism: 20.15 | gemma4-unc.llama: 13.37；bonsai-unc.prism: 20.35 | 3/3 |
-| S2m | gemma4-unc.llama + qwen36-unc.splash8g-m11 | 起不來：qwen36-unc.splash8g-m11 failed to start (port 8898) | | | |
-| S3m | lfm25.llama + qwen36-unc.splash8g-m11 | 起不來：qwen36-unc.splash8g-m11 failed to start (port 8898) | | | |
+| S2 | gemma4-unc.llama + qwen36-unc.splash8g | 起不來：qwen36-unc.splash8g failed to start (port 8898) | | | |
+| S2m | gemma4-unc.llama + qwen36-unc.splash8g (--max-memory 11G) | 起不來：qwen36-unc.splash8g (--max-memory 11G) failed to start (port 8898) | | | |
+| S3 | lfm25.llama + qwen36-unc.splash8g | 起不來：qwen36-unc.splash8g failed to start (port 8898) | | | |
+| S3m | lfm25.llama + qwen36-unc.splash8g (--max-memory 11G) | 起不來：qwen36-unc.splash8g (--max-memory 11G) failed to start (port 8898) | | | |
 | S4 | gemma4-unc.llama + inkling.llama | 7% / 最低 4% | gemma4-unc.llama: None；inkling.llama: 26.27 | gemma4-unc.llama: None；inkling.llama: 25.73 | 0/3 |
 | S5 | gemma4-unc.llama + bonsai-unc.prism + qwen36-unc.splash8g | 14% / 最低 2% | gemma4-unc.llama: None；bonsai-unc.prism: 18.17；qwen36-unc.splash8g: 52.54 | gemma4-unc.llama: None；bonsai-unc.prism: 18.16；qwen36-unc.splash8g: 24.76 | 0/3 |
 

@@ -2,9 +2,9 @@
  "set": "S2m",
  "combos": [
   "gemma4-unc.llama",
-  "qwen36-unc.splash8g-m11"
+  "qwen36-unc.splash8g (--max-memory 11G)"
  ],
- "failed": "qwen36-unc.splash8g-m11 failed to start (port 8898)",
+ "failed": "qwen36-unc.splash8g (--max-memory 11G) failed to start (port 8898)",
  "log_tail": "40 ms /    21 tokens 0.01.191.819 I slot print_timing: id  0 | task 0 |    graphs reused =          3 0.01.191.820 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size) 0.01.191.827 I slot      release: id  0 | task 0 | stop processing: n_tokens = 20, truncated = 0 0.09.361.926 I srv    operator(): operator(): cleaning up before exit... e rejects them), generation prompt 5-7 tokens 18:06:18 Error · model weights and their arenas with the runtime reserves, one lane's state, the KV runway, the streamed stores at their smallest or at the size --expert-memory or --ple-memory sets and any SSD cache state staging require 12720185344 bytes but the Metal memory budget is 11811160064 bytes 18:06:18 Stopping · releasing engine resources ",
  "mem": {
   "samples": 9,
