@@ -41,11 +41,11 @@
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 91.7,
-    "novel": 40.0,
-    "speed": 100.0,
+    "novel": 31.8,
+    "speed": 89.8,
     "memory": 62.0
    },
-   "overall": 84.3
+   "overall": 81.5
   },
   {
    "id": "qwen36-unc.llama",
@@ -81,11 +81,11 @@
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 83.7,
-    "novel": 37.8,
-    "speed": 59.9,
+    "novel": 30.1,
+    "speed": 54.5,
     "memory": 64.0
    },
-   "overall": 75.4
+   "overall": 73.4
   },
   {
    "id": "gemma4-it.llama",
@@ -121,11 +121,51 @@
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 82.3,
-    "novel": 22.9,
-    "speed": 46.1,
+    "novel": 18.2,
+    "speed": 41.0,
     "memory": 90.0
    },
-   "overall": 73.2
+   "overall": 71.7
+  },
+  {
+   "id": "lfm25.mlx",
+   "model": "LFM2.5-24B-A2B",
+   "variant": "official",
+   "quant": "MLX 4bit 13.6GB",
+   "engine": "mlx",
+   "ver": "mlx-lm 0.32.2 mlx 0.32.5",
+   "load_s": 4.5,
+   "free_after": 88,
+   "min_free": 40,
+   "wired": 16.13,
+   "rss": 9.05,
+   "other": 0.03,
+   "ttft": 0.47,
+   "pp": 2508.0,
+   "pp8k": 2685.8,
+   "ttft8k": 3.01,
+   "tg": 78.75,
+   "tools": "23/24",
+   "coding": "3/3",
+   "coding_s": 105.0,
+   "pi_easy": "3/3",
+   "pi_easy_s": 24,
+   "pi_multi": "3/3",
+   "pi_multi_s": 89,
+   "zh_ttfc": 2.12,
+   "zh_bad": "1/15",
+   "novel_chars": 0,
+   "novel_tg": 77.51,
+   "q_zh": null,
+   "q_novel": null,
+   "scores": {
+    "chat_voice": 46.7,
+    "coding_agent": 85.5,
+    "novel": 40.0,
+    "speed": 90.6,
+    "memory": 100.0
+   },
+   "overall": 71.2
   },
   {
    "id": "gemma4-unc.llama",
@@ -161,11 +201,11 @@
    "scores": {
     "chat_voice": 100.0,
     "coding_agent": 76.8,
-    "novel": 33.5,
-    "speed": 56.4,
+    "novel": 26.6,
+    "speed": 51.2,
     "memory": 74.0
    },
-   "overall": 72.8
+   "overall": 70.9
   },
   {
    "id": "inkling.splash",
@@ -201,11 +241,11 @@
    "scores": {
     "chat_voice": 50.0,
     "coding_agent": 91.8,
-    "novel": 22.8,
-    "speed": 52.9,
+    "novel": 18.1,
+    "speed": 47.9,
     "memory": 68.0
    },
-   "overall": 62.8
+   "overall": 61.3
   },
   {
    "id": "inkling.llama",
@@ -241,11 +281,11 @@
    "scores": {
     "chat_voice": 50.0,
     "coding_agent": 85.7,
-    "novel": 17.9,
-    "speed": 23.2,
+    "novel": 14.3,
+    "speed": 22.0,
     "memory": 48.0
    },
-   "overall": 53.5
+   "overall": 52.7
   },
   {
    "id": "inkling-pi.llama",
@@ -281,11 +321,11 @@
    "scores": {
     "chat_voice": 46.7,
     "coding_agent": 87.9,
-    "novel": 17.4,
-    "speed": 22.4,
+    "novel": 13.9,
+    "speed": 21.3,
     "memory": 48.0
    },
-   "overall": 53.2
+   "overall": 52.5
   }
  ],
  "skipped": []
