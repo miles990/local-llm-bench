@@ -2,6 +2,8 @@
 
 全部在一台 Apple Silicon Mac 上跑。下面的路徑都用 `~`，換成你自己的就好。
 
+> **2026-12-02 之後**：Gemma 4（官方、無審查）和 CLEANUP.md 裡 A 類的模型檔都已從 Mac mini 刪除。要重跑這些組合，先照 [CLEANUP.md](CLEANUP.md) 的指令重新下載（下面表格的來源欄也一樣）。
+
 ## 1. 裝引擎
 
 ```bash
@@ -136,6 +138,16 @@ scripts/run-combo.sh qwen36-unc.splash8g 1     # 後面的數字是輪數，1 �
 scripts/run-combo.sh inkling-unc.splash 1
 scripts/coresident.sh S6 qwen36-unc.splash8g bonsai-unc.prism
 python3 scripts/report.py
+```
+
+換 main 後經門牌 8800 的驗證（金鑰用環境變數 `BENCH_API_KEY`，不要寫進檔案）：
+
+```bash
+export BENCH_API_KEY=$(cat ~/.config/macmini-setup/llm.key)
+NT='{"chat_template_kwargs":{"enable_thinking":false}}'
+python3 scripts/bench.py --base http://127.0.0.1:8800/v1 --model main --out results/raw/cutover/gateway-main.client.json --reps 3 --think "$NT" --nothink "$NT" --only perf,tools,zh
+python3 scripts/vision.py --base http://127.0.0.1:8800/v1 --out results/raw/cutover/gateway-main.vision.json --reps 1 --nothink '{"model":"main","chat_template_kwargs":{"enable_thinking":false}}'
+for i in 1 2 3; do scripts/pi.sh easy results/raw/cutover/gateway-main.pi-easy.$i.json http://127.0.0.1:8800/v1 main; done
 ```
 
 要重測被清掉的組合：依 CLEANUP.md 表格的「怎麼重新取得」下載，再 `scripts/run-combo.sh <id>`。結果會寫到 `results/raw/`，覆蓋同名檔前先 `git mv` 備份。

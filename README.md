@@ -9,6 +9,14 @@ Mac mini（Apple M6、32GB）上跑本機模型的實測。每顆模型用最適
 - 測完後 Mac mini 上哪些檔可以清：[CLEANUP.md](CLEANUP.md)
 - 原始數字：[results/raw/](results/raw/)（每組合一個 JSON，調校在 `tuning/`，常駐在 `coresident/`）
 
+## 目前這台機器的正式環境（2026-12-02 20:30 起，Alex 選的）
+
+- **main**＝Qwen3.6-35B-A3B 無審查版（HauhauCS Aggressive IQ4_XS），Splash 跑、開看圖（`--mmproj`）、`--expert-memory 8G`、64K 上下文；小說走同一顆。
+- **常駐備援**＝Bonsai 2.5 27B 無審查版（PrismML 分支，PTQ1_0，埠 8850）。對應推薦組合 S6。
+- **寫程式**：`llm-main.sh inkling` 把 main 切成 Inkling-2-Mini 無審查版（Splash，含看圖），`llm-main.sh qwen` 切回。
+- **Gemma 4 26B-A4B 已全部刪除**（官方與無審查版，沒有退路）。刪除清單、大小與重新下載方式見 [CLEANUP.md](CLEANUP.md)；下面表格裡 Gemma 的數字是刪除前量的，要重跑得先照 CLEANUP.md 重新下載。
+- 換 main 之後經 8800 門牌實測（[results/raw/cutover/](results/raw/cutover/)）：生成 73.9 tok/s、1.1k prompt 首字 1.7s、8k prompt 3.9s（1,968 tok/s）、語音式中文首字 0.06s（0 筆空回覆）、工具 24/24、看圖 11/12（單張首字 1.7s；錯的一題是照片題答「自行车」簡體字）、Pi 簡單 3/3（17–22s）；Qwen＋Bonsai 同時在記憶體時系統剩 14–22%。
+
 ## 結論
 
 **先講最重要的三件事**
@@ -28,7 +36,7 @@ Mac mini（Apple M6、32GB）上跑本機模型的實測。每顆模型用最適
 | Inkling-2-Mini | 官方 | Splash | 51.6 | 991 | 3/3·49s | 28.9 | 230 | 3/3·101s | 生成 +79%、讀提示 4.3×、Pi 快一倍 |
 | Inkling-2-Mini | 無審查 | Splash | 52.0 | 963 | 3/3·29s | 29.1 | 231 | 3/3·101s | 同上 |
 | Gemma 4 26B-A4B | 官方 | MLX 4bit | 52.6 | 1446 | 2/3·122s | 41.4 | 1030 | 3/3·247s | 生成 +27%、讀提示 +40%；但多檔錯一次、記憶體較吃（最低剩 28% vs 45%） |
-| Gemma 4 26B-A4B | 無審查 | llama.cpp | 55.6 | 1038 | 2/3·326s | — | — | — | 沒有現成 MLX 無審查版，只測 llama.cpp（現在的 main） |
+| Gemma 4 26B-A4B | 無審查 | llama.cpp | 55.6 | 1038 | 2/3·326s | — | — | — | 沒有現成 MLX 無審查版，只測 llama.cpp（原 main，已刪除） |
 | LFM2.5-24B-A2B | 官方 | MLX 4bit | 78.8 | 2686 | 3/3·89s | 76.1 | 1434 | 2/3·150s | 生成只 +3.5%、讀提示 +87%；但 MLX 關不掉思考，中文首字 2.1s（llama.cpp 0.04s） |
 | LFM2.5-24B-A2B | 無審查 | llama.cpp | 66.9 | 1433 | 2/3·165s | — | — | — | 只測 llama.cpp（量化 Q4_K_M 比官方 UD-Q4_K_XL 小一點但慢 12%） |
 | Bonsai 2.5 27B | 官方 | PrismML 分支 | 16.7 | 228 | 3/3·223s | 16.1 | 219 | 3/3·211s | 差 4%，等於沒差；MLX 2bit 更慢（13.8，Pi 多檔 813s） |
@@ -72,7 +80,7 @@ Mac mini（Apple M6、32GB）上跑本機模型的實測。每顆模型用最適
 補充（原始數字，不是排名）：
 - 一顆模型做全部：Qwen3.6 無審查，Splash 限 8G（`qwen36-unc.splash8g`）。生成 75.8 tok/s、聊天中文品質 4.5（壞回覆 0/15）、小說品質 4.0、程式 2/3、Pi 簡單 3/3·19s、Pi 多檔 3/3·49s，整個測試最低剩 43%（全專家版最低剩 14%）。
 - 分用途（聊天／小說用 Qwen，寫程式換 Inkling）跟上面的差別：寫程式的程式題 2/3→3/3、Pi 多檔 49s→29s；代價是 Splash 不能同時載兩顆（Inkling 要 ≥12.7GB），換一次要等 9–18 秒載入。
-- 目前 main（`gemma4-unc.llama`）：生成 55.6 tok/s、Pi 簡單 3/3·67s、Pi 多檔 2/3·326s、中文品質 3.5、小說品質 4.0。
+- 換之前的 main（`gemma4-unc.llama`，已刪除）：生成 55.6 tok/s、Pi 簡單 3/3·67s、Pi 多檔 2/3·326s、中文品質 3.5、小說品質 4.0。
 - Inkling 關不掉思考，聊天首字 2.2–4.4s（含思考），所以沒有進聊天名單。
 
 ### 看圖（Gemma、Qwen、Inkling 都能看，Splash 也能）
@@ -88,7 +96,7 @@ Mac mini（Apple M6、32GB）上跑本機模型的實測。每顆模型用最適
 | Inkling 無審查／Splash | 36/36 | 9/9 各類 | 0.54s | 61.7 tok/s | 52.0 → 49.0 | 963 → 969 | 25 → 34（26） |
 | Inkling 官方／llama.cpp | 36/36 | 9/9 各類 | 2.01s | 28.6 tok/s | 28.9 → 27.8 | 230 → 228 | 10 → 7（9） |
 | Inkling 無審查／llama.cpp | 36/36 | 9/9 各類 | 1.92s | 29.7 tok/s | 29.1 → 29.7 | 231 → 231 | 13 → 28（12） |
-| Gemma 4 無審查／llama.cpp（現在的 main） | 36/36 | 9/9 各類 | 1.09s | 64.6 tok/s | 55.6 → 56.2 | 1038 → 1038 | 18 → 22（14） |
+| Gemma 4 無審查／llama.cpp（原 main，已刪除） | 36/36 | 9/9 各類 | 1.09s | 64.6 tok/s | 55.6 → 56.2 | 1038 → 1038 | 18 → 22（14） |
 
 - **正確率沒有差別**：8 組全部 36/36。這套題太簡單，分不出誰比較會看圖。想比的話要換更難的題（小字、密集表格、多張圖）。
 - **看圖速度差在引擎**：Splash＋DFlash2 的第一個 token 比 llama.cpp 快 3 倍（Qwen 0.38 vs 1.27s；Inkling 0.53 vs 2.01s）。Splash 限 8G 的專家會讓讀圖變慢（1.54s），因為讀圖那段要把還沒進記憶體的專家調進來。
@@ -120,7 +128,7 @@ Splash 1.7.4 支援看圖：
 | S4 | Gemma ＋ Inkling（llama.cpp） | 7%／4% | — | — | 兩顆都在，系統只剩 4%，Pi 0/3，不可用 |
 | S5 | Gemma ＋ Bonsai ＋ Qwen Splash 8G | 14%／2% | — | — | 最低剩 2%，Gemma 沒回應，Pi 0/3，不可用 |
 
-**常駐建議**：Qwen3.6 無審查（Splash 8G）當主力，加一顆 Bonsai 當輕量備援（S6）。要用 Inkling 寫程式時，先停 Qwen 再開 Inkling（換模型 9–18 秒）。Gemma 當 main 的話，旁邊只放 Bonsai（S1）。**不要**同時放 Gemma＋Qwen／Inkling。
+**常駐建議**：Qwen3.6 無審查（Splash 8G）當主力，加一顆 Bonsai 當輕量備援（S6）。要用 Inkling 寫程式時，先停 Qwen 再開 Inkling（換模型 9–18 秒）。（Gemma 已刪，S1 只剩紀錄。）**不要**同時放 Gemma＋Qwen／Inkling。
 
 ### 無審查版有沒有變差
 
@@ -182,7 +190,7 @@ sudo sysctl iogpu.wired_limit_mb=28672   # 28GB，重開機還原；留 4GB 給�
 2. llama.cpp：`-fa on`，context 32k，KV 保持 f16，batch 預設，能用就加 MTP 頭。
 3. 記憶體不夠時，先用 Splash 的 `--expert-memory 8G`，不要用 llama.cpp 的 `n-cpu-moe`。
 4. 別同時載兩顆大模型。要常駐，用 S6（Qwen Splash 8G ＋ Bonsai）。
-5. 目前 main（Gemma 4 26B-A4B 無審查，llama.cpp）**沒有動**。如果只看文字聊天和寫程式，Qwen3.6 無審查 on Splash（聊天中文品質 4.5 vs 3.5、Pi 多檔 3/3·29–49s vs 2/3·326s、生成 76–93 vs 55.6 tok/s）都比較好；看圖三顆都 36/36（見「看圖」），Gemma 不是唯一能看圖的。**等 Alex 決定，沒有自動切。**
+5. 原 main（Gemma 4 26B-A4B 無審查，llama.cpp）已由 Alex 決定換成 Qwen3.6 無審查 on Splash 並刪除 Gemma 檔（見「目前這台機器的正式環境」）。換的理由：聊天中文品質 4.5 vs 3.5、Pi 多檔 3/3·29–49s vs 2/3·326s、生成 76–93 vs 55.6 tok/s；看圖三顆都 36/36。
 
 ## 測量限制（誠實寫在這）
 

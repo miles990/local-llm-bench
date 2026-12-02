@@ -1,62 +1,62 @@
-# CLEANUP：Mac mini 上哪些檔可以清
+# CLEANUP：Mac mini 清理紀錄
 
-**沒有刪任何東西。** 下面是建議，等 Alex 確認再動手。大小用 GB（10⁹ bytes）。
+**2026-12-02 20:2x，Alex 確認後已刪除下面「已刪」那幾項**（新 main 驗證通過之後才刪，驗證數字在 [README](README.md#目前這台機器的正式環境2026-12-02-2030-起alex-選的) 和 [results/raw/cutover/](results/raw/cutover/)）。
+大小用 GB（10⁹ bytes，`du` 量的）。磁碟實際釋放 **122.3GB**：`df` 可用空間 46.6GiB → 160.6GiB（根目錄 460GiB，已用 13GiB）。
 
-## A. 建議移除（只有測試用，沒有推薦組合用到）
+下面「重新取得」的 `hf download` 指令都用 `--cache-dir ~/.llm/models`，檔案會回到原來的 HF 快取結構；要重跑某個組合就接著跑 `scripts/run-combo.sh <組合id>`（見 [REPRODUCE.md](REPRODUCE.md)）。
 
-| 路徑 | 大小 | 為什麼可以清 | 怎麼重新取得 |
+## 已刪（A 類：只有測試用）
+
+| 路徑 | 大小 | 為什麼刪 | 重新取得 |
 |---|---|---|---|
-| `~/models/bench-v2/Qwen3.6-35B-A3B-GGUF` | 17.73GB | Qwen3.6 官方版：跟無審查版的中文與小說品質評分相同或只差 0.5 分，推薦組合用無審查版 | `unsloth/Qwen3.6-35B-A3B-GGUF` → `Qwen3.6-35B-A3B-UD-IQ4_XS.gguf`；重跑 `scripts/run-combo.sh qwen36.splash`／`qwen36.llama` |
-| `~/models/bench-v2/gemma-4-26b-a4b-it-4bit` | 15.39GB | Gemma 官方 MLX：推薦組合不用 MLX（主表比 llama.cpp 快 27%，但多檔 Pi 錯一次、記憶體更吃） | `mlx-community/gemma-4-26b-a4b-it-4bit` 整個 repo；`scripts/run-combo.sh gemma4-it.mlx` |
-| `~/models/bench-v2/LFM2.5-24B-A2B-MLX-4bit` | 13.59GB | LFM MLX：中文品質 3、小說 2.5，沒有任何推薦組合用 | `LiquidAI/LFM2.5-24B-A2B-MLX-4bit` 整個 repo；`scripts/run-combo.sh lfm25.mlx` |
-| `~/models/bench-v2/LFM2.5-24B-A2B-Uncensored-GGUF` | 15.36GB | LFM 無審查：沒有推薦組合用 | `AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF` → `LFM2.5-24B-A2B-Uncensored-AD-Q4_K_M.gguf`；`scripts/run-combo.sh lfm25-unc.llama` |
-| `~/models/bench-v2/Ternary-Bonsai-2.5-27B-mlx-2bit` | 8.88GB | Bonsai MLX 2bit：全場最慢（13.8 tok/s、Pi 多檔 813s） | `prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit` 整個 repo；`scripts/run-combo.sh bonsai.mlx` |
-| `~/models/bench-v2/spec/Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf` | 0.54GB | llama.cpp 上的 DFlash2 草稿：實測讓 Inkling 變慢 56% | `maternion/Inkling-2-Mini-DFlash2-GGUF` → `Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf`；`scripts/tune.sh i.dflash2` |
-| `~/models/bonsai-2.5-27b/Ternary-Bonsai-2.5-27B-PQ2_0.gguf` | 7.25GB | Bonsai 官方 PQ2_0：只用於 bonsai.prism 對照，常駐組合用無審查 PTQ1_0（更小更快） | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` → `Ternary-Bonsai-2.5-27B-PQ2_0.gguf`；`scripts/run-combo.sh bonsai.prism` |
-| `~/models/candidates/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf` | 14.88GB | LFM 官方 llama.cpp：沒有推薦組合用 | `unsloth/LFM2.5-24B-A2B-GGUF` → `LFM2.5-24B-A2B-UD-Q4_K_XL.gguf`；`scripts/run-combo.sh lfm25.llama` |
-| `~/opt/mlx-venv` | 0.48GB | MLX 執行環境：推薦組合都不用 MLX。要再測 MLX 時重裝 | `uv venv ~/opt/mlx-venv -p 3.12 && VIRTUAL_ENV=~/opt/mlx-venv uv pip install mlx-lm==0.32.2` |
-| `~/agents/local-llm-bench` | 0.02GB | 舊版小測試，已被這個 repo 取代 | 不用重取（舊結果都已重測） |
+| `~/models/bench-v2/Qwen3.6-35B-A3B-GGUF` | 17.73GB | Qwen3.6 官方版：中文與小說品質跟無審查版相同或只差 0.5 分 | `hf download unsloth/Qwen3.6-35B-A3B-GGUF Qwen3.6-35B-A3B-UD-IQ4_XS.gguf --local-dir ~/models/bench-v2/Qwen3.6-35B-A3B-GGUF`；組合 `qwen36.splash`／`qwen36.llama` |
+| `~/models/bench-v2/gemma-4-26b-a4b-it-4bit` | 15.38GB | Gemma 官方 MLX：推薦組合不用 MLX | `hf download mlx-community/gemma-4-26b-a4b-it-4bit --local-dir ~/models/bench-v2/gemma-4-26b-a4b-it-4bit`；組合 `gemma4-it.mlx` |
+| `~/models/bench-v2/LFM2.5-24B-A2B-MLX-4bit` | 13.58GB | LFM MLX：中文 3、小說 2.5，沒有推薦組合用 | `hf download LiquidAI/LFM2.5-24B-A2B-MLX-4bit --local-dir ~/models/bench-v2/LFM2.5-24B-A2B-MLX-4bit`；組合 `lfm25.mlx` |
+| `~/models/bench-v2/LFM2.5-24B-A2B-Uncensored-GGUF` | 15.36GB | LFM 無審查：沒有推薦組合用 | `hf download AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF LFM2.5-24B-A2B-Uncensored-AD-Q4_K_M.gguf --local-dir ~/models/bench-v2/LFM2.5-24B-A2B-Uncensored-GGUF`；組合 `lfm25-unc.llama` |
+| `~/models/bench-v2/Ternary-Bonsai-2.5-27B-mlx-2bit` | 8.88GB | Bonsai MLX 2bit：全場最慢（13.8 tok/s） | `hf download prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit --local-dir ~/models/bench-v2/Ternary-Bonsai-2.5-27B-mlx-2bit`；組合 `bonsai.mlx` |
+| `~/models/bench-v2/spec/Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf` | 0.54GB | llama.cpp 上的 DFlash2 草稿：讓 Inkling 變慢 56% | `hf download maternion/Inkling-2-Mini-DFlash2-GGUF Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf --local-dir ~/models/bench-v2/spec`；調校 `i.dflash2` |
+| `~/models/bonsai-2.5-27b/Ternary-Bonsai-2.5-27B-PQ2_0.gguf` | 7.25GB | Bonsai 官方 PQ2_0：只用於對照 | `hf download prism-ml/Ternary-Bonsai-2.5-27B-GGUF Ternary-Bonsai-2.5-27B-PQ2_0.gguf --local-dir ~/models/bonsai-2.5-27b`；組合 `bonsai.prism` |
+| `~/models/candidates/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf` | 14.88GB | LFM 官方 llama.cpp：沒有推薦組合用 | `hf download unsloth/LFM2.5-24B-A2B-GGUF LFM2.5-24B-A2B-UD-Q4_K_XL.gguf --local-dir ~/models/candidates`；組合 `lfm25.llama` |
+| `~/opt/mlx-venv` | 0.43GB | MLX 執行環境 | `uv venv ~/opt/mlx-venv -p 3.12 && VIRTUAL_ENV=~/opt/mlx-venv uv pip install mlx-lm==0.32.2` |
+| `~/agents/local-llm-bench` | 0.02GB | 舊版小測試，已被這個 repo 取代 | 不用重取 |
 
-**A 合計可釋放：94.13GB**（磁碟目前剩約 44GiB，清完約 132GiB）。
+A 小計 94.05GB。
 
-## B. 正式環境還在用，除非 Alex 改選，不要清
+## 已刪（Alex 20:0x 追加：Gemma 全部不留退路）
 
-| 路徑 | 大小 | 說明 | 怎麼重新取得 |
+| 路徑 | 大小 | 內容 | 重新取得 |
 |---|---|---|---|
-| `~/models/candidates/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf` | 13.60GB | Gemma 官方 llama.cpp。macmini-setup README 寫「官方 it 版檔留在 `~/models/candidates/` 當備援」，所以**預設不列入可清**，等 Alex 決定 | `unsloth/gemma-4-26B-A4B-it-GGUF` → `gemma-4-26B-A4B-it-UD-IQ4_XS.gguf` |
-| `~/.llm/models/models--ggml-org--Inkling-2-Mini-GGUF` | 17.97GB | 正式環境 `inkling` 別名用的官方 IQ4_NL＋mmproj（含 `~/models/inkling-2-mini` 的連結）。如果 Alex 改用 Inkling 無審查版才可清 | `ggml-org/Inkling-2-Mini-GGUF:IQ4_NL`（macmini-setup 會自己下載） |
-| `~/.llm/models/models--prism-ml--Ternary-Bonsai-2.5-27B-GGUF` | 8.30GB | 正式環境 `bonsai` 別名用的 Q2_0（資料夾含 0.63GB 的 mmproj）。如果 Alex 改用無審查 PTQ1_0 才可清 | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` → `Ternary-Bonsai-2.5-27B-Q2_0.gguf` |
-| `~/.llm/models/lora/Inkling-2-Mini-pi-adapted-lora-F16.gguf` | 0.03GB | 正式 `inkling` 別名的 LoRA；實測 LoRA 沒有明顯好處（Pi 多檔快 28 秒，但中文略差） | `harness-hub/Inkling-2-Mini-pi-adapted-GGUF` |
+| `~/models/candidates/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf` | 13.60GB | Gemma 4 26B-A4B **官方** it（unsloth UD-IQ4_XS） | `hf download unsloth/gemma-4-26B-A4B-it-GGUF gemma-4-26B-A4B-it-UD-IQ4_XS.gguf --local-dir ~/models/candidates`；組合 `gemma4-it.llama` |
+| `~/.llm/models/models--HauhauCS--Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced`（HF 快取，含下面兩個檔） | 15.11GB | Gemma 4 26B-A4B **無審查版** `Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf`（約 13.9GB）＋看圖投影檔 `mmproj-Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-f16.gguf`（約 1.2GB） | `hf download HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-IQ4_XS.gguf mmproj-Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-f16.gguf --cache-dir ~/.llm/models`；組合 `gemma4-unc.llama`（含看圖：`vision.tsv` 的 gemma 那列） |
+| `~/.llm/models/mmproj/`（只有一個連到上一列 mmproj 的連結） | 0（連結） | 舊 main 的 `--mmproj` 路徑 | 重新下載後 `mkdir -p ~/.llm/models/mmproj && ln -s <快取裡的 mmproj> ~/.llm/models/mmproj/` |
+| `~/models/candidates/Gemma4-…IQ4_XS.gguf`、`mmproj-Gemma4-…f16.gguf`（兩個連結）、`~/.llm/models/.locks/models--HauhauCS--Gemma4-…` | 0（連結／鎖檔） | 同上的連結與鎖 | 隨上一列重新下載即可（連結不用補） |
 
-B 合計：39.90GB（Alex 若全部改採推薦、不再用正式環境那幾顆，A＋B ＝ 134.03GB）。
+Gemma 小計 28.71GB。**A＋Gemma 合計 122.76GB**（`du` 加總；`df` 實測釋放 122.3GB）。
 
-## C. 保留（推薦組合會用到）
+macmini-setup 也同步拿掉了 `gemma` 這個別名與 `llm-main.sh gemma`（commit `7403025`）。要把 Gemma 加回去：重新下載後在 `models.tsv` 加一列 `core|gemma|HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced:IQ4_XS|13.9|600|1|hf-file = …IQ4_XS.gguf; mmproj = {MODELS}/mmproj/mmproj-…f16.gguf|…`，再 `bash macmini-setup.sh --only llm`。
+
+## 還留著，但**之後可以刪**（這次沒刪，等 Alex 說）
+
+| 路徑 | 大小 | 說明 | 重新取得 |
+|---|---|---|---|
+| `~/.llm/models/models--ggml-org--Inkling-2-Mini-GGUF` 裡的 `Inkling-2-Mini-IQ4_NL.gguf`（連結：`~/models/inkling-2-mini/Inkling-2-Mini-IQ4_NL.gguf`） | 17.63GB | **Splash 沒用它**：Splash 的 Inkling 用 `models--AtomicChat--Inkling-2-Mini-Uncensored-GGUF`（IQ4_XS），只借同資料夾的 `mmproj-Inkling-2-Mini-Q8_0.gguf`（0.35GB，**要留**）。IQ4_NL 只給 llama.cpp 的 `inkling` 別名（官方版＋LoRA）用，這個別名實測沒有比 Splash 的好。刪的時候只刪 IQ4_NL 的 blob，mmproj 不能動；同時要從 `models.tsv` 拿掉 `core\|inkling` 那列 | `hf download ggml-org/Inkling-2-Mini-GGUF Inkling-2-Mini-IQ4_NL.gguf --cache-dir ~/.llm/models` |
+| `~/.llm/models/lora/Inkling-2-Mini-pi-adapted-lora-F16.gguf` | 0.03GB | 只給上一列的 `inkling` 別名 | `hf download harness-hub/Inkling-2-Mini-pi-adapted-GGUF --local-dir ~/.llm/models/lora` |
+| `~/models/bench-v2/spec/mtp-gemma-4-26B-A4B-it.gguf` | 0.25GB | Gemma 的 MTP 頭，Gemma 刪了以後沒用 | `hf download HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP mtp-gemma-4-26B-A4B-it.gguf --local-dir ~/models/bench-v2/spec` |
+| `~/.llm/models/models--prism-ml--Ternary-Bonsai-2.5-27B-GGUF` | 8.30GB | `bonsai-q2`：PrismML 伺服器沒在跑時，門牌 `bonsai` 的退路。不要這個退路就能刪（同時拿掉 `models.tsv` 的 `bonsai-q2`） | `hf download prism-ml/Ternary-Bonsai-2.5-27B-GGUF Ternary-Bonsai-2.5-27B-Q2_0.gguf --cache-dir ~/.llm/models` |
+
+## 保留（正式環境在用）
 
 | 路徑 | 大小 | 用途 |
 |---|---|---|
-| `~/.llm/models/models--HauhauCS--Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced` | 15.13GB | 現在的 main（Gemma 4 無審查，含看圖 mmproj）；常駐組合 S1 也用 |
-| `~/.llm/models/mmproj` | （已計入） | main 的看圖投影檔（同一個檔的連結）；已算在上一列，不重複計 |
-| `~/.llm/models/models--HauhauCS--Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive` | 19.63GB | 全能推薦：Qwen3.6 無審查 on Splash（限 8G／全專家） |
-| `~/.llm/models/splash/Qwen3.6-35B-A3B-DFlash2` | 1.05GB | Qwen3.6 的 DFlash2 草稿，Splash 必要 |
-| `~/models/bench-v2/Inkling-2-Mini-Uncensored-GGUF` | 15.08GB | 寫程式推薦：Inkling 無審查 on Splash |
-| `~/models/bench-v2/Inkling-2-Mini-DFlash2` | 0.99GB | Inkling 的 Splash 草稿 |
-| `~/models/bench-v2/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | 5.99GB | 常駐組合 S6 的輕量備援 |
-| `~/models/bench-v2/spec/mtp-gemma-4-26B-A4B-it.gguf` | 0.25GB | Gemma MTP 頭（+5% 生成） |
-| `~/opt/llama-prism` | 0.08GB | Bonsai 用的 PrismML llama.cpp 分支 |
-| `~/.llm/models/models--ggml-org--embeddinggemma-2-GGUF` | 0.30GB | 正式環境的 embedding 模型 |
+| `~/.llm/models/models--HauhauCS--Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive` | 19.63GB | **main**（Splash，含看圖 mmproj）、`turbo` |
+| `~/.llm/models/splash/Qwen3.6-35B-A3B-DFlash2` | 1.05GB | Qwen 的 Splash 草稿模型 |
+| `~/.llm/models/models--AtomicChat--Inkling-2-Mini-Uncensored-GGUF`、`~/.llm/models/splash/Inkling-2-Mini-DFlash2` | 15.08GB＋0.99GB | `llm-main.sh inkling` 時的 main（Splash） |
+| `~/.llm/models/models--AtomicChat--Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | 5.99GB | 常駐備援 `bonsai`（PrismML） |
+| `~/opt/llama-prism` | 0.08GB | PrismML 的 llama.cpp 分支 |
+| `~/.llm/models/models--ggml-org--embeddinggemma-2-GGUF` | 0.31GB | embedding |
 
-C 合計：58.50GB。
-
-其他不動：`~/.cache/huggingface`（約 3.6GB，別的工具在用）、Homebrew 的 llama.cpp／Splash、Pi。
-
-## 怎麼清（等 Alex 說好再跑）
-
-```bash
-# 只列 A；先看一次再刪
-du -sh ~/models/bench-v2/Qwen3.6-35B-A3B-GGUF ~/models/bench-v2/gemma-4-26b-a4b-it-4bit ~/models/bench-v2/LFM2.5-24B-A2B-MLX-4bit ~/models/bench-v2/LFM2.5-24B-A2B-Uncensored-GGUF ~/models/bench-v2/Ternary-Bonsai-2.5-27B-mlx-2bit ~/models/bench-v2/spec/Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf ~/models/bonsai-2.5-27b/Ternary-Bonsai-2.5-27B-PQ2_0.gguf ~/models/candidates/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf ~/opt/mlx-venv ~/agents/local-llm-bench
-# rm -rf <上面要刪的>   ← 這行故意註解掉
-```
+`~/models/bench-v2/Inkling-2-Mini-Uncensored-GGUF`、`…/Ternary-Bonsai-2.5-27B-Uncensored-GGUF`、`…/Inkling-2-Mini-DFlash2` 是連到上面的連結（`scripts/run-combo.sh` 的舊路徑），沒有額外佔空間。其他不動：`~/.cache/huggingface`（約 3.6GB，別的工具在用）、Homebrew 的 llama.cpp／Splash、Pi。
 
 ## 清完怎麼確認沒壞
 
-見 [REPRODUCE.md](REPRODUCE.md) 的「清理後驗證」。要回頭重測某個被清掉的組合，照上表的取得方法下載，再 `scripts/run-combo.sh <組合id>`。
+見 [REPRODUCE.md](REPRODUCE.md) 的「清理後驗證」。重測被刪組合：照上表下載，再 `scripts/run-combo.sh <組合id>`。
