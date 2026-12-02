@@ -1,0 +1,11 @@
+{
+ "copy_gbps_median": 151.3,
+ "device": {
+  "device_name": "Apple M6",
+  "max_recommended_working_set_size": 26800603136,
+  "memory_size": 34359738368,
+  "architecture": "applegpu_g18g",
+  "max_buffer_length": 20100448256,
+  "resource_limit": 499000
+ }
+}
