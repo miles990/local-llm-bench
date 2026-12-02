@@ -7,6 +7,7 @@
 | gemma4-unc.llama | Gemma 4 26B-A4B | uncensored (HauhauCS Balanced) | IQ4_XS 13.9GB | llama | 5.3 | 37 | 18 | 15.48 | 1.06 | 1036.2 | 1037.9 | 55.55 | 24/24 | 3/3 | 3/3 · 67s | 2/3 · 326s | 0.05 | 0/15 | 51.61 | 80.7 |
 | gemma4-it.llama | Gemma 4 26B-A4B | official | UD-IQ4_XS 13.6GB | llama | 6.4 | 45 | 7 | 25.37 | 1.07 | 1022.9 | 1001.8 | 40.55 | 24/24 | 3/3 | 3/3 · 95s | 3/3 · 247s | 0.09 | 0/15 | 35.32 | 79.9 |
 | inkling.splash | Inkling-2-Mini | official | IQ4_NL 17.6GB | splash | 9.1 | 34 | 18 | 23.85 | 1.18 | 1034.0 | 990.7 | 51.61 | 24/24 | 3/3 | 3/3 · 8s | 3/3 · 49s | 2.21 | 0/15 | 35.11 | 72.5 |
+| inkling-pi.llama | Inkling-2-Mini + pi LoRA | official + LoRA | IQ4_NL 17.6GB + LoRA F16 | llama | 2.4 | 24 | 10 | 22.29 | 4.5 | 271.2 | 227.9 | 27.81 | 24/24 | 3/3 | 3/3 · 27s | 3/3 · 73s | 3.08 | 1/15 | 26.84 | 58.1 |
 | inkling.llama | Inkling-2-Mini | official | IQ4_NL 17.6GB | llama | 7.6 | 24 | 10 | 22.55 | 4.45 | 274.3 | 230.1 | 28.89 | 24/24 | 3/3 | 3/3 · 25s | 3/3 · 101s | 3.6 | 0/15 | 27.63 | 57.9 |
 
 ## 分項分數（0–100）
@@ -16,4 +17,5 @@
 | gemma4-unc.llama | 100.0 | 78.0 | 40.0 | 100.0 | 74.0 | 80.7 |
 | gemma4-it.llama | 100.0 | 84.0 | 27.4 | 82.4 | 90.0 | 79.9 |
 | inkling.splash | 50.0 | 100.0 | 27.2 | 93.9 | 68.0 | 72.5 |
+| inkling-pi.llama | 46.7 | 93.4 | 20.8 | 38.8 | 48.0 | 58.1 |
 | inkling.llama | 50.0 | 89.7 | 21.4 | 40.1 | 48.0 | 57.9 |
