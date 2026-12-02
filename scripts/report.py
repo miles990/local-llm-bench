@@ -39,7 +39,7 @@ for r in sorted(rows, key=lambda r: (r["model"], r["variant"], r["engine"])):
     v = [r["id"], r["model"], r["variant"], r["quant"], r["engine"], r["load_s"], r["free_after"], r["min_free"], r["wired"], r["ttft"], r["pp"], r["pp8k"], r["tg"],
          r["tools"], r["coding"], f'{r["pi_easy"]} · {r["pi_easy_s"]}s', f'{r["pi_multi"]} · {r["pi_multi_s"]}s', r["zh_ttfc"], r["zh_bad"], r["novel_tg"], r["q_zh"], r["q_novel"]]
     L.append("| " + " | ".join("" if x is None else str(x) for x in v) + " |")
-out = ["# 主表（自動產生：scripts/report.py）", "", "數字都是 3 次的中位數。Pi 欄是「通過次數 · 中位秒數」。中文／小說品質是 1–5 的人工打分（單一評分者）。沒有加權總分。", ""] + L
+out = ["# 主表（自動產生：scripts/report.py）", "", "數字都是 3 次的中位數。Pi 欄是「通過次數 · 中位秒數」。中文／小說品質是 1–5 的人工打分（單一評分者）。", ""] + L
 if skipped: out += ["", "## 跳過的組合", ""] + [f'- {s["id"]}：{s["skipped"]}' for s in skipped]
 
 def tbl(head, rs, cols):

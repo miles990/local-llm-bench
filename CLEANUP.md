@@ -6,7 +6,7 @@
 
 | 路徑 | 大小 | 為什麼可以清 | 怎麼重新取得 |
 |---|---|---|---|
-| `~/models/bench-v2/Qwen3.6-35B-A3B-GGUF` | 17.73GB | Qwen3.6 官方版：跟無審查版分數在誤差內（83.0 vs 82.4/83.5），推薦組合用無審查版 | `unsloth/Qwen3.6-35B-A3B-GGUF` → `Qwen3.6-35B-A3B-UD-IQ4_XS.gguf`；重跑 `scripts/run-combo.sh qwen36.splash`／`qwen36.llama` |
+| `~/models/bench-v2/Qwen3.6-35B-A3B-GGUF` | 17.73GB | Qwen3.6 官方版：跟無審查版的中文與小說品質評分相同或只差 0.5 分，推薦組合用無審查版 | `unsloth/Qwen3.6-35B-A3B-GGUF` → `Qwen3.6-35B-A3B-UD-IQ4_XS.gguf`；重跑 `scripts/run-combo.sh qwen36.splash`／`qwen36.llama` |
 | `~/models/bench-v2/gemma-4-26b-a4b-it-4bit` | 15.39GB | Gemma 官方 MLX：推薦組合不用 MLX（主表比 llama.cpp 快 27%，但多檔 Pi 錯一次、記憶體更吃） | `mlx-community/gemma-4-26b-a4b-it-4bit` 整個 repo；`scripts/run-combo.sh gemma4-it.mlx` |
 | `~/models/bench-v2/LFM2.5-24B-A2B-MLX-4bit` | 13.59GB | LFM MLX：中文品質 3、小說 2.5，沒有任何推薦組合用 | `LiquidAI/LFM2.5-24B-A2B-MLX-4bit` 整個 repo；`scripts/run-combo.sh lfm25.mlx` |
 | `~/models/bench-v2/LFM2.5-24B-A2B-Uncensored-GGUF` | 15.36GB | LFM 無審查：沒有推薦組合用 | `AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF` → `LFM2.5-24B-A2B-Uncensored-AD-Q4_K_M.gguf`；`scripts/run-combo.sh lfm25-unc.llama` |
