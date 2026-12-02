@@ -13,9 +13,9 @@ for ID in "${IDS[@]}"; do
   MPATH=${MPATH/__QWEN_UNC__/${QWEN_UNC#$HOME/}}; XARGS=${XARGS//__HOME__/$HOME}; [ "$XARGS" = - ] && XARGS=""
   [ "$DRAFT" != - ] && export DFLASH_DRAFT="$HOME/$DRAFT"
   PORT=$p scripts/serve.sh $ENG "$HOME/$MPATH" $XARGS > $O.$ID.server.log 2>&1 & PIDS+=($!); PORTS+=($p)
-  for i in $(seq 1 900); do kill -0 ${PIDS[-1]} 2>/dev/null || break; curl -sf -m 600 http://127.0.0.1:$p/v1/chat/completions -H 'Content-Type: application/json' \
+  for i in $(seq 1 900); do kill -0 ${PIDS[$((${#PIDS[@]}-1))]} 2>/dev/null || break; curl -sf -m 600 http://127.0.0.1:$p/v1/chat/completions -H 'Content-Type: application/json' \
       -d '{"model":"default_model","messages":[{"role":"user","content":"hi"}],"max_tokens":4}' >/dev/null 2>&1 && break; sleep 1; done
-  if ! kill -0 ${PIDS[-1]} 2>/dev/null; then FAIL="$ID failed to start (port $p)"; echo "$FAIL"; break; fi
+  if ! kill -0 ${PIDS[$((${#PIDS[@]}-1))]} 2>/dev/null; then FAIL="$ID failed to start (port $p)"; echo "$FAIL"; break; fi
   echo "$ID up on $p"; eval "NT_$p='$NOTHINK'"; eval "TK_$p='$THINK'"; p=$((p-1))
 done
 if [ -n "$FAIL" ]; then

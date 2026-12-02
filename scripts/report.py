@@ -4,6 +4,7 @@ Weights live in WEIGHTS below and in README; change them and re-run to re-rank."
 import glob, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 Q = json.load(open("results/quality.json")) if os.path.exists("results/quality.json") else {}
+# memory score = lowest system-free % seen during the whole run / 50 (capped at 1): headroom left while the model works.
 WEIGHTS = {"chat_voice": 0.25, "coding_agent": 0.35, "novel": 0.15, "speed": 0.15, "memory": 0.10}
 rows, skipped = [], []
 FALSE_SIMP = {"件"}  # exists in Traditional too; early runs flagged it by mistake
@@ -44,7 +45,7 @@ for r in rows:
          "coding_agent": 0.25 * (f(r["tools"]) or 0) + 0.25 * (f(r["coding"]) or 0) + 0.3 * pi_rate + 0.2 * pi_speed,
          "novel": 0.6 * ((r["q_novel"] / 5) if r["q_novel"] else 0) + 0.4 * clamp((r["novel_tg"] or 0) / bnv),
          "speed": 0.6 * clamp((r["tg"] or 0) / btg) + 0.4 * clamp((r["pp8k"] or 0) / bpp),
-         "memory": clamp((r["free_after"] or 0) / 50)}
+         "memory": clamp((r["min_free"] or 0) / 50)}
     r["scores"] = {k: round(v * 100, 1) for k, v in s.items()}
     r["overall"] = round(100 * sum(WEIGHTS[k] * s[k] for k in WEIGHTS), 1)
 rows.sort(key=lambda r: -r["overall"])
@@ -60,4 +61,31 @@ S = ["| 組合 | " + " | ".join(WEIGHTS) + " | 綜合 |", "|" + "---|" * (len(WE
 for r in rows: S.append(f'| {r["id"]} | ' + " | ".join(str(r["scores"][k]) for k in WEIGHTS) + f' | {r["overall"]} |')
 out = ["# 主表（自動產生：scripts/report.py）", "", "數字都是 3 次的中位數。Pi 欄是「通過次數 · 中位秒數」。", ""] + L + ["", "## 分項分數（0–100）", ""] + S
 if skipped: out += ["", "## 跳過的組合", ""] + [f'- {s["id"]}：{s["skipped"]}' for s in skipped]
+
+def top(key, n=5, rev=True):
+    return sorted(rows, key=lambda r: -r["scores"][key])[:n]
+out += ["", "## 各用途排名（分項分數，高到低）", ""]
+for k, title in (("chat_voice", "聊天／語音"), ("coding_agent", "寫程式／Pi agent"), ("novel", "小說／長文"), ("speed", "速度")):
+    out += [f"### {title}", "", "| 名次 | 組合 | 分數 |", "|---|---|---|"] + [f"| {i+1} | {r['id']} | {r['scores'][k]} |" for i, r in enumerate(top(k, 6))] + [""]
+# fastest per use (raw numbers)
+fast = lambda key, rev=False, filt=lambda r: True: sorted([r for r in rows if r[key] is not None and filt(r)], key=lambda r: r[key], reverse=rev)[:3]
+out += ["### 最快（原始數字，只列品質過關的：工具 ≥ 23/24）", "",
+        "- 聊天首字最快：" + "、".join(f"{r['id']} {r['zh_ttfc']}s" for r in fast("zh_ttfc", False, lambda r: r["zh_bad"] and int(r["zh_bad"].split("/")[0]) <= 1)),
+        "- 生成最快：" + "、".join(f"{r['id']} {r['tg']} tok/s" for r in fast("tg", True)),
+        "- Pi 多檔最快且 3/3：" + "、".join(f"{r['id']} {r['pi_multi_s']}s" for r in fast("pi_multi_s", False, lambda r: r["pi_multi"] == "3/3")),
+        "- 讀 8k 提示最快：" + "、".join(f"{r['id']} {r['pp8k']} tok/s" for r in fast("pp8k", True)), ""]
+tl = []
+for pth in sorted(glob.glob("results/raw/tuning/*.json")):
+    t = json.load(open(pth))
+    if "name" not in t: continue
+    m = (t.get("perf") or {}).get("median") or {}; mm = t.get("mem") or {}
+    tl.append(f"| {t['name']} | {t['what']} | {m.get('pp_short_tps')} | {m.get('pp_8k_tps')} | {m.get('tg_tps')} | {mm.get('min_free_pct')} | {mm.get('peak_wired_delta_gb')} |")
+if tl: out += ["## 調校（只量速度和記憶體，3 次中位數）", "", "| 名稱 | 內容 | 讀提示 1k | 讀提示 8k | 生成 tok/s | 最低剩% | wired GB |", "|---|---|---|---|---|---|---|"] + tl + [""]
+cl = []
+for pth in sorted(glob.glob("results/raw/coresident/*.json")):
+    c = json.load(open(pth))
+    if c.get("failed"): cl.append(f"| {c['set']} | {' + '.join(c['combos'])} | 起不來：{c['failed']} | | | |"); continue
+    mm = c["mem"]; sol = c["solo_while_others_loaded"]; tog = c["all_generating_together"]
+    cl.append(f"| {c['set']} | {' + '.join(c['combos'])} | {mm['marks']['mark0']['free_pct']}% / 最低 {mm['min_free_pct']}% | " + "；".join(f"{i}: {(sol[i]['perf']['median']['tg_tps'])}" for i in c['combos']) + " | " + "；".join(f"{i}: {(tog[i] or {}).get('median',{}).get('tg_tps')}" for i in c['combos']) + f" | {sum(1 for x in c['pi_easy_on_first'] if x and x['passed'])}/{len(c['pi_easy_on_first'])} |")
+if cl: out += ["## 同時常駐", "", "| 組合 | 內容 | 載入後剩餘 / 最低 | 只有一個在用 tok/s | 全部同時生成 tok/s | Pi 簡單（第一顆） |", "|---|---|---|---|---|---|"] + cl + [""]
 open("results/summary.md", "w").write("\n".join(out) + "\n"); print("\n".join(out))
