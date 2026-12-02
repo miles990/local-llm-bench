@@ -78,5 +78,9 @@
  "_note": {
   "method": "single rater (the assistant that ran the bench) read the 3 novel samples per model and scored 1-5: coherence, concrete sensory detail, a memorable line, Traditional-Chinese idiom. Subjective. Samples: results/raw/*.json -> client.novel.runs[].text. Engine does not change weights, so one score per weights file.",
   "zh_method": "same rater, 1-5 from the 15 chat replies per model: natural spoken Traditional Chinese, short, answers the question, no simplified characters, no loops. Subjective."
+ },
+ "qwen36-unc.splash8g": {
+  "novel": 4,
+  "zh": 4.5
  }
 }
