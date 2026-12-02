@@ -7,7 +7,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 W=$(mktemp -d /tmp/pibench.XXXX); cp -R "$ROOT/prompts/pi-$TASK/." "$W/"; rm -f "$W/PROMPT.txt"
 AG=$(mktemp -d /tmp/piagent.XXXX)   # isolated agent dir: only a provider pointing at the bench server
 cat > "$AG/models.json" <<JSON
-{"providers":{"localbench":{"baseUrl":"$BASE","api":"openai-completions","apiKey":"none",
+{"providers":{"localbench":{"baseUrl":"$BASE","api":"openai-completions","apiKey":"${BENCH_API_KEY:-none}",
  "models":[{"id":"$MODEL","name":"bench","reasoning":true,"contextWindow":32768,"maxTokens":8192}]}}}
 JSON
 PROMPT=$(cat "$ROOT/prompts/pi-$TASK/PROMPT.txt")

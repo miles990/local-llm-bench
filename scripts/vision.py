@@ -21,7 +21,7 @@ def ask(q):
             "stream_options": {"include_usage": True}, **NOTHINK,
             "messages": [{"role": "system", "content": f"[{uuid.uuid4().hex[:8]}] " + V["system"]},
                          {"role": "user", "content": [{"type": "image_url", "image_url": {"url": url}}, {"type": "text", "text": q["question"]}]}]}
-    req = urllib.request.Request(A.base + "/chat/completions", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    req = urllib.request.Request(A.base + "/chat/completions", data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **({"Authorization": "Bearer " + os.environ["BENCH_API_KEY"]} if os.environ.get("BENCH_API_KEY") else {})})
     t0 = time.time(); r = urllib.request.urlopen(req, timeout=900)
     first = firstc = last = None; text = think = ""; usage = None; chunks = 0
     for raw in r:

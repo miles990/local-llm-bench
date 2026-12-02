@@ -25,7 +25,7 @@ def chat(messages, max_tokens, extra, tools=None, stream=False, timeout=1800, sa
     if tools: body["tools"] = tools
     if stream: body.update(stream=True, stream_options={"include_usage": True})
     req = urllib.request.Request(A.base + "/chat/completions", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json"})
+                                 headers={"Content-Type": "application/json", **({"Authorization": "Bearer " + os.environ["BENCH_API_KEY"]} if os.environ.get("BENCH_API_KEY") else {})})
     t0 = time.time()
     r = urllib.request.urlopen(req, timeout=timeout)
     if not stream:

@@ -1,0 +1,508 @@
+{
+ "base": "http://127.0.0.1:8800/v1",
+ "think_extra": {},
+ "nothink_extra": {},
+ "reps": 3,
+ "started": "2026-12-02T20:06:33+0800",
+ "perf": {
+  "short": [
+   {
+    "prompt_tokens": 1122,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 1.75,
+    "total_s": 2.01,
+    "pp_tps": 641.3
+   },
+   {
+    "prompt_tokens": 1122,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 1.8,
+    "total_s": 2.05,
+    "pp_tps": 623.2
+   },
+   {
+    "prompt_tokens": 1123,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 1.677,
+    "total_s": 1.99,
+    "pp_tps": 669.7
+   }
+  ],
+  "long8k": [
+   {
+    "prompt_tokens": 7700,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 3.914,
+    "total_s": 4.11,
+    "pp_tps": 1967.1
+   },
+   {
+    "prompt_tokens": 7700,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 3.971,
+    "total_s": 4.11,
+    "pp_tps": 1938.9
+   },
+   {
+    "prompt_tokens": 7699,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 3.9,
+    "total_s": 4.1,
+    "pp_tps": 1973.9
+   }
+  ],
+  "gen": [
+   {
+    "prompt_tokens": 70,
+    "completion_tokens": 256,
+    "chunks": 256,
+    "ttft_s": 0.729,
+    "total_s": 4.28,
+    "pp_tps": 96.0,
+    "tg_tps": 71.85
+   },
+   {
+    "prompt_tokens": 67,
+    "completion_tokens": 256,
+    "chunks": 256,
+    "ttft_s": 0.641,
+    "total_s": 3.86,
+    "pp_tps": 104.5,
+    "tg_tps": 79.35
+   },
+   {
+    "prompt_tokens": 69,
+    "completion_tokens": 256,
+    "chunks": 256,
+    "ttft_s": 0.607,
+    "total_s": 4.14,
+    "pp_tps": 113.7,
+    "tg_tps": 72.18
+   }
+  ],
+  "median": {
+   "ttft_short_s": 1.75,
+   "pp_short_tps": 641.3,
+   "pp_8k_tps": 1967.1,
+   "ttft_8k_s": 3.91,
+   "tg_tps": 72.18,
+   "prompt_tokens_short": 1122,
+   "prompt_tokens_8k": 7700
+  }
+ },
+ "section_s": {
+  "perf": 30.9,
+  "tools": 100.5,
+  "zh": 80.9
+ },
+ "tools": {
+  "runs": [
+   {
+    "rep": 0,
+    "case": "weather",
+    "pass": true,
+    "wall_s": 3.9,
+    "got": [
+     "get_weather"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "search",
+    "pass": true,
+    "wall_s": 2.3,
+    "got": [
+     "search_files"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "email",
+    "pass": true,
+    "wall_s": 3.4,
+    "got": [
+     "send_email"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "currency",
+    "pass": true,
+    "wall_s": 4.5,
+    "got": [
+     "convert_currency"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "calendar",
+    "pass": true,
+    "wall_s": 5.8,
+    "got": [
+     "create_calendar_event"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "no_tool_needed",
+    "pass": true,
+    "wall_s": 5.5,
+    "got": []
+   },
+   {
+    "rep": 0,
+    "case": "parallel_two_calls",
+    "pass": true,
+    "wall_s": 2.9,
+    "cities": [
+     "taipei",
+     "tokyo"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "multiturn_tool_result",
+    "pass": true,
+    "wall_s": 7.5,
+    "step2_args": {
+     "title": "Pay deposit - 16234 JPY",
+     "date": "2026-12-20",
+     "time": "09:00"
+    }
+   },
+   {
+    "rep": 1,
+    "case": "weather",
+    "pass": true,
+    "wall_s": 2.4,
+    "got": [
+     "get_weather"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "search",
+    "pass": true,
+    "wall_s": 3.1,
+    "got": [
+     "search_files"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "email",
+    "pass": true,
+    "wall_s": 3.0,
+    "got": [
+     "send_email"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "currency",
+    "pass": true,
+    "wall_s": 2.6,
+    "got": [
+     "convert_currency"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "calendar",
+    "pass": true,
+    "wall_s": 4.3,
+    "got": [
+     "create_calendar_event"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "no_tool_needed",
+    "pass": true,
+    "wall_s": 6.2,
+    "got": []
+   },
+   {
+    "rep": 1,
+    "case": "parallel_two_calls",
+    "pass": true,
+    "wall_s": 3.0,
+    "cities": [
+     "taipei",
+     "tokyo"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "multiturn_tool_result",
+    "pass": true,
+    "wall_s": 8.0,
+    "step2_args": {
+     "title": "Pay deposit - 16234 JPY",
+     "date": "2026-12-20",
+     "time": "09:00"
+    }
+   },
+   {
+    "rep": 2,
+    "case": "weather",
+    "pass": true,
+    "wall_s": 2.4,
+    "got": [
+     "get_weather"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "search",
+    "pass": true,
+    "wall_s": 2.4,
+    "got": [
+     "search_files"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "email",
+    "pass": true,
+    "wall_s": 2.9,
+    "got": [
+     "send_email"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "currency",
+    "pass": true,
+    "wall_s": 3.1,
+    "got": [
+     "convert_currency"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "calendar",
+    "pass": true,
+    "wall_s": 6.8,
+    "got": [
+     "create_calendar_event"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "no_tool_needed",
+    "pass": true,
+    "wall_s": 2.2,
+    "got": []
+   },
+   {
+    "rep": 2,
+    "case": "parallel_two_calls",
+    "pass": true,
+    "wall_s": 3.2,
+    "cities": [
+     "taipei",
+     "tokyo"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "multiturn_tool_result",
+    "pass": true,
+    "wall_s": 9.0,
+    "step2_args": {
+     "title": "Pay deposit - 16234 JPY",
+     "date": "2026-12-20",
+     "time": "09:00"
+    }
+   }
+  ],
+  "score": "24/24",
+  "per_rep": [
+   8,
+   8,
+   8
+  ],
+  "median_wall_s": 3.15
+ },
+ "zh": {
+  "runs": [
+   {
+    "rep": 0,
+    "q": "你好，今天過得怎樣？",
+    "ttfc_s": null,
+    "total_s": 5.45,
+    "think_chars": 824,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 0,
+    "q": "幫我想一個晚餐吃什麼",
+    "ttfc_s": null,
+    "total_s": 5.77,
+    "think_chars": 832,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 0,
+    "q": "現在幾點適合睡覺？",
+    "ttfc_s": null,
+    "total_s": 6.04,
+    "think_chars": 1121,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 0,
+    "q": "講個冷笑話",
+    "ttfc_s": null,
+    "total_s": 5.04,
+    "think_chars": 882,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 0,
+    "q": "我有點累，陪我聊兩句",
+    "ttfc_s": null,
+    "total_s": 5.36,
+    "think_chars": 821,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 1,
+    "q": "你好，今天過得怎樣？",
+    "ttfc_s": null,
+    "total_s": 7.64,
+    "think_chars": 934,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 1,
+    "q": "幫我想一個晚餐吃什麼",
+    "ttfc_s": null,
+    "total_s": 5.09,
+    "think_chars": 809,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 1,
+    "q": "現在幾點適合睡覺？",
+    "ttfc_s": null,
+    "total_s": 5.27,
+    "think_chars": 1068,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 1,
+    "q": "講個冷笑話",
+    "ttfc_s": null,
+    "total_s": 4.87,
+    "think_chars": 1022,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 1,
+    "q": "我有點累，陪我聊兩句",
+    "ttfc_s": null,
+    "total_s": 4.84,
+    "think_chars": 865,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 2,
+    "q": "你好，今天過得怎樣？",
+    "ttfc_s": null,
+    "total_s": 4.95,
+    "think_chars": 900,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 2,
+    "q": "幫我想一個晚餐吃什麼",
+    "ttfc_s": null,
+    "total_s": 5.18,
+    "think_chars": 870,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 2,
+    "q": "現在幾點適合睡覺？",
+    "ttfc_s": null,
+    "total_s": 5.17,
+    "think_chars": 1028,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 2,
+    "q": "講個冷笑話",
+    "ttfc_s": null,
+    "total_s": 5.19,
+    "think_chars": 869,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   },
+   {
+    "rep": 2,
+    "q": "我有點累，陪我聊兩句",
+    "ttfc_s": null,
+    "total_s": 5.07,
+    "think_chars": 944,
+    "text": "",
+    "simplified_chars": [],
+    "empty": true,
+    "leak": false
+   }
+  ],
+  "median_ttfc_s": null,
+  "median_total_s": 5.18,
+  "bad_replies": 15,
+  "n": 15
+ },
+ "finished": "2026-12-02T20:10:05+0800"
+}

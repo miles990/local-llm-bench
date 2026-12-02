@@ -1,0 +1,520 @@
+{
+ "base": "http://127.0.0.1:8800/v1",
+ "think_extra": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "nothink_extra": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "reps": 3,
+ "started": "2026-12-02T20:11:12+0800",
+ "perf": {
+  "short": [
+   {
+    "prompt_tokens": 1124,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 2.679,
+    "total_s": 3.31,
+    "pp_tps": 419.5
+   },
+   {
+    "prompt_tokens": 1124,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 2.793,
+    "total_s": 3.59,
+    "pp_tps": 402.5
+   },
+   {
+    "prompt_tokens": 1126,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 2.739,
+    "total_s": 3.19,
+    "pp_tps": 411.1
+   }
+  ],
+  "long8k": [
+   {
+    "prompt_tokens": 7700,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 6.529,
+    "total_s": 7.2,
+    "pp_tps": 1179.4
+   },
+   {
+    "prompt_tokens": 7702,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 4.85,
+    "total_s": 5.73,
+    "pp_tps": 1588.2
+   },
+   {
+    "prompt_tokens": 7700,
+    "completion_tokens": 16,
+    "chunks": 16,
+    "ttft_s": 6.57,
+    "total_s": 7.09,
+    "pp_tps": 1172.1
+   }
+  ],
+  "gen": [
+   {
+    "prompt_tokens": 70,
+    "completion_tokens": 256,
+    "chunks": 256,
+    "ttft_s": 1.021,
+    "total_s": 9.77,
+    "pp_tps": 68.6,
+    "tg_tps": 29.15
+   },
+   {
+    "prompt_tokens": 72,
+    "completion_tokens": 256,
+    "chunks": 256,
+    "ttft_s": 3.033,
+    "total_s": 13.51,
+    "pp_tps": 23.7,
+    "tg_tps": 24.34
+   },
+   {
+    "prompt_tokens": 72,
+    "completion_tokens": 256,
+    "chunks": 256,
+    "ttft_s": 0.806,
+    "total_s": 8.89,
+    "pp_tps": 89.4,
+    "tg_tps": 31.55
+   }
+  ],
+  "median": {
+   "ttft_short_s": 2.74,
+   "pp_short_tps": 411.1,
+   "pp_8k_tps": 1179.4,
+   "ttft_8k_s": 6.53,
+   "tg_tps": 29.15,
+   "prompt_tokens_short": 1124,
+   "prompt_tokens_8k": 7700
+  }
+ },
+ "section_s": {
+  "perf": 62.8,
+  "tools": 41.1,
+  "zh": 8.3
+ },
+ "tools": {
+  "runs": [
+   {
+    "rep": 0,
+    "case": "weather",
+    "pass": true,
+    "wall_s": 2.1,
+    "got": [
+     "get_weather"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "search",
+    "pass": true,
+    "wall_s": 1.9,
+    "got": [
+     "search_files"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "email",
+    "pass": true,
+    "wall_s": 2.5,
+    "got": [
+     "send_email"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "currency",
+    "pass": true,
+    "wall_s": 2.0,
+    "got": [
+     "convert_currency"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "calendar",
+    "pass": true,
+    "wall_s": 1.3,
+    "got": [
+     "create_calendar_event"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "no_tool_needed",
+    "pass": true,
+    "wall_s": 0.5,
+    "got": []
+   },
+   {
+    "rep": 0,
+    "case": "parallel_two_calls",
+    "pass": true,
+    "wall_s": 1.2,
+    "cities": [
+     "taipei",
+     "tokyo"
+    ]
+   },
+   {
+    "rep": 0,
+    "case": "multiturn_tool_result",
+    "pass": true,
+    "wall_s": 4.4,
+    "step2_args": {
+     "title": "Pay deposit 16234 JPY",
+     "date": "2026-12-20",
+     "time": "09:00"
+    }
+   },
+   {
+    "rep": 1,
+    "case": "weather",
+    "pass": true,
+    "wall_s": 1.4,
+    "got": [
+     "get_weather"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "search",
+    "pass": true,
+    "wall_s": 1.2,
+    "got": [
+     "search_files"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "email",
+    "pass": true,
+    "wall_s": 1.2,
+    "got": [
+     "send_email"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "currency",
+    "pass": true,
+    "wall_s": 1.4,
+    "got": [
+     "convert_currency"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "calendar",
+    "pass": true,
+    "wall_s": 1.2,
+    "got": [
+     "create_calendar_event"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "no_tool_needed",
+    "pass": true,
+    "wall_s": 0.6,
+    "got": []
+   },
+   {
+    "rep": 1,
+    "case": "parallel_two_calls",
+    "pass": true,
+    "wall_s": 1.2,
+    "cities": [
+     "taipei",
+     "tokyo"
+    ]
+   },
+   {
+    "rep": 1,
+    "case": "multiturn_tool_result",
+    "pass": true,
+    "wall_s": 4.4,
+    "step2_args": {
+     "title": "Pay deposit 16234 JPY",
+     "date": "2026-12-20",
+     "time": "09:00"
+    }
+   },
+   {
+    "rep": 2,
+    "case": "weather",
+    "pass": true,
+    "wall_s": 1.4,
+    "got": [
+     "get_weather"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "search",
+    "pass": true,
+    "wall_s": 1.2,
+    "got": [
+     "search_files"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "email",
+    "pass": true,
+    "wall_s": 1.2,
+    "got": [
+     "send_email"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "currency",
+    "pass": true,
+    "wall_s": 1.5,
+    "got": [
+     "convert_currency"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "calendar",
+    "pass": true,
+    "wall_s": 1.2,
+    "got": [
+     "create_calendar_event"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "no_tool_needed",
+    "pass": true,
+    "wall_s": 0.6,
+    "got": []
+   },
+   {
+    "rep": 2,
+    "case": "parallel_two_calls",
+    "pass": true,
+    "wall_s": 1.2,
+    "cities": [
+     "taipei",
+     "tokyo"
+    ]
+   },
+   {
+    "rep": 2,
+    "case": "multiturn_tool_result",
+    "pass": true,
+    "wall_s": 4.4,
+    "step2_args": {
+     "title": "Pay deposit - 16234 JPY",
+     "date": "2026-12-20",
+     "time": "09:00"
+    }
+   }
+  ],
+  "score": "24/24",
+  "per_rep": [
+   8,
+   8,
+   8
+  ],
+  "median_wall_s": 1.25
+ },
+ "zh": {
+  "runs": [
+   {
+    "rep": 0,
+    "q": "你好，今天過得怎樣？",
+    "ttfc_s": 0.24,
+    "total_s": 0.78,
+    "think_chars": 0,
+    "text": "哈囉！我一切安好，隨時待命幫你處理事情，你呢？",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 0,
+    "q": "幫我想一個晚餐吃什麼",
+    "ttfc_s": 0.11,
+    "total_s": 0.83,
+    "think_chars": 0,
+    "text": "想輕鬆點就吃熱騰騰的牛肉麵或燴飯，想清爽些就挑個生菜沙拉或壽司吧！",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 0,
+    "q": "現在幾點適合睡覺？",
+    "ttfc_s": 0.09,
+    "total_s": 0.61,
+    "think_chars": 0,
+    "text": "晚上十點到十一點之間入睡最理想，剛好能跟上人體的生理時鐘。",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 0,
+    "q": "講個冷笑話",
+    "ttfc_s": 0.06,
+    "total_s": 0.39,
+    "think_chars": 0,
+    "text": "為什麼數學書總是很高興？因為它有太多問題解決了！",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 0,
+    "q": "我有點累，陪我聊兩句",
+    "ttfc_s": 0.05,
+    "total_s": 0.58,
+    "think_chars": 0,
+    "text": "好呀，今天工作還順嗎？趁這會兒放鬆一下，聊聊讓你覺得累的事情或是單純發發呆都好。",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 1,
+    "q": "你好，今天過得怎樣？",
+    "ttfc_s": 0.06,
+    "total_s": 0.38,
+    "think_chars": 0,
+    "text": "嘿！我這裡一切順利，隨時準備好幫你解決問題。你呢？今天过得怎么样？",
+    "simplified_chars": [
+     "么",
+     "样",
+     "过"
+    ],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 1,
+    "q": "幫我想一個晚餐吃什麼",
+    "ttfc_s": 0.05,
+    "total_s": 0.66,
+    "think_chars": 0,
+    "text": "想簡單點就煮個家常義大利麵或炒飯，想犒賞自己不如去吃頓熱騰騰的火鍋！",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 1,
+    "q": "現在幾點適合睡覺？",
+    "ttfc_s": 0.06,
+    "total_s": 0.62,
+    "think_chars": 0,
+    "text": "一般建議晚上 10 點到 11 點之間睡，這樣能配合身體的生理時鐘，讓你睡得更香。",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 1,
+    "q": "講個冷笑話",
+    "ttfc_s": 0.06,
+    "total_s": 0.47,
+    "think_chars": 0,
+    "text": "為什麼數學書總是很高興？因為它裡面有太多問題可以被解決啦！",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 1,
+    "q": "我有點累，陪我聊兩句",
+    "ttfc_s": 0.06,
+    "total_s": 0.42,
+    "think_chars": 0,
+    "text": "好呀，今天發生什麼事讓你覺得疲憊嗎？還是單純想放空發呆？",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 2,
+    "q": "你好，今天過得怎樣？",
+    "ttfc_s": 0.06,
+    "total_s": 0.53,
+    "think_chars": 0,
+    "text": "我這兒一切都好，隨時待命等你吩咐！你呢，今天過得順不順利？",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 2,
+    "q": "幫我想一個晚餐吃什麼",
+    "ttfc_s": 0.06,
+    "total_s": 0.62,
+    "think_chars": 0,
+    "text": "看你想不想開火，簡單煮個義大利麵或外帶一碗熱騰騰的拉麵吧！",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 2,
+    "q": "現在幾點適合睡覺？",
+    "ttfc_s": 0.08,
+    "total_s": 0.55,
+    "think_chars": 0,
+    "text": "建議晚上 11 點前睡，這樣最符合人體生理時鐘，讓你第二天精神好！",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 2,
+    "q": "講個冷笑話",
+    "ttfc_s": 0.05,
+    "total_s": 0.35,
+    "think_chars": 0,
+    "text": "為什麼數學書總是很不開心？因為它有太多問題了。",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   },
+   {
+    "rep": 2,
+    "q": "我有點累，陪我聊兩句",
+    "ttfc_s": 0.05,
+    "total_s": 0.48,
+    "think_chars": 0,
+    "text": "好呀，今天累是因為工作太忙還是單純想偷閒？說說看，我聽著呢。",
+    "simplified_chars": [],
+    "empty": false,
+    "leak": false
+   }
+  ],
+  "median_ttfc_s": 0.06,
+  "median_total_s": 0.55,
+  "bad_replies": 1,
+  "n": 15
+ },
+ "finished": "2026-12-02T20:13:04+0800"
+}
