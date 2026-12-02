@@ -7,16 +7,23 @@ cd "$(dirname "$0")/.."; SET=$1; shift; O=results/raw/coresident/$SET; mkdir -p 
 QWEN_UNC=$(find "$HOME/.llm/models/models--HauhauCS--Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive" -name '*IQ4_XS*.gguf' ! -name 'mmproj*' | head -1)
 [ -x "$HOME/Workspace/macmini-setup/bin/llm" ] && "$HOME/Workspace/macmini-setup/bin/llm" unload >/dev/null 2>&1; sleep 3
 python3 scripts/mem.py $$ $O.mem.json & MPID=$!
-PIDS=(); PORTS=(); IDS=("$@"); p=8899
+PIDS=(); PORTS=(); IDS=("$@"); p=8899; FAIL=""
 for ID in "${IDS[@]}"; do
   IFS='|' read -r _ MODEL VARIANT QUANT ENG MPATH XARGS THINK NOTHINK DRAFT <<< "$(grep -v '^#' combos.tsv | awk -F'|' -v id="$ID" '$1==id')"
   MPATH=${MPATH/__QWEN_UNC__/${QWEN_UNC#$HOME/}}; XARGS=${XARGS//__HOME__/$HOME}; [ "$XARGS" = - ] && XARGS=""
   [ "$DRAFT" != - ] && export DFLASH_DRAFT="$HOME/$DRAFT"
   PORT=$p scripts/serve.sh $ENG "$HOME/$MPATH" $XARGS > $O.$ID.server.log 2>&1 & PIDS+=($!); PORTS+=($p)
-  for i in $(seq 1 900); do curl -sf -m 600 http://127.0.0.1:$p/v1/chat/completions -H 'Content-Type: application/json' \
+  for i in $(seq 1 900); do kill -0 ${PIDS[-1]} 2>/dev/null || break; curl -sf -m 600 http://127.0.0.1:$p/v1/chat/completions -H 'Content-Type: application/json' \
       -d '{"model":"default_model","messages":[{"role":"user","content":"hi"}],"max_tokens":4}' >/dev/null 2>&1 && break; sleep 1; done
+  if ! kill -0 ${PIDS[-1]} 2>/dev/null; then FAIL="$ID failed to start (port $p)"; echo "$FAIL"; break; fi
   echo "$ID up on $p"; eval "NT_$p='$NOTHINK'"; eval "TK_$p='$THINK'"; p=$((p-1))
 done
+if [ -n "$FAIL" ]; then
+  sleep 2; kill -USR1 $MPID; sleep 1; kill $MPID; for P in "${PIDS[@]}"; do kill -INT $P 2>/dev/null; done; sleep 10; for P in "${PIDS[@]}"; do kill -9 $P 2>/dev/null; done
+  TAILS=$(for ID in "${IDS[@]}"; do tail -c 400 $O.$ID.server.log 2>/dev/null | tr '\n' ' '; done)
+  python3 scripts/coresident-fail.py "$SET" "$FAIL" "$TAILS" "${IDS[@]}"
+  exit 0
+fi
 sleep 5; kill -USR1 $MPID   # mark0 = all loaded
 for k in "${!IDS[@]}"; do P=${PORTS[$k]}; eval NT=\$NT_$P
   python3 scripts/bench.py --base http://127.0.0.1:$P/v1 --out $O.${IDS[$k]}.solo.json --reps 3 --only perf,zh --nothink "$NT" > $O.${IDS[$k]}.solo.log 2>&1

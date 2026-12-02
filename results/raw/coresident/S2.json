@@ -1,0 +1,42 @@
+{
+ "set": "S2",
+ "combos": [
+  "gemma4-unc.llama",
+  "qwen36-unc.splash8g"
+ ],
+ "failed": "gemma4-unc.llama failed to start (port 8899)",
+ "log_tail": "token here, removing it from EOG list 0.00.738.985 I cmn          init: llama threadpool init, n_threads = 2 0.00.818.180 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false' 0.00.822.582 I srv  server_run_i: model loaded 0.00.822.624 I srv  server_on_li: listening on http://127.0.0.1:8899 0.02.998.610 I srv    operator(): operator(): cleaning up before exit... ",
+ "mem": {
+  "samples": 3,
+  "baseline": {
+   "t": 1796204257.1,
+   "free_pct": 89,
+   "wired_gb": 2.68,
+   "rss_gb": 0.03,
+   "other_llm_gb": 0.03
+  },
+  "marks": {
+   "mark0": {
+    "t": 1796204259.1,
+    "free_pct": 44,
+    "wired_gb": 17.87,
+    "rss_gb": 15.17,
+    "other_llm_gb": 0.03
+   }
+  },
+  "min_free_pct": 44,
+  "peak_wired_gb": 17.9,
+  "peak_wired_delta_gb": 15.22,
+  "peak_rss_gb": 15.17,
+  "max_other_llm_gb": 0.03,
+  "series": [
+   {
+    "t": 1796204257.1,
+    "free_pct": 89,
+    "wired_gb": 2.68,
+    "rss_gb": 0.03,
+    "other_llm_gb": 0.03
+   }
+  ]
+ }
+}
