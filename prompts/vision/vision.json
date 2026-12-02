@@ -1,0 +1,18 @@
+{
+ "system": "請用繁體中文簡短回答，直接給答案，不要解釋過程。",
+ "note": "match：每個群組至少要命中一個（子字串，或 re: 開頭的正規表示式）才算對，所有群組都命中才算整題對；not：出現其中任何一個就算錯。比對前先做 NFKC 正規化並去掉空白。",
+ "questions": [
+  {"id": "ocr-chat", "category": "中文截圖 OCR", "image": "ocr-chat.png", "question": "這張聊天截圖裡，對方約的是幾點、在哪裡集合？", "gold": "下午三點、台北車站（二號出口）", "match": [["三點", "3點", "15:00", "下午3", "15點"], ["台北車站"]]},
+  {"id": "ocr-receipt", "category": "中文截圖 OCR", "image": "ocr-receipt.png", "question": "這張收據的合計是多少元？", "gold": "295", "match": [["295"]]},
+  {"id": "ocr-notice", "category": "中文截圖 OCR", "image": "ocr-notice.png", "question": "這張公告說哪一天休館？開放到幾點？", "gold": "週一休館；開放到 17:00", "match": [["週一", "星期一", "禮拜一", "周一"], ["17:00", "17點", "五點", "下午5", "下午五", "5點"]]},
+  {"id": "chart-bar", "category": "圖表判讀", "image": "chart-bar.png", "question": "哪一季的營收最高？大約是多少萬元？", "gold": "Q4，約 60", "match": [["Q4", "q4", "第四季", "第4季"], ["re:(5[5-9]|6[0-5])"]]},
+  {"id": "chart-line", "category": "圖表判讀", "image": "chart-line.png", "question": "平均氣溫最高的是幾月？", "gold": "5 月（28°C）", "match": [["5月", "五月", "第5個月"]]},
+  {"id": "chart-pie", "category": "圖表判讀", "image": "chart-pie.png", "question": "哪一種水果的銷量占比最大？占百分之幾？", "gold": "蘋果，50%", "match": [["蘋果"], ["50"]]},
+  {"id": "ui-settings", "category": "UI 截圖描述", "image": "ui-settings.png", "question": "藍牙的開關現在是開還是關？只回答「開」或「關」。", "gold": "關", "match": [["關"]], "not": ["開"]},
+  {"id": "ui-dialog", "category": "UI 截圖描述", "image": "ui-dialog.png", "question": "紅色按鈕上寫什麼字？", "gold": "刪除", "match": [["刪除"]]},
+  {"id": "ui-cart", "category": "UI 截圖描述", "image": "ui-cart.png", "question": "畫面上的總金額是多少？右上角購物車圖示上的紅色數字是幾？", "gold": "$450；3", "match": [["450"], ["re:(?<!\\d)(3|三)(?!\\d)"]]},
+  {"id": "photo-bicycle", "category": "照片物件辨識", "image": "photo-bicycle.jpg", "question": "照片中間的男孩旁邊是什麼交通工具？", "gold": "腳踏車", "match": [["腳踏車", "自行車", "單車", "脚踏车", "bicycle", "bike"]]},
+  {"id": "photo-cat", "category": "照片物件辨識", "image": "photo-cat.jpg", "question": "這張圖裡一共有幾隻貓？只回答數字。", "gold": "4（一隻大貓加三隻小貓）", "match": [["re:(?<!\\d)(4|四)(?!\\d)"]]},
+  {"id": "photo-locomotive", "category": "照片物件辨識", "image": "photo-locomotive.jpg", "question": "這是什麼交通工具？", "gold": "（蒸汽）火車頭", "match": [["火車", "機車頭", "蒸汽", "locomotive", "train", "列車", "車頭"]]}
+ ]
+}
