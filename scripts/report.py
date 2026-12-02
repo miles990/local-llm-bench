@@ -26,7 +26,7 @@ for p in sorted(glob.glob("results/raw/*.json")):
         ttft=pm.get("ttft_short_s"), pp=pm.get("pp_short_tps"), pp8k=pm.get("pp_8k_tps"), ttft8k=pm.get("ttft_8k_s"), tg=pm.get("tg_tps"),
         tools=(c.get("tools") or {}).get("score"), coding=(c.get("coding") or {}).get("score"), coding_s=(c.get("coding") or {}).get("median_wall_s"),
         pi_easy=pe["passed"], pi_easy_s=pe["median_wall_s"], pi_multi=pmu["passed"], pi_multi_s=pmu["median_wall_s"],
-        zh_ttfc=zh.get("median_ttfc_s"), zh_bad=f'{zh_bad(zh)}/{zh.get("n")}' if zh else None,
+        zh_ttfc=zh.get("median_ttfc_s"), zh_total=zh.get("median_total_s"), zh_bad=f'{zh_bad(zh)}/{zh.get("n")}' if zh else None,
         novel_chars=nv.get("median_chars"), novel_tg=nv.get("median_tg_tps"),
         q_zh=(Q.get(d["id"]) or {}).get("zh"), q_novel=(Q.get(d["id"]) or {}).get("novel"), frac=frac))
 best = lambda k: max([r[k] for r in rows if r[k]] or [1])
@@ -35,13 +35,13 @@ bpi = min([r["pi_multi_s"] for r in rows if r["pi_multi_s"]] or [1])
 clamp = lambda x: max(0.0, min(1.0, x))
 for r in rows:
     f = r.pop("frac")
-    ttfc_s = clamp((2.0 - (r["zh_ttfc"] or 2.0)) / 1.8)
+    ttfc_s = clamp((6.0 - (r["zh_total"] or 6.0)) / 5.5)  # whole short reply, seconds
     zh_ok = 1 - (f(r["zh_bad"]) or 0) if r["zh_bad"] else 0
     qzh = (r["q_zh"] / 5) if r["q_zh"] else zh_ok
     pi_runs = [x for x in (r["pi_easy"], r["pi_multi"])]
     pi_rate = sum((f(x) or 0) for x in pi_runs) / 2
     pi_speed = clamp(bpi / r["pi_multi_s"]) if r["pi_multi_s"] and (f(r["pi_multi"]) or 0) > 0 else 0
-    s = {"chat_voice": 0.5 * ttfc_s + 0.3 * zh_ok + 0.2 * qzh,
+    s = {"chat_voice": 0.3 * ttfc_s + 0.2 * zh_ok + 0.5 * qzh,
          "coding_agent": 0.25 * (f(r["tools"]) or 0) + 0.25 * (f(r["coding"]) or 0) + 0.3 * pi_rate + 0.2 * pi_speed,
          "novel": 0.6 * ((r["q_novel"] / 5) if r["q_novel"] else 0) + 0.4 * clamp((r["novel_tg"] or 0) / bnv),
          "speed": 0.6 * clamp((r["tg"] or 0) / btg) + 0.4 * clamp((r["pp8k"] or 0) / bpp),
@@ -84,6 +84,7 @@ if tl: out += ["## 調校（只量速度和記憶體，3 次中位數）", "", "
 cl = []
 for pth in sorted(glob.glob("results/raw/coresident/*.json")):
     c = json.load(open(pth))
+    if "set" not in c or ("mem" not in c and not c.get("failed")): continue
     if c.get("failed"): cl.append(f"| {c['set']} | {' + '.join(c['combos'])} | 起不來：{c['failed']} | | | |"); continue
     mm = c["mem"]; sol = c["solo_while_others_loaded"]; tog = c["all_generating_together"]
     cl.append(f"| {c['set']} | {' + '.join(c['combos'])} | {mm['marks']['mark0']['free_pct']}% / 最低 {mm['min_free_pct']}% | " + "；".join(f"{i}: {(sol[i]['perf']['median']['tg_tps'])}" for i in c['combos']) + " | " + "；".join(f"{i}: {(tog[i] or {}).get('median',{}).get('tg_tps')}" for i in c['combos']) + f" | {sum(1 for x in c['pi_easy_on_first'] if x and x['passed'])}/{len(c['pi_easy_on_first'])} |")

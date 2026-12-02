@@ -1,62 +1,82 @@
 {
  "inkling.llama": {
-  "novel": 4
+  "novel": 4,
+  "zh": 4
  },
  "bonsai.llama": {
-  "novel": 3.5
+  "novel": 3.5,
+  "zh": 3.5
  },
  "inkling-unc.splash": {
-  "novel": 3.5
+  "novel": 3.5,
+  "zh": 4
  },
  "qwen36.splash": {
-  "novel": 4.5
+  "novel": 4.5,
+  "zh": 4.5
  },
  "qwen36.llama": {
-  "novel": 4.5
+  "novel": 4.5,
+  "zh": 4.5
  },
  "inkling.splash": {
-  "novel": 4
+  "novel": 4,
+  "zh": 4
  },
  "gemma4-it.mlx": {
-  "novel": 4
+  "novel": 4,
+  "zh": 4.5
  },
  "bonsai.mlx": {
-  "novel": 3.5
+  "novel": 3.5,
+  "zh": 3.5
  },
  "lfm25.mlx": {
-  "novel": 2.5
+  "novel": 2.5,
+  "zh": 3
  },
  "inkling-unc.llama": {
-  "novel": 3.5
+  "novel": 3.5,
+  "zh": 4
  },
  "gemma4-unc.llama": {
-  "novel": 4
+  "novel": 4,
+  "zh": 3.5
  },
  "qwen36-unc.llama": {
-  "novel": 4
+  "novel": 4,
+  "zh": 4.5
  },
  "qwen36-unc.splash": {
-  "novel": 4
+  "novel": 4,
+  "zh": 4.5
  },
  "inkling-pi.llama": {
-  "novel": 4
+  "novel": 4,
+  "zh": 4
  },
  "bonsai-unc.prism": {
-  "novel": 2.5
+  "novel": 2.5,
+  "zh": 2.5
  },
  "lfm25-unc.llama": {
-  "novel": 2.5
+  "novel": 2.5,
+  "zh": 3
  },
  "bonsai.prism": {
-  "novel": 3.5
+  "novel": 3.5,
+  "zh": 3.5
  },
  "lfm25.llama": {
-  "novel": 2.5
+  "novel": 2.5,
+  "zh": 3
  },
  "gemma4-it.llama": {
-  "novel": 4
+  "novel": 4,
+  "zh": 4.5
  },
  "_note": {
-  "method": "single rater (the assistant that ran the bench) read the 3 novel samples per model and scored 1-5: coherence, concrete sensory detail, a memorable line, Traditional-Chinese idiom. Subjective. Samples: results/raw/*.json -> client.novel.runs[].text. Engine does not change weights, so one score per weights file."
+  "method": "single rater (the assistant that ran the bench) read the 3 novel samples per model and scored 1-5: coherence, concrete sensory detail, a memorable line, Traditional-Chinese idiom. Subjective. Samples: results/raw/*.json -> client.novel.runs[].text. Engine does not change weights, so one score per weights file.",
+  "zh_method": "same rater, 1-5 from the 15 chat replies per model: natural spoken Traditional Chinese, short, answers the question, no simplified characters, no loops. Subjective."
  }
 }
