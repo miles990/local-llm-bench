@@ -787,5 +787,11 @@
    "overall": 57.7
   }
  ],
- "skipped": []
+ "skipped": [
+  {
+   "id": "qwen36-unc.splash8g-m11",
+   "skipped": "server failed to start",
+   "log_tail": "18:07:11 Loading · local/bench\nerror: runtime bootstrap failed [resource_assembly/memory_planning]: model weights and their arenas with the runtime reserves, one lane's state, the KV runway, the streamed stores at their smallest or at the size --expert-memory or --ple-memory sets and any SSD cache state staging require 12720185344 bytes but the Metal memory budget is 11811160064 bytes\n18:07:12 Chat template · patched to render later system messages in place (the original template rejects them), generation prompt 5-7 tokens\n18:07:13 Error · model weights and their arenas with the runtime reserves, one lane's state, the KV runway, the streamed stores at their smallest or at the size --expert-memory or --ple-memory sets and any SSD cache state staging require 12720185344 bytes but the Metal memory budget is 11811160064 bytes\n18:07:13 Stopping · releasing engine resources\n"
+  }
+ ]
 }

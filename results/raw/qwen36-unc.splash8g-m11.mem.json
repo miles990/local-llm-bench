@@ -1,0 +1,25 @@
+{
+ "samples": 5,
+ "baseline": {
+  "t": 1796206030.1,
+  "free_pct": 89,
+  "wired_gb": 2.65,
+  "rss_gb": 0.03,
+  "other_llm_gb": 0.03
+ },
+ "marks": {},
+ "min_free_pct": 89,
+ "peak_wired_gb": 2.66,
+ "peak_wired_delta_gb": 0.01,
+ "peak_rss_gb": 0.6,
+ "max_other_llm_gb": 0.03,
+ "series": [
+  {
+   "t": 1796206030.1,
+   "free_pct": 89,
+   "wired_gb": 2.65,
+   "rss_gb": 0.03,
+   "other_llm_gb": 0.03
+  }
+ ]
+}

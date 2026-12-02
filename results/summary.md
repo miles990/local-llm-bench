@@ -48,6 +48,10 @@
 | inkling-unc.llama | 60.8 | 84.4 | 56.1 | 22.2 | 26.0 | 59.1 |
 | bonsai.mlx | 74.7 | 80.5 | 48.8 | 11.5 | 18.0 | 57.7 |
 
+## 跳過的組合
+
+- qwen36-unc.splash8g-m11：server failed to start
+
 ## 各用途排名（分項分數，高到低）
 
 ### 聊天／語音
