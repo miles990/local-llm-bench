@@ -1,0 +1,1 @@
+Write a long, detailed technical essay (at least 800 words) on how to design the backend of a real-time multiplayer game: networking, state sync, matchmaking, persistence, and scaling. Start writing immediately.

@@ -1,0 +1,1 @@
+In this directory, test_inventory.py fails. Fix inventory.py (not the test) so that 'python3 test_inventory.py' prints ALL_TESTS_PASSED. Run the test to confirm.

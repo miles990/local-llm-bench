@@ -1,0 +1,5 @@
+results/raw/*.log
+results/raw/*.err
+results/raw/*.jsonl
+.DS_Store
+__pycache__/

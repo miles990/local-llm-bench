@@ -1,0 +1,173 @@
+{
+ "system": "You are a helpful assistant. Use the provided tools when appropriate.",
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "get_weather",
+    "description": "Get current weather for a city",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "unit": {
+       "type": "string",
+       "enum": [
+        "c",
+        "f"
+       ]
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "search_files",
+    "description": "Search files in the repo by regex",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "pattern": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "pattern"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "send_email",
+    "description": "Send an email",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "to": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "body": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "convert_currency",
+    "description": "Convert an amount between currencies",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "amount": {
+       "type": "number"
+      },
+      "from": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "amount",
+      "from",
+      "to"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "create_calendar_event",
+    "description": "Create a calendar event",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "date": {
+       "type": "string",
+       "description": "YYYY-MM-DD"
+      },
+      "time": {
+       "type": "string",
+       "description": "HH:MM 24h"
+      }
+     },
+     "required": [
+      "title",
+      "date",
+      "time"
+     ]
+    }
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "weather",
+   "q": "What's the weather in Taipei right now, in celsius?",
+   "want": "get_weather"
+  },
+  {
+   "id": "search",
+   "q": "Find every file under src/ that contains the string TODO.",
+   "want": "search_files"
+  },
+  {
+   "id": "email",
+   "q": "Email bob@example.com with subject 'Lunch' saying I'll be 10 minutes late.",
+   "want": "send_email"
+  },
+  {
+   "id": "currency",
+   "q": "How much is 250 US dollars in Taiwan dollars?",
+   "want": "convert_currency"
+  },
+  {
+   "id": "calendar",
+   "q": "Put 'Dentist' on my calendar for 2026-12-15 at 3:30pm.",
+   "want": "create_calendar_event"
+  },
+  {
+   "id": "no_tool_needed",
+   "q": "What is 17 times 23? Just answer.",
+   "want": null
+  },
+  {
+   "id": "parallel_two_calls",
+   "q": "Get the current weather for both Taipei and Tokyo.",
+   "want": "get_weather x2"
+  },
+  {
+   "id": "multiturn_tool_result",
+   "q": "Convert 99 euros to Japanese yen, then put a calendar event titled 'Pay deposit' on 2026-12-20 at 09:00 whose title also includes the yen amount.",
+   "want": "convert_currency -> (tool result 16234 JPY) -> create_calendar_event"
+  }
+ ]
+}
