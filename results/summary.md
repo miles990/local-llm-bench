@@ -17,6 +17,7 @@
 | inkling-unc.splash | Inkling-2-Mini | uncensored (AtomicChat) | IQ4_XS 15.1GB | splash | 18.1 | 40 | 25 | 20.91 | 1.2 | 1015.3 | 963.4 | 51.97 | 24/24 | 3/3 | 3/3 · 8s | 3/3 · 29s | 2.42 | 1/15 | 36.12 | 62.9 |
 | inkling.splash | Inkling-2-Mini | official | IQ4_NL 17.6GB | splash | 9.1 | 34 | 18 | 23.85 | 1.18 | 1034.0 | 990.7 | 51.61 | 24/24 | 3/3 | 3/3 · 8s | 3/3 · 49s | 2.21 | 0/15 | 35.11 | 60.3 |
 | lfm25.llama | LFM2.5-24B-A2B | official | UD-Q4_K_XL 14.9GB | llama | 6.3 | 43 | 39 | 15.77 | 0.86 | 1372.5 | 1433.1 | 75.61 | 24/24 | 1/3 | 3/3 · 21s | 2/3 · 150s | 1.77 | 1/15 | 71.4 | 59.3 |
+| inkling-unc.llama | Inkling-2-Mini | uncensored (AtomicChat) | IQ4_XS 15.1GB | llama | 3.4 | 30 | 13 | 19.69 | 4.41 | 277.3 | 230.5 | 29.13 | 24/24 | 3/3 | 3/3 · 23s | 3/3 · 101s | 4.35 | 0/15 | 27.39 | 53.5 |
 | inkling.llama | Inkling-2-Mini | official | IQ4_NL 17.6GB | llama | 7.6 | 24 | 10 | 22.55 | 4.45 | 274.3 | 230.1 | 28.89 | 24/24 | 3/3 | 3/3 · 25s | 3/3 · 101s | 3.6 | 0/15 | 27.63 | 52.3 |
 | inkling-pi.llama | Inkling-2-Mini + pi LoRA | official + LoRA | IQ4_NL 17.6GB + LoRA F16 | llama | 2.4 | 24 | 10 | 22.29 | 4.5 | 271.2 | 227.9 | 27.81 | 24/24 | 3/3 | 3/3 · 27s | 3/3 · 73s | 3.08 | 1/15 | 26.84 | 51.8 |
 
@@ -37,5 +38,6 @@
 | inkling-unc.splash | 46.7 | 95.2 | 18.6 | 47.7 | 80.0 | 62.9 |
 | inkling.splash | 50.0 | 89.0 | 18.1 | 47.9 | 68.0 | 60.3 |
 | lfm25.llama | 53.1 | 61.3 | 36.8 | 69.9 | 86.0 | 59.3 |
+| inkling-unc.llama | 50.0 | 84.4 | 14.1 | 22.2 | 60.0 | 53.5 |
 | inkling.llama | 50.0 | 84.4 | 14.3 | 22.0 | 48.0 | 52.3 |
 | inkling-pi.llama | 46.7 | 86.0 | 13.9 | 21.3 | 48.0 | 51.8 |
