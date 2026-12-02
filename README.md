@@ -14,7 +14,8 @@ Mac mini（Apple M6、32GB）上跑本機模型的實測。每顆模型用最適
 - **main**＝Qwen3.6-35B-A3B 無審查版（HauhauCS Aggressive IQ4_XS），Splash 跑、開看圖（`--mmproj`）、`--expert-memory 8G`、64K 上下文；小說走同一顆。
 - **常駐備援**＝Bonsai 2.5 27B 無審查版（PrismML 分支，PTQ1_0，埠 8850）。對應推薦組合 S6。
 - **寫程式**：`llm-main.sh inkling` 把 main 切成 Inkling-2-Mini 無審查版（Splash，含看圖），`llm-main.sh qwen` 切回。
-- **Gemma 4 26B-A4B 已全部刪除**（官方與無審查版，沒有退路）。刪除清單、大小與重新下載方式見 [CLEANUP.md](CLEANUP.md)；下面表格裡 Gemma 的數字是刪除前量的，要重跑得先照 CLEANUP.md 重新下載。
+- **Gemma 4 26B-A4B 已全部刪除**（官方與無審查版，沒有退路）。
+- **2026-12-02 20:45 追加刪除**（Alex：「剩下的全刪」）：Inkling 官方 IQ4_NL（17.63GB，mmproj 有留）、pi LoRA（兩份各 0.03GB）、Gemma MTP（0.25GB）、Bonsai 官方 Q2_0（8.30GB，門牌不再退到 `bonsai-q2`）。這批釋放 26.24GB。刪除清單與重新下載見 [CLEANUP.md](CLEANUP.md)；下面表格裡已刪模型的數字是刪除前量的，要重跑得先照 CLEANUP.md 重新下載。
 - 換 main 之後經 8800 門牌實測（[results/raw/cutover/](results/raw/cutover/)）：生成 73.9 tok/s、1.1k prompt 首字 1.7s、8k prompt 3.9s（1,968 tok/s）、語音式中文首字 0.06s（0 筆空回覆）、工具 24/24、看圖 11/12（單張首字 1.7s；錯的一題是照片題答「自行车」簡體字）、Pi 簡單 3/3（17–22s）；Qwen＋Bonsai 同時在記憶體時系統剩 14–22%。
 
 ## 結論

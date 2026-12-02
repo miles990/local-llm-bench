@@ -1,7 +1,11 @@
 # CLEANUP：Mac mini 清理紀錄
 
-**2026-12-02 20:2x，Alex 確認後已刪除下面「已刪」那幾項**（新 main 驗證通過之後才刪，驗證數字在 [README](README.md#目前這台機器的正式環境2026-12-02-2030-起alex-選的) 和 [results/raw/cutover/](results/raw/cutover/)）。
-大小用 GB（10⁹ bytes，`du` 量的）。磁碟實際釋放 **122.3GB**：`df` 可用空間 46.6GiB → 160.6GiB（根目錄 460GiB，已用 13GiB）。
+**兩次刪除都是 Alex 確認後才動手。** 大小用 GB（10⁹ bytes）。
+
+- 2026-12-02 20:2x：A 類＋Gemma 官方與無審查版。`df` 釋放 122.3GB（可用 46.6GiB → 160.6GiB）。
+- 2026-12-02 20:45：剩下等決定的四項（Inkling 官方 IQ4_NL、pi LoRA、Gemma MTP、Bonsai 官方 Q2_0）全刪。`du` 加總 26.24GB，`df` 實測釋放 26.24GB（可用 160.6GiB → 185.0GiB）。根目錄 460GiB，已用 13GiB。
+
+驗證數字在 [README](README.md#目前這台機器的正式環境2026-12-02-2030-起alex-選的) 和 [results/raw/cutover/](results/raw/cutover/)。
 
 下面「重新取得」的 `hf download` 指令都用 `--cache-dir ~/.llm/models`，檔案會回到原來的 HF 快取結構；要重跑某個組合就接著跑 `scripts/run-combo.sh <組合id>`（見 [REPRODUCE.md](REPRODUCE.md)）。
 
@@ -35,14 +39,19 @@ Gemma 小計 28.71GB。**A＋Gemma 合計 122.76GB**（`du` 加總；`df` 實測
 
 macmini-setup 也同步拿掉了 `gemma` 這個別名與 `llm-main.sh gemma`（commit `7403025`）。要把 Gemma 加回去：重新下載後在 `models.tsv` 加一列 `core|gemma|HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced:IQ4_XS|13.9|600|1|hf-file = …IQ4_XS.gguf; mmproj = {MODELS}/mmproj/mmproj-…f16.gguf|…`，再 `bash macmini-setup.sh --only llm`。
 
-## 還留著，但**之後可以刪**（這次沒刪，等 Alex 說）
+## 已刪（Alex 20:43：「剩下的全刪」）
 
-| 路徑 | 大小 | 說明 | 重新取得 |
+驗證通過後才刪。`models.tsv` 已拿掉 `core|inkling`（llama.cpp 官方版＋LoRA）和 `core|bonsai-q2`；門牌不再把 `bonsai` 退到 llama.cpp。同資料夾的 `mmproj-Inkling-2-Mini-Q8_0.gguf`（0.35GB）**有留**，Splash 的 Inkling 看圖還在用。
+
+| 路徑 | 大小 | 內容 | 重新取得 |
 |---|---|---|---|
-| `~/.llm/models/models--ggml-org--Inkling-2-Mini-GGUF` 裡的 `Inkling-2-Mini-IQ4_NL.gguf`（連結：`~/models/inkling-2-mini/Inkling-2-Mini-IQ4_NL.gguf`） | 17.63GB | **Splash 沒用它**：Splash 的 Inkling 用 `models--AtomicChat--Inkling-2-Mini-Uncensored-GGUF`（IQ4_XS），只借同資料夾的 `mmproj-Inkling-2-Mini-Q8_0.gguf`（0.35GB，**要留**）。IQ4_NL 只給 llama.cpp 的 `inkling` 別名（官方版＋LoRA）用，這個別名實測沒有比 Splash 的好。刪的時候只刪 IQ4_NL 的 blob，mmproj 不能動；同時要從 `models.tsv` 拿掉 `core\|inkling` 那列 | `hf download ggml-org/Inkling-2-Mini-GGUF Inkling-2-Mini-IQ4_NL.gguf --cache-dir ~/.llm/models` |
-| `~/.llm/models/lora/Inkling-2-Mini-pi-adapted-lora-F16.gguf` | 0.03GB | 只給上一列的 `inkling` 別名 | `hf download harness-hub/Inkling-2-Mini-pi-adapted-GGUF --local-dir ~/.llm/models/lora` |
-| `~/models/bench-v2/spec/mtp-gemma-4-26B-A4B-it.gguf` | 0.25GB | Gemma 的 MTP 頭，Gemma 刪了以後沒用 | `hf download HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP mtp-gemma-4-26B-A4B-it.gguf --local-dir ~/models/bench-v2/spec` |
-| `~/.llm/models/models--prism-ml--Ternary-Bonsai-2.5-27B-GGUF` | 8.30GB | `bonsai-q2`：PrismML 伺服器沒在跑時，門牌 `bonsai` 的退路。不要這個退路就能刪（同時拿掉 `models.tsv` 的 `bonsai-q2`） | `hf download prism-ml/Ternary-Bonsai-2.5-27B-GGUF Ternary-Bonsai-2.5-27B-Q2_0.gguf --cache-dir ~/.llm/models` |
+| `~/.llm/models/models--ggml-org--Inkling-2-Mini-GGUF` 裡的 `Inkling-2-Mini-IQ4_NL.gguf`（blob `cbdf3fa9…`，17,627,940,768 bytes） | 17.63GB | Inkling 官方 IQ4_NL。一併刪了 snapshot 連結與 `~/models/inkling-2-mini/Inkling-2-Mini-IQ4_NL.gguf` | `hf download ggml-org/Inkling-2-Mini-GGUF Inkling-2-Mini-IQ4_NL.gguf --cache-dir ~/.llm/models`。若要加回 llama.cpp 別名，在 macmini-setup 的 `models.tsv` 加回 `core\|inkling` 那列 |
+| `~/.llm/models/lora/Inkling-2-Mini-pi-adapted-lora-F16.gguf` | 0.03GB | pi 調校 LoRA（只給已刪的官方 `inkling` 別名） | `hf download harness-hub/Inkling-2-Mini-pi-adapted-GGUF Inkling-2-Mini-pi-adapted-lora-F16.gguf --local-dir ~/.llm/models/lora` |
+| `~/models/inkling-2-mini/Inkling-2-Mini-pi-adapted-lora-F16.gguf` | 0.03GB | 上一列的另一份複本（不同 inode），資料夾已空所以一併刪掉 | 同上，不用單獨重抓 |
+| `~/models/bench-v2/spec/mtp-gemma-4-26B-A4B-it.gguf` | 0.25GB | Gemma 的 MTP 頭 | `hf download HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP mtp-gemma-4-26B-A4B-it.gguf --local-dir ~/models/bench-v2/spec` |
+| `~/.llm/models/models--prism-ml--Ternary-Bonsai-2.5-27B-GGUF` | 8.30GB | 官方 Q2_0（7.67GB）＋官方 mmproj（0.63GB）。一併刪了 `~/models/bonsai-2.5-27b/Ternary-Bonsai-2.5-27B-Q2_0.gguf` 連結與 `.locks` | `hf download prism-ml/Ternary-Bonsai-2.5-27B-GGUF Ternary-Bonsai-2.5-27B-Q2_0.gguf --cache-dir ~/.llm/models`。門牌已不再設 `PRISM_FALLBACK` |
+
+這批小計 **26.24GB**（`du` 加總 26,235,824,360 bytes；`df` 實測釋放 26.24GB）。連同稍早的 A＋Gemma，累計約 148.5GB。
 
 ## 保留（正式環境在用）
 
@@ -51,6 +60,7 @@ macmini-setup 也同步拿掉了 `gemma` 這個別名與 `llm-main.sh gemma`（c
 | `~/.llm/models/models--HauhauCS--Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive` | 19.63GB | **main**（Splash，含看圖 mmproj）、`turbo` |
 | `~/.llm/models/splash/Qwen3.6-35B-A3B-DFlash2` | 1.05GB | Qwen 的 Splash 草稿模型 |
 | `~/.llm/models/models--AtomicChat--Inkling-2-Mini-Uncensored-GGUF`、`~/.llm/models/splash/Inkling-2-Mini-DFlash2` | 15.08GB＋0.99GB | `llm-main.sh inkling` 時的 main（Splash） |
+| `~/.llm/models/models--ggml-org--Inkling-2-Mini-GGUF` 裡的 `mmproj-Inkling-2-Mini-Q8_0.gguf` | 0.35GB | Splash 跑 Inkling 時的看圖投影檔（官方 IQ4_NL 已刪，只留這個） |
 | `~/.llm/models/models--AtomicChat--Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | 5.99GB | 常駐備援 `bonsai`（PrismML） |
 | `~/opt/llama-prism` | 0.08GB | PrismML 的 llama.cpp 分支 |
 | `~/.llm/models/models--ggml-org--embeddinggemma-2-GGUF` | 0.31GB | embedding |
