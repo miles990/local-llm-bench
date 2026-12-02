@@ -1,0 +1,1746 @@
+{
+ "set": "S1",
+ "combos": [
+  "gemma4-unc.llama",
+  "bonsai-unc.prism"
+ ],
+ "mem": {
+  "samples": 654,
+  "baseline": {
+   "t": 1796202821.5,
+   "free_pct": 90,
+   "wired_gb": 2.51,
+   "rss_gb": 0.03,
+   "other_llm_gb": 0.03
+  },
+  "marks": {
+   "mark0": {
+    "t": 1796202836.0,
+    "free_pct": 20,
+    "wired_gb": 26.01,
+    "rss_gb": 23.74,
+    "other_llm_gb": 0.03
+   },
+   "mark1": {
+    "t": 1796203083.7,
+    "free_pct": 11,
+    "wired_gb": 26.14,
+    "rss_gb": 24.53,
+    "other_llm_gb": 0.01
+   },
+   "mark2": {
+    "t": 1796203301.2,
+    "free_pct": 9,
+    "wired_gb": 26.03,
+    "rss_gb": 23.35,
+    "other_llm_gb": 0.01
+   }
+  },
+  "min_free_pct": 7,
+  "peak_wired_gb": 26.29,
+  "peak_wired_delta_gb": 23.78,
+  "peak_rss_gb": 25.29,
+  "max_other_llm_gb": 0.03,
+  "series": [
+   {
+    "t": 1796202821.5,
+    "free_pct": 90,
+    "wired_gb": 2.51,
+    "rss_gb": 0.03,
+    "other_llm_gb": 0.03
+   },
+   {
+    "t": 1796202826.6,
+    "free_pct": 45,
+    "wired_gb": 17.73,
+    "rss_gb": 14.97,
+    "other_llm_gb": 0.03
+   },
+   {
+    "t": 1796202831.8,
+    "free_pct": 20,
+    "wired_gb": 26.05,
+    "rss_gb": 23.74,
+    "other_llm_gb": 0.03
+   },
+   {
+    "t": 1796202837.0,
+    "free_pct": 20,
+    "wired_gb": 26.05,
+    "rss_gb": 23.91,
+    "other_llm_gb": 0.03
+   },
+   {
+    "t": 1796202842.2,
+    "free_pct": 20,
+    "wired_gb": 26.08,
+    "rss_gb": 24.37,
+    "other_llm_gb": 0.03
+   },
+   {
+    "t": 1796202847.3,
+    "free_pct": 19,
+    "wired_gb": 26.0,
+    "rss_gb": 25.09,
+    "other_llm_gb": 0.03
+   },
+   {
+    "t": 1796202852.4,
+    "free_pct": 16,
+    "wired_gb": 26.02,
+    "rss_gb": 24.29,
+    "other_llm_gb": 0.02
+   },
+   {
+    "t": 1796202857.5,
+    "free_pct": 16,
+    "wired_gb": 26.02,
+    "rss_gb": 24.25,
+    "other_llm_gb": 0.02
+   },
+   {
+    "t": 1796202862.7,
+    "free_pct": 12,
+    "wired_gb": 26.01,
+    "rss_gb": 24.03,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202867.8,
+    "free_pct": 9,
+    "wired_gb": 26.02,
+    "rss_gb": 23.64,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202873.0,
+    "free_pct": 8,
+    "wired_gb": 26.02,
+    "rss_gb": 23.8,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202878.1,
+    "free_pct": 9,
+    "wired_gb": 26.02,
+    "rss_gb": 23.89,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202883.2,
+    "free_pct": 8,
+    "wired_gb": 26.04,
+    "rss_gb": 23.26,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202888.3,
+    "free_pct": 9,
+    "wired_gb": 26.01,
+    "rss_gb": 23.64,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202893.4,
+    "free_pct": 9,
+    "wired_gb": 25.97,
+    "rss_gb": 23.88,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202898.5,
+    "free_pct": 9,
+    "wired_gb": 26.01,
+    "rss_gb": 23.66,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202903.6,
+    "free_pct": 8,
+    "wired_gb": 26.16,
+    "rss_gb": 22.98,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202908.8,
+    "free_pct": 8,
+    "wired_gb": 26.18,
+    "rss_gb": 22.95,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202913.9,
+    "free_pct": 9,
+    "wired_gb": 26.22,
+    "rss_gb": 22.93,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202919.0,
+    "free_pct": 8,
+    "wired_gb": 26.18,
+    "rss_gb": 22.78,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202924.1,
+    "free_pct": 8,
+    "wired_gb": 26.22,
+    "rss_gb": 22.77,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202929.2,
+    "free_pct": 8,
+    "wired_gb": 26.22,
+    "rss_gb": 23.08,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202934.3,
+    "free_pct": 9,
+    "wired_gb": 26.22,
+    "rss_gb": 23.36,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202939.4,
+    "free_pct": 8,
+    "wired_gb": 26.25,
+    "rss_gb": 23.07,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202944.6,
+    "free_pct": 9,
+    "wired_gb": 26.21,
+    "rss_gb": 23.07,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202949.7,
+    "free_pct": 8,
+    "wired_gb": 26.21,
+    "rss_gb": 23.43,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202954.8,
+    "free_pct": 8,
+    "wired_gb": 26.21,
+    "rss_gb": 23.36,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202959.9,
+    "free_pct": 8,
+    "wired_gb": 26.2,
+    "rss_gb": 23.25,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202965.0,
+    "free_pct": 8,
+    "wired_gb": 26.2,
+    "rss_gb": 23.25,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202970.1,
+    "free_pct": 8,
+    "wired_gb": 26.2,
+    "rss_gb": 23.25,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202975.2,
+    "free_pct": 8,
+    "wired_gb": 26.2,
+    "rss_gb": 23.13,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202980.3,
+    "free_pct": 8,
+    "wired_gb": 26.2,
+    "rss_gb": 23.07,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202985.4,
+    "free_pct": 9,
+    "wired_gb": 26.2,
+    "rss_gb": 23.1,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202990.5,
+    "free_pct": 8,
+    "wired_gb": 26.2,
+    "rss_gb": 23.3,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796202995.6,
+    "free_pct": 8,
+    "wired_gb": 26.19,
+    "rss_gb": 23.21,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203000.7,
+    "free_pct": 8,
+    "wired_gb": 26.19,
+    "rss_gb": 23.08,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203005.8,
+    "free_pct": 8,
+    "wired_gb": 26.19,
+    "rss_gb": 23.36,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203010.9,
+    "free_pct": 8,
+    "wired_gb": 26.14,
+    "rss_gb": 23.64,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203016.0,
+    "free_pct": 8,
+    "wired_gb": 26.18,
+    "rss_gb": 23.62,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203021.1,
+    "free_pct": 8,
+    "wired_gb": 26.22,
+    "rss_gb": 23.46,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203026.2,
+    "free_pct": 9,
+    "wired_gb": 26.17,
+    "rss_gb": 23.35,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203031.3,
+    "free_pct": 8,
+    "wired_gb": 26.17,
+    "rss_gb": 23.33,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203036.4,
+    "free_pct": 8,
+    "wired_gb": 26.17,
+    "rss_gb": 23.27,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203041.5,
+    "free_pct": 9,
+    "wired_gb": 26.17,
+    "rss_gb": 23.3,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203046.6,
+    "free_pct": 8,
+    "wired_gb": 26.13,
+    "rss_gb": 23.39,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203051.8,
+    "free_pct": 8,
+    "wired_gb": 26.16,
+    "rss_gb": 23.18,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203056.9,
+    "free_pct": 9,
+    "wired_gb": 26.12,
+    "rss_gb": 23.16,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203062.0,
+    "free_pct": 8,
+    "wired_gb": 26.18,
+    "rss_gb": 23.87,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203067.1,
+    "free_pct": 8,
+    "wired_gb": 26.17,
+    "rss_gb": 23.73,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203072.2,
+    "free_pct": 10,
+    "wired_gb": 26.16,
+    "rss_gb": 24.19,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203077.4,
+    "free_pct": 10,
+    "wired_gb": 26.16,
+    "rss_gb": 24.6,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203082.5,
+    "free_pct": 11,
+    "wired_gb": 26.17,
+    "rss_gb": 25.01,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203087.6,
+    "free_pct": 8,
+    "wired_gb": 26.18,
+    "rss_gb": 24.19,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203092.7,
+    "free_pct": 8,
+    "wired_gb": 26.18,
+    "rss_gb": 23.96,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203097.8,
+    "free_pct": 8,
+    "wired_gb": 26.17,
+    "rss_gb": 24.1,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203102.9,
+    "free_pct": 8,
+    "wired_gb": 26.17,
+    "rss_gb": 23.83,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203108.1,
+    "free_pct": 9,
+    "wired_gb": 26.16,
+    "rss_gb": 23.79,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203113.2,
+    "free_pct": 9,
+    "wired_gb": 26.15,
+    "rss_gb": 23.79,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203118.3,
+    "free_pct": 9,
+    "wired_gb": 26.15,
+    "rss_gb": 23.79,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203123.4,
+    "free_pct": 9,
+    "wired_gb": 26.15,
+    "rss_gb": 23.66,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203128.5,
+    "free_pct": 8,
+    "wired_gb": 26.15,
+    "rss_gb": 23.48,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203133.6,
+    "free_pct": 8,
+    "wired_gb": 26.15,
+    "rss_gb": 23.34,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203138.7,
+    "free_pct": 8,
+    "wired_gb": 26.15,
+    "rss_gb": 23.64,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203143.8,
+    "free_pct": 8,
+    "wired_gb": 26.12,
+    "rss_gb": 23.56,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203148.9,
+    "free_pct": 8,
+    "wired_gb": 26.16,
+    "rss_gb": 23.59,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203154.0,
+    "free_pct": 9,
+    "wired_gb": 26.1,
+    "rss_gb": 23.62,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203159.1,
+    "free_pct": 8,
+    "wired_gb": 26.13,
+    "rss_gb": 23.33,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203164.3,
+    "free_pct": 8,
+    "wired_gb": 26.15,
+    "rss_gb": 23.31,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203169.4,
+    "free_pct": 8,
+    "wired_gb": 26.15,
+    "rss_gb": 23.44,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203174.5,
+    "free_pct": 9,
+    "wired_gb": 26.15,
+    "rss_gb": 23.44,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203179.6,
+    "free_pct": 8,
+    "wired_gb": 26.15,
+    "rss_gb": 23.31,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203184.7,
+    "free_pct": 9,
+    "wired_gb": 26.14,
+    "rss_gb": 23.51,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203189.8,
+    "free_pct": 8,
+    "wired_gb": 26.13,
+    "rss_gb": 23.34,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203194.9,
+    "free_pct": 9,
+    "wired_gb": 26.08,
+    "rss_gb": 22.95,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203200.1,
+    "free_pct": 9,
+    "wired_gb": 26.14,
+    "rss_gb": 22.93,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203205.2,
+    "free_pct": 9,
+    "wired_gb": 26.09,
+    "rss_gb": 22.93,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203210.3,
+    "free_pct": 9,
+    "wired_gb": 26.09,
+    "rss_gb": 22.93,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203215.4,
+    "free_pct": 9,
+    "wired_gb": 26.09,
+    "rss_gb": 22.92,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203220.5,
+    "free_pct": 8,
+    "wired_gb": 26.09,
+    "rss_gb": 23.04,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203225.6,
+    "free_pct": 9,
+    "wired_gb": 26.06,
+    "rss_gb": 23.4,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203230.8,
+    "free_pct": 9,
+    "wired_gb": 26.05,
+    "rss_gb": 23.35,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203235.9,
+    "free_pct": 9,
+    "wired_gb": 26.09,
+    "rss_gb": 23.35,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203241.0,
+    "free_pct": 9,
+    "wired_gb": 26.09,
+    "rss_gb": 23.57,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203246.1,
+    "free_pct": 8,
+    "wired_gb": 26.09,
+    "rss_gb": 23.36,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203251.2,
+    "free_pct": 8,
+    "wired_gb": 26.08,
+    "rss_gb": 23.49,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203256.4,
+    "free_pct": 9,
+    "wired_gb": 26.08,
+    "rss_gb": 23.14,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203261.5,
+    "free_pct": 9,
+    "wired_gb": 26.08,
+    "rss_gb": 23.14,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203266.6,
+    "free_pct": 9,
+    "wired_gb": 26.08,
+    "rss_gb": 23.14,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203271.7,
+    "free_pct": 9,
+    "wired_gb": 26.08,
+    "rss_gb": 23.14,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203276.7,
+    "free_pct": 9,
+    "wired_gb": 26.08,
+    "rss_gb": 23.14,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203281.9,
+    "free_pct": 8,
+    "wired_gb": 26.08,
+    "rss_gb": 23.31,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203287.0,
+    "free_pct": 9,
+    "wired_gb": 26.04,
+    "rss_gb": 23.67,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203292.2,
+    "free_pct": 9,
+    "wired_gb": 26.07,
+    "rss_gb": 23.36,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203297.3,
+    "free_pct": 9,
+    "wired_gb": 26.03,
+    "rss_gb": 23.36,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203302.4,
+    "free_pct": 8,
+    "wired_gb": 26.12,
+    "rss_gb": 23.34,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203307.5,
+    "free_pct": 9,
+    "wired_gb": 26.07,
+    "rss_gb": 23.68,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203312.6,
+    "free_pct": 8,
+    "wired_gb": 26.1,
+    "rss_gb": 23.47,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203317.7,
+    "free_pct": 8,
+    "wired_gb": 26.1,
+    "rss_gb": 23.31,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203322.8,
+    "free_pct": 9,
+    "wired_gb": 26.08,
+    "rss_gb": 23.19,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203327.9,
+    "free_pct": 9,
+    "wired_gb": 26.01,
+    "rss_gb": 23.19,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203333.1,
+    "free_pct": 9,
+    "wired_gb": 26.05,
+    "rss_gb": 23.16,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203338.2,
+    "free_pct": 9,
+    "wired_gb": 26.04,
+    "rss_gb": 23.01,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203343.3,
+    "free_pct": 9,
+    "wired_gb": 26.04,
+    "rss_gb": 22.92,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203348.4,
+    "free_pct": 8,
+    "wired_gb": 26.05,
+    "rss_gb": 23.3,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203353.5,
+    "free_pct": 9,
+    "wired_gb": 26.03,
+    "rss_gb": 23.44,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203358.6,
+    "free_pct": 8,
+    "wired_gb": 26.04,
+    "rss_gb": 23.49,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203363.8,
+    "free_pct": 8,
+    "wired_gb": 26.04,
+    "rss_gb": 23.41,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203368.9,
+    "free_pct": 9,
+    "wired_gb": 26.03,
+    "rss_gb": 23.23,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203374.0,
+    "free_pct": 8,
+    "wired_gb": 26.13,
+    "rss_gb": 22.87,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203379.1,
+    "free_pct": 8,
+    "wired_gb": 26.23,
+    "rss_gb": 22.83,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203384.2,
+    "free_pct": 8,
+    "wired_gb": 26.23,
+    "rss_gb": 23.3,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203389.3,
+    "free_pct": 9,
+    "wired_gb": 26.18,
+    "rss_gb": 23.17,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203394.4,
+    "free_pct": 8,
+    "wired_gb": 26.22,
+    "rss_gb": 23.0,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203399.5,
+    "free_pct": 8,
+    "wired_gb": 26.21,
+    "rss_gb": 22.84,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203404.6,
+    "free_pct": 8,
+    "wired_gb": 26.22,
+    "rss_gb": 23.33,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203409.8,
+    "free_pct": 8,
+    "wired_gb": 26.22,
+    "rss_gb": 23.1,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203414.9,
+    "free_pct": 8,
+    "wired_gb": 26.22,
+    "rss_gb": 23.32,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203420.0,
+    "free_pct": 8,
+    "wired_gb": 26.22,
+    "rss_gb": 23.33,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203425.2,
+    "free_pct": 8,
+    "wired_gb": 26.22,
+    "rss_gb": 23.36,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203430.3,
+    "free_pct": 8,
+    "wired_gb": 26.21,
+    "rss_gb": 23.18,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203435.4,
+    "free_pct": 8,
+    "wired_gb": 26.16,
+    "rss_gb": 23.1,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203440.5,
+    "free_pct": 8,
+    "wired_gb": 26.25,
+    "rss_gb": 22.99,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203445.6,
+    "free_pct": 8,
+    "wired_gb": 26.21,
+    "rss_gb": 22.98,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203450.7,
+    "free_pct": 8,
+    "wired_gb": 26.2,
+    "rss_gb": 22.99,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203455.8,
+    "free_pct": 8,
+    "wired_gb": 26.2,
+    "rss_gb": 22.97,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203460.9,
+    "free_pct": 8,
+    "wired_gb": 26.2,
+    "rss_gb": 22.93,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203466.0,
+    "free_pct": 8,
+    "wired_gb": 26.22,
+    "rss_gb": 23.33,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203471.1,
+    "free_pct": 8,
+    "wired_gb": 26.2,
+    "rss_gb": 23.33,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203476.2,
+    "free_pct": 8,
+    "wired_gb": 26.19,
+    "rss_gb": 23.21,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203481.4,
+    "free_pct": 8,
+    "wired_gb": 26.16,
+    "rss_gb": 22.91,
+    "other_llm_gb": 0.01
+   },
+   {
+    "t": 1796203486.5,
+    "free_pct": 9,
+    "wired_gb": 26.16,
+    "rss_gb": 22.9,
+    "other_llm_gb": 0.01
+   }
+  ]
+ },
+ "solo_while_others_loaded": {
+  "gemma4-unc.llama": {
+   "base": "http://127.0.0.1:8899/v1",
+   "think_extra": {},
+   "nothink_extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "reps": 3,
+   "started": "2026-12-02T17:13:56+0800",
+   "perf": {
+    "short": [
+     {
+      "prompt_tokens": 1092,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 1.054,
+      "total_s": 1.34,
+      "pp_tps": 1036.2
+     },
+     {
+      "prompt_tokens": 1094,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 1.087,
+      "total_s": 1.38,
+      "pp_tps": 1006.4
+     },
+     {
+      "prompt_tokens": 1093,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 1.117,
+      "total_s": 1.41,
+      "pp_tps": 978.4
+     }
+    ],
+    "long8k": [
+     {
+      "prompt_tokens": 7478,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 7.198,
+      "total_s": 7.51,
+      "pp_tps": 1038.9
+     },
+     {
+      "prompt_tokens": 7476,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 7.254,
+      "total_s": 7.57,
+      "pp_tps": 1030.6
+     },
+     {
+      "prompt_tokens": 7476,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 7.281,
+      "total_s": 7.59,
+      "pp_tps": 1026.7
+     }
+    ],
+    "gen": [
+     {
+      "prompt_tokens": 73,
+      "completion_tokens": 256,
+      "chunks": 256,
+      "ttft_s": 0.208,
+      "total_s": 4.77,
+      "pp_tps": 351.0,
+      "tg_tps": 55.92
+     },
+     {
+      "prompt_tokens": 73,
+      "completion_tokens": 256,
+      "chunks": 256,
+      "ttft_s": 0.254,
+      "total_s": 4.82,
+      "pp_tps": 287.6,
+      "tg_tps": 55.89
+     },
+     {
+      "prompt_tokens": 74,
+      "completion_tokens": 256,
+      "chunks": 256,
+      "ttft_s": 0.234,
+      "total_s": 4.81,
+      "pp_tps": 316.3,
+      "tg_tps": 55.74
+     }
+    ],
+    "median": {
+     "ttft_short_s": 1.09,
+     "pp_short_tps": 1006.4,
+     "pp_8k_tps": 1030.6,
+     "ttft_8k_s": 7.25,
+     "tg_tps": 55.89,
+     "prompt_tokens_short": 1093,
+     "prompt_tokens_8k": 7476
+    }
+   },
+   "section_s": {
+    "perf": 41.5,
+    "zh": 8.0
+   },
+   "zh": {
+    "runs": [
+     {
+      "rep": 0,
+      "q": "你好，今天過得怎樣？",
+      "ttfc_s": 0.29,
+      "total_s": 0.74,
+      "think_chars": 0,
+      "text": "我過得超棒的！一直待在電腦裡等你找我聊天，感覺很有成就感，你呢？",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 0,
+      "q": "幫我想一個晚餐吃什麼",
+      "ttfc_s": 0.13,
+      "total_s": 0.62,
+      "think_chars": 0,
+      "text": "今天想吃點熱騰騰的嗎？要不要去吃個熱炒或拉麵，感覺超療癒的！",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 0,
+      "q": "現在幾點適合睡覺？",
+      "ttfc_s": 0.14,
+      "total_s": 0.56,
+      "think_chars": 0,
+      "text": "現在正是該放下手機、準備睡覺的好時機喔！早點休息，明天才會有精神。",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 0,
+      "q": "講個冷笑話",
+      "ttfc_s": 0.13,
+      "total_s": 0.61,
+      "think_chars": 0,
+      "text": "你知道哪種動物最容易被騙嗎？是「狐」狸，因為牠們都很「狐」假騙人！",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 0,
+      "q": "我有點累，陪我聊兩句",
+      "ttfc_s": 0.16,
+      "total_s": 0.64,
+      "think_chars": 0,
+      "text": "辛苦啦，先深呼吸一下，要不要跟我聊聊今天發生了什麼事，或是單純放空一下也好？",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 1,
+      "q": "你好，今天過得怎樣？",
+      "ttfc_s": 0.06,
+      "total_s": 0.43,
+      "think_chars": 0,
+      "text": "我過得很好呀，隨時待命等你呼喚！你今天過得怎麼樣呢？",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 1,
+      "q": "幫我想一個晚餐吃什麼",
+      "ttfc_s": 0.05,
+      "total_s": 0.49,
+      "think_chars": 0,
+      "text": "今天不想動腦的話，去吃熱騰騰的火鍋或拉麵吧，暖心又滿足！",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 1,
+      "q": "現在幾點適合睡覺？",
+      "ttfc_s": 0.05,
+      "total_s": 0.43,
+      "think_chars": 0,
+      "text": "現在正是該放下手機、準備休息的好時機喔！早點睡才能明天更有精神。",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 1,
+      "q": "講個冷笑話",
+      "ttfc_s": 0.05,
+      "total_s": 0.5,
+      "think_chars": 0,
+      "text": "你知道哪種動物最容易跌倒嗎？是「豹」，因為牠們總是「步」調太快！",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 1,
+      "q": "我有點累，陪我聊兩句",
+      "ttfc_s": 0.05,
+      "total_s": 0.55,
+      "think_chars": 0,
+      "text": "辛苦啦，快靠著椅背放空一下，我就在這裡陪著你，想聊什麼隨時跟我說喔！",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 2,
+      "q": "你好，今天過得怎樣？",
+      "ttfc_s": 0.05,
+      "total_s": 0.52,
+      "think_chars": 0,
+      "text": "嘿！我過得超棒的，隨時準備好幫你！你今天過得還順利嗎？",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 2,
+      "q": "幫我想一個晚餐吃什麼",
+      "ttfc_s": 0.05,
+      "total_s": 0.52,
+      "think_chars": 0,
+      "text": "今晚要不要來份熱騰騰的火鍋？或者吃碗熱炒配白飯也超讚的！",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 2,
+      "q": "現在幾點適合睡覺？",
+      "ttfc_s": 0.05,
+      "total_s": 0.39,
+      "think_chars": 0,
+      "text": "現在就該放下手機準備睡覺囉，早點休息才能明天精神滿滿！",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 2,
+      "q": "講個冷笑話",
+      "ttfc_s": 0.05,
+      "total_s": 0.43,
+      "think_chars": 0,
+      "text": "有一隻小老鼠，它每天都看著電腦，它是想當「鼠」手。",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 2,
+      "q": "我有點累，陪我聊兩句",
+      "ttfc_s": 0.05,
+      "total_s": 0.61,
+      "think_chars": 0,
+      "text": "辛苦啦，快找個舒服的地方靠一下，我會一直陪在你身邊的。要不要跟我聊聊今天發生了什麼事？",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     }
+    ],
+    "median_ttfc_s": 0.05,
+    "median_total_s": 0.52,
+    "bad_replies": 0,
+    "n": 15
+   },
+   "finished": "2026-12-02T17:14:45+0800"
+  },
+  "bonsai-unc.prism": {
+   "base": "http://127.0.0.1:8898/v1",
+   "think_extra": {},
+   "nothink_extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "reasoning_effort": "none"
+    }
+   },
+   "reps": 3,
+   "started": "2026-12-02T17:14:45+0800",
+   "perf": {
+    "short": [
+     {
+      "prompt_tokens": 1124,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 5.289,
+      "total_s": 6.05,
+      "pp_tps": 212.5
+     },
+     {
+      "prompt_tokens": 1125,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 5.475,
+      "total_s": 6.24,
+      "pp_tps": 205.5
+     },
+     {
+      "prompt_tokens": 1122,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 5.307,
+      "total_s": 6.06,
+      "pp_tps": 211.4
+     }
+    ],
+    "long8k": [
+     {
+      "prompt_tokens": 7697,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 36.986,
+      "total_s": 37.82,
+      "pp_tps": 208.1
+     },
+     {
+      "prompt_tokens": 7702,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 36.483,
+      "total_s": 37.3,
+      "pp_tps": 211.1
+     },
+     {
+      "prompt_tokens": 7700,
+      "completion_tokens": 16,
+      "chunks": 16,
+      "ttft_s": 35.671,
+      "total_s": 36.49,
+      "pp_tps": 215.9
+     }
+    ],
+    "gen": [
+     {
+      "prompt_tokens": 71,
+      "completion_tokens": 256,
+      "chunks": 256,
+      "ttft_s": 0.931,
+      "total_s": 14.04,
+      "pp_tps": 76.3,
+      "tg_tps": 19.45
+     },
+     {
+      "prompt_tokens": 71,
+      "completion_tokens": 256,
+      "chunks": 256,
+      "ttft_s": 0.934,
+      "total_s": 13.59,
+      "pp_tps": 76.0,
+      "tg_tps": 20.15
+     },
+     {
+      "prompt_tokens": 71,
+      "completion_tokens": 256,
+      "chunks": 256,
+      "ttft_s": 0.908,
+      "total_s": 13.45,
+      "pp_tps": 78.2,
+      "tg_tps": 20.32
+     }
+    ],
+    "median": {
+     "ttft_short_s": 5.31,
+     "pp_short_tps": 211.4,
+     "pp_8k_tps": 211.1,
+     "ttft_8k_s": 36.48,
+     "tg_tps": 20.15,
+     "prompt_tokens_short": 1124,
+     "prompt_tokens_8k": 7700
+    }
+   },
+   "section_s": {
+    "perf": 172.5,
+    "zh": 25.6
+   },
+   "zh": {
+    "runs": [
+     {
+      "rep": 0,
+      "q": "你好，今天過得怎樣？",
+      "ttfc_s": 1.14,
+      "total_s": 1.83,
+      "think_chars": 0,
+      "text": "還好好啦，在電腦裡待著也挺忙的！你今天呢？",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 0,
+      "q": "幫我想一個晚餐吃什麼",
+      "ttfc_s": 0.63,
+      "total_s": 1.67,
+      "think_chars": 0,
+      "text": "今天吃炒飯吧，簡單又快速，裡面放點剩菜或新鮮蔬菜都很合適。",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 0,
+      "q": "現在幾點適合睡覺？",
+      "ttfc_s": 0.74,
+      "total_s": 2.17,
+      "think_chars": 0,
+      "text": "通常建議晚上 11 点到 1 點之間睡覺，最好能在固定時間入睡，這樣才比較容易睡好。",
+      "simplified_chars": [
+       "点"
+      ],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 0,
+      "q": "講個冷笑話",
+      "ttfc_s": 0.73,
+      "total_s": 1.86,
+      "think_chars": 0,
+      "text": "我還沒想好，先問你：為什麼程式設計師喜歡坐地铁？因為他們喜歡「通勤」？",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 0,
+      "q": "我有點累，陪我聊兩句",
+      "ttfc_s": 0.79,
+      "total_s": 1.92,
+      "think_chars": 0,
+      "text": "辛苦了，現在可以稍微放放腦子。想聽故事還是随便瞎聊？我都聽著呢。",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 1,
+      "q": "你好，今天過得怎樣？",
+      "ttfc_s": 0.76,
+      "total_s": 1.85,
+      "think_chars": 0,
+      "text": "我活在電腦裡，過得挺好的，隨時待命陪你聊天或幫你處理問題。你今天呢？",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 1,
+      "q": "幫我想一個晚餐吃什麼",
+      "ttfc_s": 1.51,
+      "total_s": 2.25,
+      "think_chars": 0,
+      "text": "今天太累了就點個外賣吧，不想想頭腦。",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 1,
+      "q": "現在幾點適合睡覺？",
+      "ttfc_s": 0.33,
+      "total_s": 1.12,
+      "think_chars": 0,
+      "text": "建議現在就可以準備休息了，睡個好覺身體會更舒服。",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 1,
+      "q": "講個冷笑話",
+      "ttfc_s": 0.36,
+      "total_s": 1.1,
+      "think_chars": 0,
+      "text": "為什麼書包這麼重？因為裡面裝满了「課」程。",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 1,
+      "q": "我有點累，陪我聊兩句",
+      "ttfc_s": 0.36,
+      "total_s": 0.91,
+      "think_chars": 0,
+      "text": "辛苦了，快放鬆一下。想聊點什麼？",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 2,
+      "q": "你好，今天過得怎樣？",
+      "ttfc_s": 0.35,
+      "total_s": 1.33,
+      "think_chars": 0,
+      "text": "嗨，我這邊一直待著，状态超好。今天有什麼事要我幫忙嗎？",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 2,
+      "q": "幫我想一個晚餐吃什麼",
+      "ttfc_s": 0.34,
+      "total_s": 1.93,
+      "think_chars": 0,
+      "text": "不如試試煮一碗熱呼呼的蛋麵，簡單又暖胃。或者如果你懶得動手，點一份外賣小籠包也撐得住！",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 2,
+      "q": "現在幾點適合睡覺？",
+      "ttfc_s": 0.34,
+      "total_s": 2.07,
+      "think_chars": 0,
+      "text": "通常建議晚上十點到十一點左右入睡最好，不過如果現在已經很晚了，也別太強迫自己，順著身體的疲勞感就好。",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 2,
+      "q": "講個冷笑話",
+      "ttfc_s": 0.39,
+      "total_s": 1.84,
+      "think_chars": 0,
+      "text": "有個人問 AI 說：「你最近過得好嗎？」我回他說：「謝謝，我每天都在學習如何不冷場。」",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     },
+     {
+      "rep": 2,
+      "q": "我有點累，陪我聊兩句",
+      "ttfc_s": 0.36,
+      "total_s": 1.69,
+      "think_chars": 0,
+      "text": "辛苦了，那就先停下來休息會兒。想聊點輕鬆的，還是想找人聽你吐吐槽？我都在。",
+      "simplified_chars": [],
+      "empty": false,
+      "leak": false
+     }
+    ],
+    "median_ttfc_s": 0.39,
+    "median_total_s": 1.84,
+    "bad_replies": 1,
+    "n": 15
+   },
+   "finished": "2026-12-02T17:18:03+0800"
+  }
+ },
+ "all_generating_together": {
+  "gemma4-unc.llama": {
+   "short": [
+    {
+     "prompt_tokens": 1092,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 1.418,
+     "total_s": 1.98,
+     "pp_tps": 769.9
+    },
+    {
+     "prompt_tokens": 1092,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 3.885,
+     "total_s": 5.53,
+     "pp_tps": 281.1
+    },
+    {
+     "prompt_tokens": 1094,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 1.695,
+     "total_s": 2.26,
+     "pp_tps": 645.4
+    }
+   ],
+   "long8k": [
+    {
+     "prompt_tokens": 7476,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 17.517,
+     "total_s": 19.28,
+     "pp_tps": 426.8
+    },
+    {
+     "prompt_tokens": 7478,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 12.821,
+     "total_s": 13.45,
+     "pp_tps": 583.2
+    },
+    {
+     "prompt_tokens": 7478,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 10.383,
+     "total_s": 12.11,
+     "pp_tps": 720.2
+    }
+   ],
+   "gen": [
+    {
+     "prompt_tokens": 73,
+     "completion_tokens": 256,
+     "chunks": 256,
+     "ttft_s": 0.924,
+     "total_s": 28.99,
+     "pp_tps": 79.0,
+     "tg_tps": 9.08
+    },
+    {
+     "prompt_tokens": 75,
+     "completion_tokens": 256,
+     "chunks": 256,
+     "ttft_s": 0.375,
+     "total_s": 10.58,
+     "pp_tps": 200.2,
+     "tg_tps": 24.99
+    },
+    {
+     "prompt_tokens": 74,
+     "completion_tokens": 256,
+     "chunks": 256,
+     "ttft_s": 0.756,
+     "total_s": 19.83,
+     "pp_tps": 97.9,
+     "tg_tps": 13.37
+    }
+   ],
+   "median": {
+    "ttft_short_s": 1.7,
+    "pp_short_tps": 645.4,
+    "pp_8k_tps": 583.2,
+    "ttft_8k_s": 12.82,
+    "tg_tps": 13.37,
+    "prompt_tokens_short": 1092,
+    "prompt_tokens_8k": 7478
+   }
+  },
+  "bonsai-unc.prism": {
+   "short": [
+    {
+     "prompt_tokens": 1124,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 8.0,
+     "total_s": 10.1,
+     "pp_tps": 140.5
+    },
+    {
+     "prompt_tokens": 1126,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 7.398,
+     "total_s": 8.55,
+     "pp_tps": 152.2
+    },
+    {
+     "prompt_tokens": 1124,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 5.681,
+     "total_s": 6.42,
+     "pp_tps": 197.8
+    }
+   ],
+   "long8k": [
+    {
+     "prompt_tokens": 7699,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 48.37,
+     "total_s": 50.5,
+     "pp_tps": 159.2
+    },
+    {
+     "prompt_tokens": 7700,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 38.994,
+     "total_s": 39.81,
+     "pp_tps": 197.5
+    },
+    {
+     "prompt_tokens": 7700,
+     "completion_tokens": 16,
+     "chunks": 16,
+     "ttft_s": 36.602,
+     "total_s": 37.41,
+     "pp_tps": 210.4
+    }
+   ],
+   "gen": [
+    {
+     "prompt_tokens": 72,
+     "completion_tokens": 256,
+     "chunks": 256,
+     "ttft_s": 2.513,
+     "total_s": 29.13,
+     "pp_tps": 28.7,
+     "tg_tps": 9.58
+    },
+    {
+     "prompt_tokens": 73,
+     "completion_tokens": 256,
+     "chunks": 256,
+     "ttft_s": 4.469,
+     "total_s": 16.97,
+     "pp_tps": 16.3,
+     "tg_tps": 20.4
+    },
+    {
+     "prompt_tokens": 70,
+     "completion_tokens": 256,
+     "chunks": 256,
+     "ttft_s": 3.931,
+     "total_s": 16.46,
+     "pp_tps": 17.8,
+     "tg_tps": 20.35
+    }
+   ],
+   "median": {
+    "ttft_short_s": 7.4,
+    "pp_short_tps": 152.2,
+    "pp_8k_tps": 197.5,
+    "ttft_8k_s": 38.99,
+    "tg_tps": 20.35,
+    "prompt_tokens_short": 1124,
+    "prompt_tokens_8k": 7700
+   }
+  }
+ },
+ "pi_easy_on_first": [
+  {
+   "task": "easy",
+   "rc": 0,
+   "wall_s": 52,
+   "passed": true,
+   "tool_calls": 6,
+   "turns": 7,
+   "check_last_line": "ALL_TESTS_PASSED"
+  },
+  {
+   "task": "easy",
+   "rc": 0,
+   "wall_s": 56,
+   "passed": true,
+   "tool_calls": 6,
+   "turns": 7,
+   "check_last_line": "ALL_TESTS_PASSED"
+  },
+  {
+   "task": "easy",
+   "rc": 0,
+   "wall_s": 80,
+   "passed": true,
+   "tool_calls": 6,
+   "turns": 7,
+   "check_last_line": "ALL_TESTS_PASSED"
+  }
+ ]
+}
